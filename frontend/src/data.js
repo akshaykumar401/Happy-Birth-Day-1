@@ -1,7 +1,7 @@
 export const birthdayData = {
   // 💖 Personal Details
   partnerName: "Divya Rani",             // Name of the birthday person
-  partnerAge: 21,                    // Age they are turning
+  partnerAge: 20,                    // Age they are turning
   secretPin: "10102026",                 // 8-digit secret passcode to unlock (e.g., birthdate '12042005')
   senderName: "Forever Yours ❤️",    // Your name or sign-off
 
