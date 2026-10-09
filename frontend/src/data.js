@@ -12,9 +12,16 @@ export const birthdayData = {
     playlist: [
       {
         id: "heartwarming",
-        title: "KALYANI",
-        artist: "Universal Music India",
+        title: "Chalre Chalre Waal",
+        artist: "____",
         src: "/M1.mp3",
+        tag: "Piano & Strings"
+      },
+      {
+        id: "heartwarming2",
+        title: "WARNING",
+        artist: "Masoom Sharma",
+        src: "/M2.mp3",
         tag: "Piano & Strings"
       },
     ]
