@@ -41,7 +41,7 @@ export const birthdayData = {
   // 🌸 Heart Tree Stage (Chapter 3: Sacred Blossom of Love)
   tree: {
     badge: "The Sacred Sakura of My Heart 🌸✨",
-    subtitle: "21 years ago, the universe created perfection. Today, every blossom carries a silent prayer for your eternal happiness 🌺",
+    subtitle: "20 years ago, the universe created perfection. Today, every blossom carries a silent prayer for your eternal happiness 🌺",
     hint: "💡 Touch each glowing lantern to unveil the secret reasons my heart adores you",
     buttonText: "Celebrate The Starlit Milestones ⏳"
   },
