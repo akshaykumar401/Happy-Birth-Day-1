@@ -36,7 +36,7 @@ const generateLeafNodes = () => {
   return leaves;
 };
 
-const HeartTreeWish = ({ onNext, partnerName = 'Ananya', partnerAge = '21', treeData }) => {
+const HeartTreeWish = ({ onNext, partnerName = 'Debuu', partnerAge = '20', treeData }) => {
   const [leafNodes] = useState(generateLeafNodes);
   const [bloomedCount, setBloomedCount] = useState(0);
   const [interactiveHearts, setInteractiveHearts] = useState([]);

@@ -203,7 +203,7 @@ const LoveLetterModal = ({ onNext, partnerName = 'Ananya', senderName = 'Forever
                 My Dearest {partnerName},
               </span>
               <span className="font-serif-luxury text-xs uppercase tracking-widest text-rose-800 font-bold block mt-1">
-                On this sacred celebration of your 21st year ❤️
+                On this sacred celebration of your 20th year ❤️
               </span>
             </div>
 

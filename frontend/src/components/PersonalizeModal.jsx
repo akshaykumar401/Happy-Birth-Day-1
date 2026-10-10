@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { audio } from '../utils/audioEngine';
 
 const PersonalizeModal = ({ isOpen, onClose, config, onSave }) => {
-  const [partnerName, setPartnerName] = useState(config.partnerName || 'Ananya');
-  const [partnerAge, setPartnerAge] = useState(config.partnerAge || '21');
+  const [partnerName, setPartnerName] = useState(config.partnerName || 'Debuu');
+  const [partnerAge, setPartnerAge] = useState(config.partnerAge || '20');
   const [secretPin, setSecretPin] = useState(config.secretPin || '12042005');
   const [senderName, setSenderName] = useState(config.senderName || 'Forever Yours ❤️');
 

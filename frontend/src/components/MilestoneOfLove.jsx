@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { audio } from '../utils/audioEngine';
 
-const MilestoneOfLove = ({ onNext, partnerName = 'Ananya', age = 21, milestoneData }) => {
+const MilestoneOfLove = ({ onNext, partnerName = 'Debuu', age = 20, milestoneData }) => {
   const [animatedValues, setAnimatedValues] = useState({
     years: 0,
     days: 0,
@@ -11,7 +11,7 @@ const MilestoneOfLove = ({ onNext, partnerName = 'Ananya', age = 21, milestoneDa
   });
   const containerRef = useRef(null);
 
-  const parsedAge = parseInt(age, 10) || 21;
+  const parsedAge = parseInt(age, 10) || 20;
   const targetDays = parsedAge * 365 + Math.floor(parsedAge / 4);
   const targetHours = targetDays * 24;
   const targetMinutes = targetHours * 60;

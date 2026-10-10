@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import confetti from 'canvas-confetti';
 import { audio } from '../utils/audioEngine';
 
-const BirthdayCakeBlow = ({ onNext, partnerName = 'Ananya', partnerAge = 21, cakeData }) => {
+const BirthdayCakeBlow = ({ onNext, partnerName = 'Debuu', partnerAge = 20, cakeData }) => {
   const [candlesLit, setCandlesLit] = useState(true);
   const [isListeningMic, setIsListeningMic] = useState(false);
   const [sliceCut, setSliceCut] = useState(false);

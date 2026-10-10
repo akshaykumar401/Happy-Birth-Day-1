@@ -6,7 +6,7 @@ import { audio } from '../utils/audioEngine';
 const GrandFinaleCelebration = ({
   onRestart,
   partnerName = 'Ananya',
-  partnerAge = 21,
+  partnerAge = 20,
   senderName = 'Forever Yours ❤️',
   finaleData,
 }) => {
@@ -236,7 +236,7 @@ const GrandFinaleCelebration = ({
           <div className="flex items-center gap-2 px-4 py-1 rounded-full bg-white/90 border border-amber-300 shadow-[0_4px_15px_rgba(245,158,11,0.25)] mb-2 animate-bounce">
             <span className="text-amber-500 text-sm">👑</span>
             <span className="font-serif-luxury font-bold text-xs uppercase tracking-widest text-rose-950">
-              Queen of My Heart • 21 Glorious Years
+              Queen of My Heart • 20 Glorious Years
             </span>
             <span className="text-amber-500 text-sm">👑</span>
           </div>
