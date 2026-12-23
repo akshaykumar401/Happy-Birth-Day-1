@@ -1,112 +1,170 @@
-import { useState, useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
+import { getPerfConfig } from '../utils/deviceTier';
 
-const BackgroundAmbiance = () => {
-  const [ambientHearts] = useState(() => 
-    Array.from({ length: 28 }, (_, i) => ({
-      id: i,
-      left: Math.random() * 100,
-      size: Math.random() * 18 + 14,
-      duration: Math.random() * 12 + 12,
-      delay: Math.random() * 8,
-      opacity: Math.random() * 0.5 + 0.3,
-      symbol: ['🌸', '❤', '✨', '💕', '🌷', '🫧'][Math.floor(Math.random() * 6)],
-      color: ['#f43f5e', '#ec4899', '#fb7185', '#fda4af', '#f472b6', '#f59e0b'][Math.floor(Math.random() * 6)]
-    }))
-  );
+const FAIRY_BULBS = Array.from({ length: 16 }, (_, i) => {
+  const palette = ['#fbbf24', '#f472b6', '#ffffff', '#fda4af', '#fde68a', '#34d399'];
+  const t = i / 15;
+  const sag = Math.sin(t * Math.PI) * 26;
+  return {
+    id: i,
+    left: `${3 + t * 94}%`,
+    top: `${6 + sag}px`,
+    color: palette[i % palette.length],
+    delay: (i * 0.28) % 2.8,
+  };
+});
 
-  const [stars] = useState(() => 
-    Array.from({ length: 40 }, (_, i) => ({
-      id: i,
-      left: Math.random() * 100,
-      top: Math.random() * 100,
-      size: Math.random() * 3 + 1.5,
-      duration: Math.random() * 3 + 2,
-      delay: Math.random() * 4,
-      opacity: Math.random() * 0.6 + 0.2
-    }))
-  );
-
+const BackgroundAmbiance = ({ liteMode = false }) => {
+  const containerRef = useRef(null);
   const canvasRef = useRef(null);
   const sparklesRef = useRef([]);
 
+  const [twinkles] = useState(() =>
+    Array.from({ length: 24 }, (_, i) => ({
+      id: i,
+      left: Math.random() * 100,
+      top: Math.random() * 90,
+      size: Math.random() * 2.8 + 1.4,
+      duration: Math.random() * 3 + 2.2,
+      delay: Math.random() * 4,
+      color: i % 3 === 0 ? '#f59e0b' : i % 3 === 1 ? '#f472b6' : '#ffffff',
+    }))
+  );
+
   useEffect(() => {
-    // GSAP background subtle pulse
-    gsap.to('.gsap-bg-orb-1', {
-      scale: 1.2,
-      x: 30,
-      y: 20,
-      duration: 8,
-      repeat: -1,
-      yoyo: true,
-      ease: 'sine.inOut'
-    });
-    gsap.to('.gsap-bg-orb-2', {
-      scale: 1.15,
-      x: -30,
-      y: -25,
-      duration: 10,
-      repeat: -1,
-      yoyo: true,
-      ease: 'sine.inOut'
-    });
+    const perf = getPerfConfig(liteMode ? true : null);
+
+    // Subtle orb drift on non-low-end devices only
+    const gctx = gsap.context(() => {
+      if (!perf.isLowEnd) {
+        gsap.to('.gsap-orb-pink', {
+          x: 32,
+          y: 20,
+          duration: 10,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+        });
+        gsap.to('.gsap-orb-gold', {
+          x: -28,
+          y: -22,
+          duration: 12,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+        });
+      }
+    }, containerRef);
 
     const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
+    if (!canvas) return () => gctx.revert();
+    const ctx = canvas.getContext('2d', { alpha: true });
 
     const resize = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
     };
     resize();
-    window.addEventListener('resize', resize);
+    window.addEventListener('resize', resize, { passive: true });
+
+    const snowflakes = Array.from({ length: perf.canvasSnow2D }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 3.2 + 1.3,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: Math.random() * 0.8 + 0.42,
+      sway: Math.random() * Math.PI * 2,
+      swaySpeed: Math.random() * 0.018 + 0.008,
+      alpha: Math.random() * 0.6 + 0.25,
+      kind: Math.random() > (perf.isLowEnd ? 0.92 : 0.78) ? 'crystal' : Math.random() > 0.62 ? 'pink' : 'snow',
+      rot: Math.random() * Math.PI * 2,
+      vRot: (Math.random() - 0.5) * 0.014,
+    }));
+
+    const drawCrystal = (x, y, radius, rotation, color, alpha) => {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rotation);
+      ctx.globalAlpha = alpha;
+      ctx.strokeStyle = color;
+      ctx.lineWidth = Math.max(0.9, radius * 0.22);
+      ctx.lineCap = 'round';
+      for (let i = 0; i < 6; i++) {
+        ctx.rotate(Math.PI / 3);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(0, -radius * 1.85);
+        ctx.stroke();
+      }
+      ctx.restore();
+    };
 
     let animationId;
+    let isHidden = document.hidden;
 
     const render = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (!isHidden) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      const now = Date.now();
-      const sparkles = sparklesRef.current;
+        for (let i = 0; i < snowflakes.length; i++) {
+          const f = snowflakes[i];
+          f.sway += f.swaySpeed;
+          f.x += f.vx + Math.sin(f.sway) * 0.34;
+          f.y += f.vy;
+          f.rot += f.vRot;
 
-      for (let i = sparkles.length - 1; i >= 0; i--) {
-        const s = sparkles[i];
-        const age = now - s.birth;
-        if (age > s.life) {
-          sparkles.splice(i, 1);
-          continue;
+          if (f.y > canvas.height + 16) {
+            f.y = -16;
+            f.x = Math.random() * canvas.width;
+          }
+          if (f.x > canvas.width + 16) f.x = -16;
+          if (f.x < -16) f.x = canvas.width + 16;
+
+          if (f.kind === 'crystal') {
+            drawCrystal(f.x, f.y, f.r, f.rot, '#ffffff', f.alpha * 0.85);
+          } else if (f.kind === 'pink') {
+            ctx.save();
+            ctx.translate(f.x, f.y);
+            ctx.rotate(f.rot);
+            ctx.globalAlpha = f.alpha * 0.55;
+            ctx.fillStyle = '#f472b6';
+            ctx.beginPath();
+            ctx.ellipse(0, 0, f.r * 1.5, f.r * 0.9, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          } else {
+            ctx.save();
+            ctx.globalAlpha = f.alpha;
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
         }
 
-        const progress = age / s.life;
-        const alpha = Math.max(0, 1 - progress);
-
-        s.x += s.vx;
-        s.y += s.vy;
-        s.rotation += s.vRot;
-
-        ctx.save();
-        ctx.translate(s.x, s.y);
-        ctx.rotate(s.rotation);
-        ctx.globalAlpha = alpha * s.baseAlpha;
-
-        if (s.isPetal) {
-          // Draw soft pink petal
+        // Pointer sparkles (skipped on ultra-low or kept tiny)
+        const now = Date.now();
+        const sparkles = sparklesRef.current;
+        for (let i = sparkles.length - 1; i >= 0; i--) {
+          const s = sparkles[i];
+          const age = now - s.birth;
+          if (age > s.life) {
+            sparkles.splice(i, 1);
+            continue;
+          }
+          const p = age / s.life;
+          s.x += s.vx;
+          s.y += s.vy;
+          ctx.save();
+          ctx.globalAlpha = (1 - p) * s.baseAlpha;
           ctx.fillStyle = s.color;
           ctx.beginPath();
-          ctx.ellipse(0, 0, s.size * 1.5, s.size * 0.9, 0, 0, Math.PI * 2);
+          ctx.arc(s.x, s.y, s.size * (1 - p * 0.45), 0, Math.PI * 2);
           ctx.fill();
-        } else {
-          // Draw glowing golden sparkle
-          ctx.fillStyle = s.color;
-          ctx.shadowColor = s.color;
-          ctx.shadowBlur = 8;
-          ctx.beginPath();
-          ctx.arc(0, 0, s.size * (1 - progress * 0.4), 0, Math.PI * 2);
-          ctx.fill();
+          ctx.restore();
         }
-
-        ctx.restore();
       }
 
       animationId = requestAnimationFrame(render);
@@ -114,115 +172,120 @@ const BackgroundAmbiance = () => {
 
     render();
 
-    const addTrailPoint = (x, y) => {
-      const colors = ['#f43f5e', '#ec4899', '#fb7185', '#fbbf24', '#fde047', '#fda4af'];
-      for (let i = 0; i < 2; i++) {
-        sparklesRef.current.push({
-          x: x + (Math.random() * 16 - 8),
-          y: y + (Math.random() * 16 - 8),
-          vx: (Math.random() - 0.5) * 1.2,
-          vy: (Math.random() - 0.5) * 1.2 + 0.3,
-          size: Math.random() * 3 + 2,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          rotation: Math.random() * Math.PI,
-          vRot: (Math.random() - 0.5) * 0.05,
-          birth: Date.now(),
-          life: 800 + Math.random() * 400,
-          baseAlpha: 0.85,
-          isPetal: Math.random() > 0.6
-        });
-      }
+    const onVisibility = () => {
+      isHidden = document.hidden;
+    };
 
-      if (sparklesRef.current.length > 70) {
+    const addTrail = (x, y) => {
+      if (perf.maxTrailSparkles <= 0) return;
+      const colors = ['#ec4899', '#f9a8d4', '#fbbf24', '#ffffff', '#10b981'];
+      sparklesRef.current.push({
+        x: x + (Math.random() * 12 - 6),
+        y: y + (Math.random() * 12 - 6),
+        vx: (Math.random() - 0.5) * 0.9,
+        vy: (Math.random() - 0.5) * 0.9 + 0.3,
+        size: Math.random() * 2.4 + 1.5,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        birth: Date.now(),
+        life: 620,
+        baseAlpha: 0.78,
+      });
+      if (sparklesRef.current.length > perf.maxTrailSparkles) {
         sparklesRef.current.shift();
       }
     };
 
-    const handleMouseMove = (e) => addTrailPoint(e.clientX, e.clientY);
-    const handleTouchMove = (e) => {
-      if (e.touches[0]) addTrailPoint(e.touches[0].clientX, e.touches[0].clientY);
+    const onMove = (e) => {
+      if (e.pointerType !== 'touch') addTrail(e.clientX, e.clientY);
     };
 
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    window.addEventListener('touchmove', handleTouchMove, { passive: true });
+    window.addEventListener('pointermove', onMove, { passive: true });
+    document.addEventListener('visibilitychange', onVisibility);
 
     return () => {
       window.removeEventListener('resize', resize);
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('touchmove', handleTouchMove);
+      window.removeEventListener('pointermove', onMove);
+      document.removeEventListener('visibilitychange', onVisibility);
       cancelAnimationFrame(animationId);
+      gctx.revert();
     };
-  }, []);
+  }, [liteMode]);
 
   return (
-    <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-      {/* Light Pink Dreamy Theme Background Gradients */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#fff2f6] via-[#fce7ef] to-[#fad2e1]" />
-      
-      {/* Pastel Glowing Blush Orbs (Animated by GSAP) */}
-      <div className="gsap-bg-orb-1 absolute -top-24 -left-24 w-[600px] h-[600px] bg-gradient-to-tr from-pink-300/35 via-rose-200/25 to-transparent rounded-full blur-[120px]" />
-      <div className="gsap-bg-orb-2 absolute -bottom-24 -right-24 w-[650px] h-[650px] bg-gradient-to-bl from-rose-300/30 via-pink-200/25 to-transparent rounded-full blur-[140px]" />
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[700px] h-[700px] bg-amber-200/15 rounded-full blur-[160px]" />
+    <div ref={containerRef} className="fixed inset-0 pointer-events-none overflow-hidden z-0">
+      {/* Lush Blush-Pearl Winter Base Gradient */}
+      <div className="absolute inset-0 bg-gradient-to-br from-[#fff8fc] via-[#fde8f2] to-[#f6cfe3]" />
+      <div className="absolute inset-0 bg-medical-frost opacity-70" />
 
-      {/* Twinkling pastel starlight */}
-      {stars.map((star) => (
-        <div
-          key={star.id}
-          className="absolute rounded-full bg-amber-300 shadow-[0_0_8px_rgba(251,191,36,0.6)]"
-          style={{
-            left: `${star.left}%`,
-            top: `${star.top}%`,
-            width: `${star.size}px`,
-            height: `${star.size}px`,
-            opacity: star.opacity,
-            animation: `pulse ${star.duration}s infinite ease-in-out ${star.delay}s`,
-          }}
-        />
-      ))}
+      {/* Zero-Blur Radial Gradient Halos (10× faster than CSS blur-[140px] on mobile GPUs!) */}
+      <div
+        className="gsap-orb-pink absolute -top-40 -left-40 w-[680px] h-[680px] rounded-full will-change-transform"
+        style={{
+          background: 'radial-gradient(circle, rgba(244,114,182,0.3) 0%, rgba(251,207,232,0.14) 45%, transparent 72%)',
+        }}
+      />
+      <div
+        className="gsap-orb-gold absolute -bottom-40 -right-40 w-[700px] h-[700px] rounded-full will-change-transform"
+        style={{
+          background: 'radial-gradient(circle, rgba(251,191,36,0.24) 0%, rgba(249,168,212,0.12) 48%, transparent 74%)',
+        }}
+      />
+      <div
+        className="absolute top-1/4 right-1/4 w-[480px] h-[480px] rounded-full"
+        style={{
+          background: 'radial-gradient(circle, rgba(52,211,153,0.14) 0%, transparent 70%)',
+        }}
+      />
 
-      {/* Floating upward romantic pink petals and symbols */}
-      {ambientHearts.map((heart) => (
-        <div
-          key={heart.id}
-          className="absolute select-none pointer-events-none"
-          style={{
-            left: `${heart.left}%`,
-            bottom: '-50px',
-            fontSize: `${heart.size}px`,
-            color: heart.color,
-            opacity: heart.opacity,
-            filter: `drop-shadow(0 0 6px ${heart.color}55)`,
-            animation: `driftUpLightPink ${heart.duration}s cubic-bezier(0.4, 0, 0.2, 1) infinite ${heart.delay}s`,
-          }}
-        >
-          {heart.symbol}
-        </div>
-      ))}
+      {/* Soft Christmas Fairy-Light Garland (desktop) */}
+      <div className="hidden sm:block absolute top-0 left-0 right-0 h-14 z-10 pointer-events-none">
+        <svg viewBox="0 0 1200 60" preserveAspectRatio="none" className="w-full h-14 opacity-50">
+          <path d="M0 4 Q 600 62 1200 4" fill="none" stroke="#d97706" strokeWidth="1.5" strokeOpacity="0.45" />
+        </svg>
+        {FAIRY_BULBS.map((b) => (
+          <div
+            key={b.id}
+            className="absolute -translate-x-1/2 animate-fairy-twinkle rounded-full"
+            style={{
+              left: b.left,
+              top: b.top,
+              width: '8px',
+              height: '8px',
+              backgroundColor: b.color,
+              boxShadow: liteMode ? `0 0 6px ${b.color}` : `0 0 12px 3px ${b.color}bb`,
+              animationDelay: `${b.delay}s`,
+            }}
+          />
+        ))}
+      </div>
 
-      {/* Interactive Cursor Canvas */}
+      {/* Delicate Twinkling Stars */}
+      {!liteMode &&
+        twinkles.map((s) => (
+          <div
+            key={s.id}
+            className="absolute rounded-full"
+            style={{
+              left: `${s.left}%`,
+              top: `${s.top}%`,
+              width: `${s.size}px`,
+              height: `${s.size}px`,
+              backgroundColor: s.color,
+              boxShadow: `0 0 8px ${s.color}`,
+              animation: `fairyTwinkle ${s.duration}s infinite ease-in-out ${s.delay}s`,
+            }}
+          />
+        ))}
+
+      {/* Decorative Corner Frost Filigree */}
+      <div className="hidden lg:block fixed bottom-6 left-6 text-pink-300/45 text-5xl font-serif-luxury select-none pointer-events-none">
+        ❄
+      </div>
+      <div className="hidden lg:block fixed bottom-6 right-6 text-amber-300/45 text-5xl font-serif-luxury select-none pointer-events-none">
+        ✦
+      </div>
+
       <canvas ref={canvasRef} className="absolute inset-0 pointer-events-none z-10" />
-
-      <style>{`
-        @keyframes driftUpLightPink {
-          0% {
-            transform: translateY(0) translateX(0) rotate(0deg) scale(0.85);
-            opacity: 0;
-          }
-          15% {
-            opacity: 0.8;
-          }
-          50% {
-            transform: translateY(-55vh) translateX(30px) rotate(45deg) scale(1);
-          }
-          85% {
-            opacity: 0.7;
-          }
-          100% {
-            transform: translateY(-120vh) translateX(-20px) rotate(90deg) scale(0.9);
-            opacity: 0;
-          }
-        }
-      `}</style>
     </div>
   );
 };

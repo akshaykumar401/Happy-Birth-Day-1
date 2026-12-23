@@ -11,12 +11,16 @@
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
+    "animejs": "^5.1.0",
     "canvas-confetti": "^1.9.4",
+    "framer-motion": "^15.0.3",
     "gsap": "^3.15.0",
+    "lucide-react": "^1.96.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "remixicon": "^4.9.1",
-    "tailwindcss": "^4.3.3"
+    "tailwindcss": "^4.3.3",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

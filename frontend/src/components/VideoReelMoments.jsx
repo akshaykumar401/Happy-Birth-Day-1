@@ -1,56 +1,64 @@
 import { useState, useRef, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import gsap from 'gsap';
-import confetti from 'canvas-confetti';
+import {
+  Play,
+  Pause,
+  Volume2,
+  VolumeX,
+  ChevronLeft,
+  ChevronRight,
+  Sparkles,
+  Smartphone,
+  Film,
+  ArrowRight,
+  Snowflake,
+} from 'lucide-react';
 import { audio } from '../utils/audioEngine';
+import { launchMiniSparkle } from '../utils/celebrationEffects';
 
-const VideoReelMoments = ({ onNext, partnerName = 'Debuu', videosData = [] }) => {
+const VideoReelMoments = ({ onNext, partnerName = 'Divya Rani', videosData = [] }) => {
   const [moments] = useState(videosData);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [isAutoPlaying, setIsAutoPlaying] = useState(false);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(false);
   const [progress, setProgress] = useState(0);
-  const [aspectMode, setAspectMode] = useState('reel'); // 'reel' (9:16) | 'cinema' (16:9)
-  const [floatingHearts, setFloatingHearts] = useState([]);
+  const [aspectMode, setAspectMode] = useState('reel');
+  const [floatingSparkles, setFloatingSparkles] = useState([]);
 
   const containerRef = useRef(null);
   const stageCardRef = useRef(null);
   const videoRef = useRef(null);
-  const heartIdRef = useRef(0);
-  const autoPlayTimerRef = useRef(null);
+  const sparkIdRef = useRef(0);
 
   const current = moments[currentIndex] || moments[0] || {};
-  const isVideo = current.img?.endsWith('.mp4') || current.img?.includes('.mp4') || current.video;
+  const isVideo = current.img?.endsWith('.mp4') || current.img?.includes('.mp4');
 
   useEffect(() => {
-    // GSAP entrance on mount
     const ctx = gsap.context(() => {
-      gsap.fromTo('.gsap-cinema-header',
-        { y: -20, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.6, ease: 'power2.out', clearProps: 'all' }
+      gsap.fromTo(
+        '.gsap-cinema-header',
+        { y: -16, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out', clearProps: 'all' }
       );
-      gsap.fromTo('.gsap-cinema-stage',
-        { scale: 0.9, opacity: 0, y: 25 },
-        { scale: 1, opacity: 1, y: 0, duration: 0.7, ease: 'back.out(1.4)', clearProps: 'all' }
+      gsap.fromTo(
+        '.gsap-cinema-stage',
+        { scale: 0.92, opacity: 0, y: 22 },
+        { scale: 1, opacity: 1, y: 0, duration: 0.7, ease: 'back.out(1.4)', clearProps: 'all', delay: 0.08 }
       );
     }, containerRef);
 
     return () => ctx.revert();
   }, []);
 
-  // When changing moment, reset video and progress
   useEffect(() => {
-    setProgress(0);
-    setIsPlaying(true);
-    if (videoRef.current) {
-      videoRef.current.currentTime = 0;
-      videoRef.current.play().catch(() => {
-        // Autoplay policy fallback: mute and play
-        if (videoRef.current) {
-          videoRef.current.muted = true;
-          setIsMuted(true);
-          videoRef.current.play().catch(() => {});
-        }
+    const vid = videoRef.current;
+    if (vid) {
+      vid.currentTime = 0;
+      vid.play().catch(() => {
+        vid.muted = true;
+        setIsMuted(true);
+        vid.play().catch(() => {});
       });
     }
   }, [currentIndex]);
@@ -58,23 +66,20 @@ const VideoReelMoments = ({ onNext, partnerName = 'Debuu', videosData = [] }) =>
   const handleSelectMoment = (idx) => {
     audio.playTap();
     if (idx === currentIndex) return;
+    setProgress(0);
+    setIsPlaying(true);
     setCurrentIndex(idx);
-
     if (stageCardRef.current) {
-      gsap.fromTo(stageCardRef.current,
-        { opacity: 0.75, scale: 0.98 },
+      gsap.fromTo(
+        stageCardRef.current,
+        { opacity: 0.72, scale: 0.97 },
         { opacity: 1, scale: 1, duration: 0.4, ease: 'power2.out', clearProps: 'all' }
       );
     }
   };
 
-  const handleNextMoment = () => {
-    handleSelectMoment((currentIndex + 1) % moments.length);
-  };
-
-  const handlePrevMoment = () => {
-    handleSelectMoment((currentIndex - 1 + moments.length) % moments.length);
-  };
+  const handleNext = () => handleSelectMoment((currentIndex + 1) % moments.length);
+  const handlePrev = () => handleSelectMoment((currentIndex - 1 + moments.length) % moments.length);
 
   const togglePlayPause = () => {
     audio.playTap();
@@ -95,153 +100,112 @@ const VideoReelMoments = ({ onNext, partnerName = 'Debuu', videosData = [] }) =>
     const nextMuted = !isMuted;
     videoRef.current.muted = nextMuted;
     setIsMuted(nextMuted);
-
-    // If video has sound unmuted, pause background music so video song is heard clearly!
-    if (!nextMuted) {
-      audio.pause();
-    }
+    if (!nextMuted) audio.pause();
   };
 
   const handleTimeUpdate = () => {
-    if (videoRef.current && videoRef.current.duration) {
-      const p = (videoRef.current.currentTime / videoRef.current.duration) * 100;
-      setProgress(p);
+    if (videoRef.current?.duration) {
+      setProgress((videoRef.current.currentTime / videoRef.current.duration) * 100);
     }
-  };
-
-  const handleVideoEnded = () => {
-    // Automatically advance to next reel on end!
-    handleNextMoment();
   };
 
   const handleSeek = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    const clickX = e.clientX - rect.left;
-    const percentage = clickX / rect.width;
-    if (videoRef.current && videoRef.current.duration) {
-      videoRef.current.currentTime = percentage * videoRef.current.duration;
-      setProgress(percentage * 100);
+    const pct = (e.clientX - rect.left) / rect.width;
+    if (videoRef.current?.duration) {
+      videoRef.current.currentTime = pct * videoRef.current.duration;
+      setProgress(pct * 100);
     }
   };
 
-  const handleSendLove = (e) => {
+  const handleSendBlessing = (e) => {
     audio.playTap();
-    heartIdRef.current += 1;
-    const currentId = heartIdRef.current;
-    const emojis = ['💖', '💕', '✨', '🌹', '🥰'];
-    const chosenEmoji = emojis[currentId % emojis.length];
-
-    let clientX = window.innerWidth / 2;
-    let clientY = window.innerHeight / 2;
-    if (e?.clientX) {
-      clientX = e.clientX;
-      clientY = e.clientY;
-    }
-
+    sparkIdRef.current += 1;
+    const id = sparkIdRef.current;
+    const symbols = ['❄', '✨', '💗', '⭐', '🌟'];
     const rect = containerRef.current?.getBoundingClientRect();
-    const x = rect ? clientX - rect.left : window.innerWidth / 2;
-    const y = rect ? clientY - rect.top : 250;
+    const x = rect ? e.clientX - rect.left : window.innerWidth / 2;
+    const y = rect ? e.clientY - rect.top : 240;
 
-    const newHeart = {
-      id: currentId,
-      x,
-      y,
-      emoji: chosenEmoji
-    };
-
-    setFloatingHearts((prev) => [...prev.slice(-6), newHeart]);
+    setFloatingSparkles((prev) => [...prev.slice(-6), { id, x, y, symbol: symbols[id % symbols.length] }]);
     setTimeout(() => {
-      setFloatingHearts((prev) => prev.filter((h) => h.id !== currentId));
-    }, 1500);
+      setFloatingSparkles((prev) => prev.filter((item) => item.id !== id));
+    }, 1400);
 
-    confetti({
-      particleCount: 35,
-      spread: 60,
-      origin: {
-        x: clientX / window.innerWidth,
-        y: clientY / window.innerHeight
-      },
-      colors: ['#f43f5e', '#ec4899', '#fda4af', '#fbbf24']
-    });
+    launchMiniSparkle(e.clientX / window.innerWidth, e.clientY / window.innerHeight);
   };
 
   return (
-    <div ref={containerRef} className="relative min-h-[85vh] w-full flex flex-col items-center justify-center p-3 sm:p-6 text-center select-none overflow-hidden">
-      
-      {/* Soft Ambient Light Pink Aura */}
-      <div className="absolute w-[650px] h-[650px] rounded-full bg-radial from-rose-300/25 via-pink-200/15 to-transparent blur-3xl pointer-events-none" />
+    <div
+      ref={containerRef}
+      className="relative min-h-[82vh] w-full flex flex-col items-center justify-center p-3 sm:p-6 text-center select-none overflow-hidden"
+    >
+      <div className="absolute w-[640px] h-[640px] rounded-full bg-radial from-pink-300/25 via-amber-100/15 to-transparent blur-3xl pointer-events-none" />
 
-      {/* Floating Interactive Hearts on Screen */}
-      {floatingHearts.map((heart) => (
+      {floatingSparkles.map((s) => (
         <span
-          key={heart.id}
-          className="absolute z-50 pointer-events-none text-3xl animate-fade-in"
-          style={{
-            left: heart.x,
-            top: heart.y,
-            transform: 'translate(-50%, -50%)',
-            animation: 'floatPetal 1.4s ease-out forwards'
-          }}
+          key={s.id}
+          className="absolute z-50 pointer-events-none text-3xl floating-petal"
+          style={{ left: s.x, top: s.y }}
         >
-          {heart.emoji}
+          {s.symbol}
         </span>
       ))}
 
-      {/* Floating Header */}
+      {/* Header */}
       <div className="gsap-cinema-header relative z-10 flex flex-col items-center mb-3 max-w-lg px-2">
-        <span className="font-mono text-xs uppercase tracking-widest text-rose-700 font-bold mb-1">
-          ✦ Living Video Keepsakes • {moments.length} Chapters of Love ✦
+        <span className="font-clinical-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] text-pink-700 font-bold mb-1">
+          Living Keepsakes • {moments.length} Winter Chapters
         </span>
-        <h2 className="text-3xl sm:text-5xl font-serif-luxury text-rose-950 leading-tight">
-          Moments That Breathe & Live
+        <h2 className="text-3xl sm:text-5xl font-serif-luxury text-pink-950 font-semibold leading-tight">
+          Moments in Motion
         </h2>
-        <p className="text-xs sm:text-sm text-rose-900/90 font-medium mt-1 max-w-md">
-          {moments.length} moving chapters carved into the stars, forever dedicated to <span className="font-bold text-rose-700">{partnerName}</span>:
+        <p className="text-xs sm:text-sm text-pink-900/75 font-medium mt-1 max-w-md">
+          Dedicated with gratitude and Christmas blessings to <strong className="text-pink-700">{partnerName}</strong>:
         </p>
 
-        {/* View Aspect Ratio Switcher */}
-        <div className="flex items-center gap-2 mt-2.5 bg-white/90 border border-rose-300 p-1 rounded-full shadow-xs">
-          <button
-            onClick={() => setAspectMode('reel')}
-            className={`px-3.5 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-              aspectMode === 'reel'
-                ? 'bg-rose-500 text-white shadow-xs'
-                : 'text-rose-700 hover:text-rose-950'
-            }`}
-          >
-            <span>📱 Reel Mode</span>
-          </button>
-          <button
-            onClick={() => setAspectMode('cinema')}
-            className={`px-3.5 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-              aspectMode === 'cinema'
-                ? 'bg-rose-500 text-white shadow-xs'
-                : 'text-rose-700 hover:text-rose-950'
-            }`}
-          >
-            <span>🎬 Cinema Mode</span>
-          </button>
+        {/* Aspect Toggle with Framer Motion layoutId */}
+        <div className="relative flex items-center gap-1 mt-2.5 bg-white/90 border border-pink-300 p-1 rounded-full shadow-xs">
+          {[
+            { id: 'reel', label: 'Reel', Icon: Smartphone },
+            { id: 'cinema', label: 'Cinema', Icon: Film },
+          ].map(({ id, label, Icon }) => {
+            const active = aspectMode === id;
+            return (
+              <button
+                key={id}
+                onClick={() => setAspectMode(id)}
+                className={`relative px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
+                  active ? 'text-white' : 'text-pink-700 hover:text-pink-950'
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="videoModePill"
+                    transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                    className="absolute inset-0 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 shadow-xs"
+                  />
+                )}
+                <Icon className="w-3.5 h-3.5 relative z-10" />
+                <span className="relative z-10">{label}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {/* ===================== CINEMATIC SHOWCASE STAGE ===================== */}
-      <div
-        ref={stageCardRef}
-        className="gsap-cinema-stage relative z-10 w-full flex flex-col items-center my-1"
-      >
-        {/* Main Cinematic Visual Frame with Responsive Height */}
+      {/* Video Stage */}
+      <div ref={stageCardRef} className="gsap-cinema-stage relative z-10 w-full flex flex-col items-center my-1">
         <div
-          className={`relative w-full rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(244,63,94,0.22)] border-2 border-rose-300 bg-black group transition-all duration-300 ${
+          className={`relative w-full rounded-3xl overflow-hidden shadow-[0_24px_55px_rgba(219,39,119,0.22)] border-2 border-pink-300 bg-black transition-all duration-300 ${
             aspectMode === 'reel'
-              ? 'max-w-[340px] sm:max-w-[380px] aspect-[9/16] min-h-[500px] max-h-[75vh]'
-              : 'max-w-2xl aspect-[16/10] sm:aspect-video min-h-[320px]'
+              ? 'max-w-[340px] sm:max-w-[380px] aspect-[9/16] min-h-[480px] max-h-[72vh]'
+              : 'max-w-2xl aspect-[16/10] sm:aspect-video min-h-[300px]'
           }`}
         >
-          {/* Video or Image with Ambient Blurred Backdrop */}
           <div className="absolute inset-0 overflow-hidden cursor-pointer" onClick={togglePlayPause}>
             {isVideo ? (
               <>
-                {/* Blurred ambient backdrop so portrait videos have gorgeous glow */}
                 <video
                   src={current.img}
                   className="absolute inset-0 w-full h-full object-cover blur-2xl opacity-40 scale-110 pointer-events-none"
@@ -249,8 +213,8 @@ const VideoReelMoments = ({ onNext, partnerName = 'Debuu', videosData = [] }) =>
                   loop
                   muted
                   playsInline
+                  preload="metadata"
                 />
-                {/* Main Crystal-Clear Video Player */}
                 <video
                   ref={videoRef}
                   key={current.img}
@@ -259,171 +223,156 @@ const VideoReelMoments = ({ onNext, partnerName = 'Debuu', videosData = [] }) =>
                   autoPlay
                   loop
                   playsInline
+                  preload="metadata"
                   muted={isMuted}
                   onTimeUpdate={handleTimeUpdate}
-                  onEnded={handleVideoEnded}
+                  onEnded={handleNext}
                   onPlay={() => setIsPlaying(true)}
                   onPause={() => setIsPlaying(false)}
                 />
               </>
             ) : (
-              <img
-                src={current.img}
-                alt={current.title}
-                className="w-full h-full object-cover animate-ken-burns"
-              />
+              <img src={current.img} alt={current.title} className="w-full h-full object-cover animate-ken-burns" />
             )}
 
-            {/* Ambient Lighting Gradients */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/50 pointer-events-none z-10" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/88 via-black/15 to-black/48 pointer-events-none z-10" />
 
-            {/* Center Play/Pause Overlay Indicator on Pause */}
             {!isPlaying && (
               <div className="absolute inset-0 z-30 flex items-center justify-center bg-black/35 pointer-events-none">
-                <div className="w-16 h-16 rounded-full bg-rose-500/80 backdrop-blur-md text-white flex items-center justify-center shadow-xl transform scale-110 animate-pulse">
-                  <i className="ri-play-fill text-3xl ml-1"></i>
+                <div className="w-16 h-16 rounded-full bg-pink-500/85 backdrop-blur-md text-white flex items-center justify-center shadow-xl">
+                  <Play className="w-7 h-7 ml-1" />
                 </div>
               </div>
             )}
           </div>
 
-          {/* Top Bar: Chapter Tag, Sound Toggle, and Send Love Button */}
+          {/* Top Bar */}
           <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-30 pointer-events-auto">
-            {/* Chapter Tag */}
-            <div className="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-white text-[11px] font-mono uppercase tracking-wider border border-white/20 flex items-center gap-1.5 shadow-sm">
-              <span>{current.icon}</span>
-              <span className="font-bold truncate max-w-[100px] sm:max-w-none">{current.tag}</span>
-              <span className="text-rose-300">#{currentIndex + 1}/{moments.length}</span>
+            <div className="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-white text-[11px] font-clinical-mono uppercase tracking-wider border border-white/20 flex items-center gap-1.5">
+              <Snowflake className="w-3 h-3 text-sky-300" />
+              <span className="font-bold">{current.tag}</span>
+              <span className="text-pink-300">
+                #{currentIndex + 1}/{moments.length}
+              </span>
             </div>
 
-            {/* Controls: Audio Unmute, Play/Pause, Heart Shower */}
             <div className="flex items-center gap-1.5">
               {isVideo && (
                 <button
                   onClick={toggleMute}
-                  className={`px-2.5 py-1 rounded-full backdrop-blur-md text-xs font-mono flex items-center gap-1 border transition-all cursor-pointer shadow-md ${
+                  className={`px-2.5 py-1 rounded-full backdrop-blur-md text-[11px] font-clinical-mono flex items-center gap-1 border cursor-pointer transition-all ${
                     isMuted
                       ? 'bg-black/60 text-white/90 border-white/25 hover:bg-black/80'
-                      : 'bg-rose-500/90 text-white border-rose-300 shadow-[0_0_12px_rgba(244,63,94,0.6)] animate-pulse'
+                      : 'bg-pink-500/90 text-white border-pink-300 shadow-[0_0_12px_rgba(236,72,153,0.6)]'
                   }`}
-                  title={isMuted ? "Unmute Video Song" : "Mute Video"}
                 >
-                  <i className={`text-xs ${isMuted ? 'ri-volume-mute-fill text-rose-300' : 'ri-volume-up-fill text-yellow-300'}`}></i>
-                  <span className="text-[11px] font-semibold">{isMuted ? 'Muted' : 'Sound ON ♫'}</span>
+                  {isMuted ? <VolumeX className="w-3.5 h-3.5 text-pink-300" /> : <Volume2 className="w-3.5 h-3.5 text-amber-200" />}
+                  <span>{isMuted ? 'Muted' : 'ON'}</span>
                 </button>
               )}
 
               <button
                 onClick={togglePlayPause}
-                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-black/60 backdrop-blur-md text-white/90 flex items-center justify-center border border-white/20 hover:bg-black/80 transition-transform active:scale-90 cursor-pointer"
-                title={isPlaying ? "Pause" : "Play"}
+                className="w-8 h-8 rounded-full bg-black/60 backdrop-blur-md text-white flex items-center justify-center border border-white/20 hover:bg-black/80 cursor-pointer"
               >
-                <i className={`text-xs sm:text-sm ${isPlaying ? 'ri-pause-line' : 'ri-play-line'}`}></i>
+                {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 ml-0.5" />}
               </button>
 
               <button
-                onClick={handleSendLove}
-                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-rose-500 hover:bg-rose-600 text-white flex items-center justify-center transition-transform hover:scale-110 active:scale-90 shadow-md cursor-pointer border border-white/30"
-                title="Send Love!"
+                onClick={handleSendBlessing}
+                className="w-8 h-8 rounded-full bg-pink-500 hover:bg-pink-600 text-white flex items-center justify-center shadow-md cursor-pointer border border-white/30"
+                title="Send Christmas Sparkle"
               >
-                <i className="ri-heart-fill text-xs sm:text-sm"></i>
+                <Sparkles className="w-3.5 h-3.5" />
               </button>
             </div>
           </div>
 
-          {/* Quick Nav Arrows on Side */}
+          {/* Nav Arrows */}
           <button
             onClick={(e) => {
               e.stopPropagation();
-              handlePrevMoment();
+              handlePrev();
             }}
-            className="absolute left-2 top-1/2 -translate-y-1/2 z-30 w-8 h-8 rounded-full bg-black/40 hover:bg-black/70 backdrop-blur-sm text-white flex items-center justify-center transition-transform hover:scale-110 active:scale-95 cursor-pointer border border-white/10 opacity-70 hover:opacity-100"
-            title="Previous Chapter"
+            className="absolute left-2 top-1/2 -translate-y-1/2 z-30 w-8 h-8 rounded-full bg-black/45 hover:bg-black/75 text-white flex items-center justify-center cursor-pointer border border-white/15"
           >
-            <i className="ri-arrow-left-s-line text-lg"></i>
+            <ChevronLeft className="w-4 h-4" />
           </button>
 
           <button
             onClick={(e) => {
               e.stopPropagation();
-              handleNextMoment();
+              handleNext();
             }}
-            className="absolute right-2 top-1/2 -translate-y-1/2 z-30 w-8 h-8 rounded-full bg-black/40 hover:bg-black/70 backdrop-blur-sm text-white flex items-center justify-center transition-transform hover:scale-110 active:scale-95 cursor-pointer border border-white/10 opacity-70 hover:opacity-100"
-            title="Next Chapter"
+            className="absolute right-2 top-1/2 -translate-y-1/2 z-30 w-8 h-8 rounded-full bg-black/45 hover:bg-black/75 text-white flex items-center justify-center cursor-pointer border border-white/15"
           >
-            <i className="ri-arrow-right-s-line text-lg"></i>
+            <ChevronRight className="w-4 h-4" />
           </button>
 
-          {/* Bottom Calligraphy & Romantic Poetry */}
+          {/* Bottom Quote */}
           <div className="absolute bottom-4 left-3 right-3 sm:left-4 sm:right-4 z-20 text-left text-white pointer-events-none">
-            <h3 className="font-serif-luxury text-lg sm:text-2xl font-bold drop-shadow-md text-white mb-0.5 leading-tight">
+            <h3 className="font-serif-luxury text-lg sm:text-xl font-bold drop-shadow-md leading-tight">
               {current.title}
             </h3>
-            <p className="font-handwriting-cute text-xl sm:text-2xl text-rose-200 drop-shadow-md leading-snug mb-0.5 line-clamp-2">
+            <p className="font-handwriting-cute text-xl sm:text-2xl text-pink-200 drop-shadow-md leading-snug mt-0.5 line-clamp-2">
               "{current.quote}"
             </p>
-            <p className="text-[10px] sm:text-xs text-white/80 font-mono tracking-wide drop-shadow-xs line-clamp-1">
+            <p className="text-[10px] sm:text-xs text-white/80 font-clinical-mono tracking-wide mt-0.5 line-clamp-1">
               {current.caption}
             </p>
           </div>
 
-          {/* Video Timeline Scrubber / Progress Bar */}
+          {/* Progress Scrubber */}
           <div
             onClick={handleSeek}
-            className="absolute bottom-0 left-0 right-0 h-1.5 bg-white/20 hover:h-2.5 transition-all cursor-pointer z-30"
-            title="Click to seek"
+            className="absolute bottom-0 left-0 right-0 h-1.5 bg-white/25 hover:h-2.5 transition-all cursor-pointer z-30"
           >
             <div
-              className="h-full bg-gradient-to-r from-rose-500 via-pink-400 to-amber-300 relative"
+              className="h-full bg-gradient-to-r from-pink-500 via-amber-300 to-emerald-400 relative"
               style={{ width: `${progress}%` }}
             >
-              <div className="absolute right-0 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-white shadow-xs" />
+              <div className="absolute right-0 top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-white shadow" />
             </div>
           </div>
         </div>
 
-        {/* Dynamic Filmstrip Selector Ribbon */}
+        {/* Selector Ribbon */}
         <div className="w-full max-w-xl mt-4 px-2">
-          <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-rose-700 font-bold mb-2">
-            <span>🎞️ {moments.length} Living Chapters</span>
-            <span className="text-[10px] text-rose-500 font-normal">Tap to jump to chapter</span>
-          </div>
-
           <div className="flex items-center justify-center gap-2 sm:gap-2.5 flex-wrap">
             {moments.map((m, idx) => (
-              <button
+              <motion.button
                 key={m.id || idx}
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.94 }}
                 onClick={() => handleSelectMoment(idx)}
-                className={`p-2 rounded-2xl cursor-pointer transition-all flex flex-col items-center justify-center text-center border-2 min-w-[62px] sm:min-w-[80px] ${
+                className={`px-3.5 py-2 rounded-2xl cursor-pointer transition-all flex flex-col items-center border-2 min-w-[68px] ${
                   currentIndex === idx
-                    ? 'bg-white border-rose-500 shadow-[0_4px_15px_rgba(244,63,94,0.3)] scale-105 ring-2 ring-rose-300'
-                    : 'bg-white/80 hover:bg-white border-rose-200 opacity-75 hover:opacity-100 hover:scale-102 shadow-xs'
+                    ? 'bg-white border-pink-500 shadow-[0_6px_18px_rgba(236,72,153,0.28)] ring-2 ring-pink-200'
+                    : 'bg-white/82 hover:bg-white border-pink-200 opacity-75 hover:opacity-100'
                 }`}
-                title={m.title}
               >
-                <span className="text-sm sm:text-base mb-0.5">{m.icon}</span>
-                <span className="text-[10px] font-mono font-bold text-rose-950 truncate max-w-full">
-                  #{idx + 1}
-                </span>
-                <span className="text-[9px] font-serif-luxury text-rose-700/80 truncate max-w-[65px] sm:max-w-none leading-tight font-semibold">
+                <span className="text-[10px] font-clinical-mono font-bold text-pink-950">#{idx + 1}</span>
+                <span className="text-[10px] font-serif-luxury text-pink-700 font-semibold whitespace-nowrap">
                   {m.tag}
                 </span>
-              </button>
+              </motion.button>
             ))}
           </div>
         </div>
 
-        {/* Continue Button to Finale */}
-        <button
+        {/* Continue to Finale */}
+        <motion.button
+          whileHover={{ scale: 1.05, y: -2 }}
+          whileTap={{ scale: 0.95 }}
           onClick={() => {
             audio.playTap();
             onNext();
           }}
-          className="mt-6 py-3.5 px-8 rounded-full bg-gradient-to-r from-rose-500 via-pink-500 to-rose-600 hover:from-rose-400 hover:to-pink-400 text-white font-serif-luxury tracking-wide text-sm flex items-center gap-2 shadow-[0_4px_25px_rgba(244,63,94,0.35)] transition-all cursor-pointer transform hover:scale-105 active:scale-95"
+          className="mt-6 py-3.5 px-8 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 hover:from-pink-400 hover:to-rose-400 text-white font-serif-luxury tracking-wide text-sm flex items-center gap-2 shadow-[0_10px_28px_rgba(236,72,153,0.34)] cursor-pointer"
         >
-          <span>Grand Birthday Finale 🎆</span>
-          <i className="ri-arrow-right-line text-lg"></i>
-        </button>
+          <span>Grand Christmas & Birthday Finale</span>
+          <ArrowRight className="w-4 h-4" />
+        </motion.button>
       </div>
     </div>
   );

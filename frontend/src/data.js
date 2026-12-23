@@ -1,11 +1,12 @@
 export const birthdayData = {
-  // 💖 Personal Details
-  partnerName: "Divya Rani",             // Name of the birthday person
-  partnerAge: 20,                    // Age they are turning
-  secretPin: "10102026",                 // 8-digit secret passcode to unlock (e.g., birthdate '12042005')
-  senderName: "Forever Yours ❤️",    // Your name or sign-off
+  // 🎀 Personal Details (Honoring our Healer, Guide & Birthday Star)
+  partnerName: "Divya Rani",
+  partnerTitle: "Future Healer & Guiding Light",
+  partnerAge: 20,
+  secretPin: "10102026",
+  senderName: "With Endless Gratitude",
 
-  // 🎶 Custom Romantic Music
+  // 🎶 Background Music Playlist
   music: {
     autoplayOnStart: false,
     defaultTrackIndex: 0,
@@ -13,271 +14,527 @@ export const birthdayData = {
       {
         id: "heartwarming",
         title: "Chalre Chalre Waal",
-        artist: "____",
+        artist: "Winter Melody",
         src: "/M1.mp3",
-        tag: "Piano & Strings"
+        tag: "Festive Serenity"
       },
       {
-        id: "heartwarming2",
+        id: "celebration",
         title: "WARNING",
         artist: "Masoom Sharma",
         src: "/M2.mp3",
-        tag: "Piano & Strings"
-      },
+        tag: "Celebration Beat"
+      }
     ]
   },
 
-  // 🎁 Gift Box Screen (Chapter 2: The Sacred Surprise)
+  // 🎁 Chapter 2: Holiday Keepsake Box (Birthday + Christmas + Guidance)
   gift: {
-    badge: "A Sacred Secret Kept In My Heart 💖",
-    subtitle: "Take a gentle breath, close your eyes for a heartbeat, and open what my soul has treasured just for you...",
-    boxTag: "Exclusively For Debuu ❤️",
-    revealedTitle: "My Dearest Debuu, The Light of My World...",
-    revealedText: "Today is no ordinary day. It is the day the most beautiful soul stepped into this universe — and made my entire life feel like a living prayer answered. Every laugh we share, every quiet moment by your side, and every time you look into my eyes, you make me fall in love all over again. You are my greatest blessing, my safest home, and the melody my heart will sing forever.",
-    vowsTag: "✦ Eternal Devotion • Infinite Love • Forever Yours ✦",
-    buttonText: "Awaken Our Sacred Bloom 🌸➔"
+    badge: "Christmas Edition • For A Remarkable Healer & Guide",
+    subtitle: "Wrapped in pink velvet, pine-sprig grace, and warm Christmas blessings — a heartfelt tribute crafted for someone who heals lives and lights up every path.",
+    boxTag: "For Divya Rani • Rx: Joy",
+    revealedTitle: "A Christmas & Birthday Blessing for My Guiding Light",
+    revealedText: "Today marks more than a birthday — it celebrates the arrival of a truly extraordinary soul in a season of peace and miracles. Watching your dedication to the medical field, your calm wisdom, and the quiet way you guide me through every doubt is nothing short of inspiring. May this Christmas wrap you in warmth, may every stethoscope beat echo good health into your own life, and may your healing hands always be blessed with grace.",
+    vowsTag: "Healing Hands • Guiding Wisdom • Christmas Peace",
+    buttonText: "Enter 3D Christmas Wonderland"
   },
 
-  // 🌸 Heart Tree Stage (Chapter 3: Sacred Blossom of Love)
+  // 🧊 Chapter 3 (NEW): Interactive Three.js 3D Christmas & Medical Wonderland
+  wonderland: {
+    badge: "Interactive 3D • Three.js Christmas Stage",
+    title: "Your 3D Winter Wonderland",
+    buttonText: "Light the Pink Christmas Tree"
+  },
+
+  // 🎄 Chapter 3: Frosted Pink Christmas Tree of Guidance & Blessings
   tree: {
-    badge: "The Sacred Sakura of My Heart 🌸✨",
-    subtitle: "20 years ago, the universe created perfection. Today, every blossom carries a silent prayer for your eternal happiness 🌺",
-    hint: "💡 Touch each glowing lantern to unveil the secret reasons my heart adores you",
-    buttonText: "Celebrate The Starlit Milestones ⏳"
+    badge: "Tree of Healing, Guidance & Christmas Grace",
+    subtitle: "Every glowing ornament holds a sincere thank-you for your mentorship and a Christmas blessing for your medical journey ahead.",
+    hint: "Tap each hanging ornament to reveal a Christmas blessing & gratitude note",
+    ornaments: [
+      {
+        id: 1,
+        title: "Guiding North Star",
+        text: "Thank you for being my steady compass — your patience and honest guidance always point me toward the right path.",
+        color: "#fbbf24",
+        kind: "star"
+      },
+      {
+        id: 2,
+        title: "Healing Hands",
+        text: "May God bless your medical journey with sharp clinical wisdom, steady hands, and deep compassion for every patient you meet.",
+        color: "#ec4899",
+        kind: "stethoscope"
+      },
+      {
+        id: 3,
+        title: "Christmas Peace",
+        text: "May the quiet magic of Christmas bring you restful sleep, cozy laughter, hot cocoa moments, and unshakable peace.",
+        color: "#10b981",
+        kind: "pine"
+      },
+      {
+        id: 4,
+        title: "Kindness & Strength",
+        text: "Your empathy heals even before medicine does. Never forget how deeply appreciated and admirable your gentle heart is.",
+        color: "#f43f5e",
+        kind: "heartpulse"
+      },
+      {
+        id: 5,
+        title: "Bright Milestones",
+        text: "May every exam, clinical round, and dream you work so hard for turn into golden achievements in the year ahead.",
+        color: "#f472b6",
+        kind: "snowflake"
+      }
+    ],
+    buttonText: "Trace My Guiding Constellation"
   },
 
-  // ⏳ Milestone Statistics
+  // ✨ Chapter 4 (NEW): Mentorship & Guidance Star Constellation
+  constellation: {
+    badge: "Guiding Compass • Starlight Tribute",
+    title: "How You Guide My Path",
+    subtitle: "Six stars forming your North Star constellation — tap each glowing star to trace the beam of guidance you bring into my life.",
+    stars: [
+      {
+        id: 1,
+        label: "Clarity",
+        x: 50,
+        y: 16,
+        color: "#f59e0b",
+        note: "When my thoughts feel tangled, one calm conversation with you clears the whole sky."
+      },
+      {
+        id: 2,
+        label: "Patience",
+        x: 24,
+        y: 34,
+        color: "#ec4899",
+        note: "You listen without rushing and explain without ever making a question feel small."
+      },
+      {
+        id: 3,
+        label: "Courage",
+        x: 76,
+        y: 32,
+        color: "#10b981",
+        note: "Seeing your fearless dedication in the medical field pushes me to work harder and stay brave."
+      },
+      {
+        id: 4,
+        label: "Kindness",
+        x: 28,
+        y: 66,
+        color: "#f43f5e",
+        note: "Strength wrapped in gentleness — your compassion is what makes your guidance truly unforgettable."
+      },
+      {
+        id: 5,
+        label: "Wisdom",
+        x: 74,
+        y: 68,
+        color: "#a855f7",
+        note: "Thoughtful, practical, and sincere — your advice always ages like gold."
+      },
+      {
+        id: 6,
+        label: "Grace",
+        x: 50,
+        y: 84,
+        color: "#0ea5e9",
+        note: "You carry responsibility with poise and warmth, inspiring everyone fortunate enough to know you."
+      }
+    ],
+    buttonText: "Inspect Vital Signs of Grace"
+  },
+
+  // 🩺 Chapter 5: Medical Vital Signs / Life Milestones
   milestones: {
-    badge: "The Starlit Milestones ✨",
-    quote: '"And in all those millions of minutes, meeting you was the greatest miracle the stars ever gave me."',
-    buttonText: "Blow The Cake Candles 🕯️"
+    badge: "Vital Signs • Chart of an Inspiring Life",
+    quote: "Normal heart rate: steady. Compassion level: off the charts. Guidance accuracy: 100%. Every minute you have graced this world has made it healthier, kinder, and brighter.",
+    buttonText: "Shake the Christmas Snow Globe"
   },
 
-  // 🎂 Cake & Candle Ceremony
+  // 🔮 Chapter 6 (NEW): Interactive Shakeable Pink Christmas Snow Globe
+  snowGlobe: {
+    badge: "Winter Magic • Shake for a Blessing",
+    title: "The Pink Christmas Snow Globe",
+    subtitle: "Tap or shake the frosted glass globe to swirl a gentle snowfall and uncover a fresh Christmas & healer blessing.",
+    blessings: [
+      {
+        id: 1,
+        tag: "Healing Light",
+        text: "May every life touched by your medical care feel calmer, safer, and deeply hopeful."
+      },
+      {
+        id: 2,
+        tag: "Christmas Peace",
+        text: "May December wrap your busy schedule in quiet mornings, warm lights, and unhurried rest."
+      },
+      {
+        id: 3,
+        tag: "Exam & Ward Grace",
+        text: "May your memory stay sharp, your focus unshaken, and every clinical milestone end in pride."
+      },
+      {
+        id: 4,
+        tag: "Pink-Tinted Joy",
+        text: "May you always find small bursts of beauty, laughter, and favorite pink moments in every week."
+      },
+      {
+        id: 5,
+        tag: "Mentor's Pride",
+        text: "May every good word and lesson you have shared with me return to you multiplied tenfold."
+      },
+      {
+        id: 6,
+        tag: "Radiant Health",
+        text: "While you care for the world, may you yourself stay healthy, energized, and cherished always."
+      }
+    ],
+    buttonText: "Make Your Christmas Birthday Wish"
+  },
+
+  // 🎂 Chapter 5: Christmas Eve Pink Birthday Gateau
   cake: {
-    badge: "Midnight Birthday Wish 🎂",
-    makeWishPrompt: "Close your eyes, make your deepest wish, then blow out the sacred flames ✨",
-    wishGrantedPrompt: "✨ Your wish is sealed with the stars! May every prayer of yours come true! ✨",
+    badge: "Christmas Birthday Wish Ceremony",
+    makeWishPrompt: "Close your eyes, make a wish for your medical dreams and happiness, then blow out the golden candles.",
+    wishGrantedPrompt: "Your wish has risen with the Christmas snow! May grace, radiant health, and success follow you everywhere.",
     buttonBlow: "Tap to Blow Candles",
-    buttonBlowMic: "Blow with Mic 🎙️",
-    buttonNext: "Release Sky Balloons 🎈"
+    buttonBlowMic: "Blow with Mic",
+    buttonNext: "Release 6 Christmas Balloons"
   },
 
-  // 🎈 6 Balloon Pop Romantic Wishes
+  // 🎈 Chapter 6: 6 Gratitude & Christmas Blessing Balloons
   balloonWishes: [
     {
       id: 1,
-      color: "#f43f5e",
-      textColor: "text-rose-500",
-      message: "Your laugh is my absolute favorite melody in this entire universe ❤️"
+      color: "#ec4899",
+      label: "Guidance",
+      message: "Whenever things felt confusing or overwhelming, your calm words guided me back to clarity and confidence."
     },
     {
       id: 2,
-      color: "#ec4899",
-      textColor: "text-pink-500",
-      message: "You believed in me even when I struggled to believe in myself ✨"
+      color: "#f59e0b",
+      label: "Christmas Star",
+      message: "May this Christmas season fill your home with golden warmth, gentle carols, and the joy of being surrounded by love."
     },
     {
       id: 3,
-      color: "#38bdf8",
-      textColor: "text-sky-500",
-      message: "You make the most ordinary days feel cozy, magical, and warm 🥰"
+      color: "#059669",
+      label: "Healer's Grace",
+      message: "Your dedication to medicine is extraordinary — may every patient you care for feel safe, heard, and comforted."
     },
     {
       id: 4,
-      color: "#a855f7",
-      textColor: "text-purple-500",
-      message: "Holding your hand is the safest and happiest place I know 🤝"
+      color: "#f43f5e",
+      label: "Kind Spirit",
+      message: "Thank you for teaching through both your advice and your example — always dignified, sincere, and genuinely kind."
     },
     {
       id: 5,
-      color: "#f59e0b",
-      textColor: "text-amber-500",
-      message: "The world is an infinitely brighter and kinder place with you in it 🌟"
+      color: "#a855f7",
+      label: "Winter Wishes",
+      message: "May every frosty morning of the coming year greet you with renewed energy, good health, and joyful surprises."
     },
     {
       id: 6,
-      color: "#10b981",
-      textColor: "text-emerald-500",
-      message: "I would choose you in every lifetime, over and over, without hesitation 💖"
+      color: "#0ea5e9",
+      label: "Bright Future",
+      message: "I am genuinely proud to know you and grateful to learn from you — wishing you triumphs beyond your wildest hopes!"
     }
   ],
 
-  // 📷 Walk Down Memory Lane — 10 Precious Photos!
+  // 📷 Chapter 7: 10 Keepsake Portraits (Preserving P1.jpeg .. P10.jpeg)
   memories: [
     {
       id: 1,
       img: "/P1.jpeg",
-      title: "Those Captivating Doe Eyes",
-      caption: "One glance from those deep, soulful eyes and my entire world stands completely still 🦋✨",
-      secretNote: "You have that quiet kind of magic that doesn't need to shout to be unforgettable. Resting your chin on your hands with your butterfly pendant, looking at me with those mesmerizing eyes... it melts away every single worry in my heart.",
-      date: "Soulful Glances"
+      title: "Calm & Thoughtful Grace",
+      caption: "Poised, expressive, and radiating quiet strength in every glance.",
+      secretNote: "There is a rare calm in your presence — the exact kind of reassuring warmth that makes people feel instantly understood and safe to seek your advice.",
+      date: "Portrait 01"
     },
     {
       id: 2,
       img: "/P2.jpeg",
-      title: "Floral Nath & Half-Heart Magic",
-      caption: "Traditional grace mixed with the cutest, most playful half-heart pose in the universe 🌸💖",
-      secretNote: "How do you manage to look so royal yet so adorably sweet at the exact same time? That little floral nath, the tiny bindi dots, and your cute hand gesture make my heart do backflips every single time.",
-      date: "Ethnic Charm"
+      title: "Festive Elegance",
+      caption: "Traditional charm paired with a bright, cheerful spirit.",
+      secretNote: "Whether you are offering serious, thoughtful guidance or sharing a lighthearted smile, you bring effortless grace to every single moment.",
+      date: "Portrait 02"
     },
     {
       id: 3,
       img: "/P3.jpeg",
-      title: "Cozy Sweaters & Soft Pouts",
-      caption: "Messy hair, warm knit sweater vibes, and the sweetest pout in existence 🤍❄️",
-      secretNote: "You look so effortlessly snug and breathtaking here. Every time I see this picture, all I want to do is wrap you in the biggest bear hug, make you a hot cup of coffee, and protect that precious smile forever.",
-      date: "Winter Snuggles"
+      title: "Winter Warmth",
+      caption: "Cozy knitwear and effortless December Christmas charm.",
+      secretNote: "This portrait feels just like a warm December evening — gentle, comforting, and full of holiday peace. Wishing you a wonderfully cozy Christmas!",
+      date: "Portrait 03"
     },
     {
       id: 4,
       img: "/P4.jpeg",
-      title: "A Royal Gaze in Maroon",
-      caption: "Looking every bit like an Indian princess painted into a royal miniature portrait 🌺👑",
-      secretNote: "There is an undeniable majesty in the way you hold your gaze. That hand resting softly under your chin with sheer poise and elegance... I honestly wonder what good deed I did to have someone this breathtaking in my life.",
-      date: "Timeless Royalty"
+      title: "Dignified Poise",
+      caption: "Composed and regal — the quiet confidence of a true leader.",
+      secretNote: "Your composure is one of the qualities I admire most. In medicine and in life, steadiness like yours is an extraordinary gift to everyone around you.",
+      date: "Portrait 04"
     },
     {
       id: 5,
       img: "/P5.jpeg",
-      title: "Sunlight Draped in Yellow Satin",
-      caption: "Turning a simple wooden bench into a fairytale palace in glowing yellow 💛✨",
-      secretNote: "Yellow was definitely created just for you. Resting your chin in your palm with your golden bangles gleaming, you brought pure warmth and sunshine into an ordinary room. You're my real-life princess.",
-      date: "Golden Sunshine"
+      title: "Golden Radiance",
+      caption: "Bringing warmth and sunlight wherever you step.",
+      secretNote: "Just like morning light brightens a hospital ward, your optimism lifts the mood of everyone lucky enough to cross your path.",
+      date: "Portrait 05"
     },
     {
       id: 6,
       img: "/P6.jpeg",
-      title: "Where Bougainvillea Meets Grace",
-      caption: "Standing beside pink petals and open skies, yet you outshine the entire garden 🌸🌿",
-      secretNote: "Nature tried its hardest to paint a gorgeous frame with pink blossoms and sunny skies, but nobody could ever look past your elegance. Standing tall in your yellow dress, you look like poetry brought to life.",
-      date: "Garden of Dreams"
+      title: "Among Pink Blossoms",
+      caption: "Surrounded by your favorite blush-pink petals under open skies.",
+      secretNote: "Soft pink blooms truly suit your gentle nature. May your life continue to blossom with joy, respect, and fulfilled dreams.",
+      date: "Portrait 06"
     },
     {
       id: 7,
       img: "/P7.jpeg",
-      title: "Sun-Kissed Golden Hour Muse",
-      caption: "Bathed in warm afternoon sun, looking like pure poetry against the red brick ☀️❤️",
-      secretNote: "The golden hour doesn't give you a glow — you give the golden hour a reason to exist. That tiny bindi and the warm sunlight kissing your cheek make this one of my favorite sights in the whole universe.",
-      date: "Sunlit Afternoons"
+      title: "Sun-Kissed Clarity",
+      caption: "Warm golden hour reflections and timeless grace.",
+      secretNote: "Thank you for always helping me see the brighter side clearly. Your perspective turns cloudy days into golden lessons.",
+      date: "Portrait 07"
     },
     {
       id: 8,
       img: "/P8.jpeg",
-      title: "Poise, Grace & Gentle Thoughts",
-      caption: "Lost in sweet daydreams, carrying timeless beauty that leaves me speechless 🌹🕊️",
-      secretNote: "I always wonder what sweet thoughts are dancing through that brilliant mind of yours. A gentle touch to your chin, that delicate watch on your wrist, and that peaceful expression — you hold my whole heart.",
-      date: "Quiet Reverie"
+      title: "Thoughtful Wisdom",
+      caption: "The focused expression of a brilliant mind with a kind heart.",
+      secretNote: "Medicine demands both intellect and empathy, and you carry both with such natural dignity. Keep shining and guiding others with your wisdom.",
+      date: "Portrait 08"
     },
     {
       id: 9,
       img: "/P9.jpeg",
-      title: "Silver Jhumkas & Pastel Dreams",
-      caption: "Soft pastels, statement silver jhumkas, and a gaze that makes time stand still 🪞💫",
-      secretNote: "There is a vintage, dreamlike magic in this portrait. Your delicate hands, that stunning silver earring, and your tender eyes remind me of a classic romance song from the golden era.",
-      date: "Pastel Melody"
+      title: "Pastel Serenity",
+      caption: "Soft hues, silver elegance, and calm winter beauty.",
+      secretNote: "May this birthday and Christmas season reward all your hard work with peaceful mornings, joyful gatherings, and bright new beginnings.",
+      date: "Portrait 09"
     },
     {
       id: 10,
       img: "/P10.jpeg",
-      title: "The Red Saree & Fragrant Gajra",
-      caption: "Draped in festive red with fresh jasmine gajra in your hair — my forever favorite celebration 🌹💐",
-      secretNote: "Seeing you in red with fragrant white gajra in your hair makes my heart race in the sweetest way possible. You are my queen, my favorite person, and my forever wish. Happy Birthday, my whole world!",
-      date: "Festive Perfection"
+      title: "Festive Perfection",
+      caption: "Celebration, jasmine grace, and holiday blessings in full bloom.",
+      secretNote: "Here is to celebrating the remarkable person, future healer, and wonderful guide you are. Happy Birthday and Merry Christmas, Divya Rani!",
+      date: "Portrait 10"
     }
   ],
 
-  // 🎬 Living Romantic Keepsake Moments — 6 Moving Story Chapters!
+  // 💊 Chapter 8: Official Doctor's Prescription (Scratch Card)
+  scratchCard: {
+    badge: "Official Christmas Prescription",
+    title: "Scratch The Golden Rx Ticket",
+    subtitle: "Carefully compounded for our favorite healer & guiding light",
+    couponTag: "Rx #1225 • PRIORITY WELLNESS",
+    couponTitle: "Unlimited Rest, Joy & Success",
+    couponMessage: "Take daily: peaceful sleep, proud milestones, warm Christmas blessings, favorite pink treats, and zero stress during exams & rounds!",
+    couponFooter: "Dispensed with gratitude & warmest wishes",
+    buttonNext: "Customize Holiday Care Rx"
+  },
+
+  // 🎁 Chapter 9 (NEW): 8-Card 3D Flip Christmas Advent Blessings
+  adventCards: {
+    badge: "Advent Calendar • 8 Pocket Blessings",
+    title: "Flip Every Christmas Wish",
+    subtitle: "Eight frosted blush envelopes crafted for a brilliant healer and guide — tap each card to flip it in 3D!",
+    cards: [
+      {
+        id: 1,
+        label: "Wish 01",
+        tag: "Health",
+        frontTitle: "Steady Pulse",
+        color: "#ec4899",
+        kind: "heartpulse",
+        message: "Strong health, high immunity, and restful sleep even on your longest hospital days."
+      },
+      {
+        id: 2,
+        label: "Wish 02",
+        tag: "Medicine",
+        frontTitle: "Sharp Mind",
+        color: "#059669",
+        kind: "stethoscope",
+        message: "Effortless recall, sharp clinical instincts, and proud results in every exam."
+      },
+      {
+        id: 3,
+        label: "Wish 03",
+        tag: "Christmas",
+        frontTitle: "Winter Joy",
+        color: "#f59e0b",
+        kind: "star",
+        message: "Twinkling lights, warm cocoa, cheerful songs, and cozy December memories."
+      },
+      {
+        id: 4,
+        label: "Wish 04",
+        tag: "Guidance",
+        frontTitle: "True Compass",
+        color: "#0ea5e9",
+        kind: "compass",
+        message: "Thank you for always guiding me kindly — may you always be surrounded by wise support too."
+      },
+      {
+        id: 5,
+        label: "Wish 05",
+        tag: "Peace",
+        frontTitle: "Calm Snow",
+        color: "#8b5cf6",
+        kind: "snowflake",
+        message: "Soft stillness whenever the world gets loud, and peace that stays close to your heart."
+      },
+      {
+        id: 6,
+        label: "Wish 06",
+        tag: "Triumph",
+        frontTitle: "White Coat Glory",
+        color: "#db2777",
+        kind: "award",
+        message: "May every milestone ahead shine brighter than the last as you grow into an extraordinary doctor."
+      },
+      {
+        id: 7,
+        label: "Wish 07",
+        tag: "Favorite Hue",
+        frontTitle: "Blush Moments",
+        color: "#f43f5e",
+        kind: "sparkles",
+        message: "Pink skies, gentle flowers, sweet treats, and unexpected smiles around every corner."
+      },
+      {
+        id: 8,
+        label: "Wish 08",
+        tag: "Season",
+        frontTitle: "Evergreen Hope",
+        color: "#10b981",
+        kind: "pine",
+        message: "Fresh hope and answered prayers blooming continuously from this Christmas through the whole year."
+      }
+    ],
+    buttonText: "View 10 Cherished Portraits"
+  },
+
+  // 📋 Chapter 12 (NEW): Interactive Holiday Care Rx Prescription Builder
+  careRx: {
+    badge: "Interactive Medical Tribute • Rx Form",
+    title: "Your Holiday Care Prescription",
+    subtitle: "Check off each daily dose prescribed for our favorite healer & guide, then stamp the chart Approved!",
+    doses: [
+      { id: "morning", time: "OD • Morning", title: "Warm Coffee & Calm", detail: "Start every morning peacefully before checking a single note or message." },
+      { id: "rounds", time: "BID • Rounds", title: "Unshakable Confidence", detail: "Trust your preparation, your intellect, and the kindness you bring to patients." },
+      { id: "evening", time: "OD • Evening", title: "Soft Pink Sunset & Pause", detail: "Step back from screens and books — give yourself a gentle evening breather." },
+      { id: "night", time: "HS • Bedtime", title: "Deep Restful Sleep", detail: "Eight peaceful hours of guilt-free rest, wrapped in cozy winter warmth." },
+      { id: "prn", time: "PRN • Anytime", title: "Christmas Cheer & Treats", detail: "Favorite desserts, twinkling fairy lights, and laughter with loved ones." },
+      { id: "stat", time: "STAT • Always", title: "Zero Doubt & Full Pride", detail: "Remember how many lives you will heal and how deeply your guidance matters." }
+    ],
+    buttonNext: "Open Gratitude & Blessing Letter"
+  },
+
+  // 💌 Chapter 9: Gratitude, Medical Tribute & Christmas Blessing Letter
+  loveLetter: {
+    badge: "A Note of Gratitude & Christmas Blessings",
+    title: "For My Guiding Light, Divya Rani",
+    paragraphs: [
+      "As you celebrate your birthday right beside the wonder of Christmas, I wanted to pause and thank you sincerely for everything you represent — your kindness, your wisdom, and the quiet strength you share so generously.",
+      "You have been a true guide to me. Whenever I felt uncertain or needed a steady perspective, your patience and clarity helped me find my footing again. Having a mentor with such genuine integrity and grace is a blessing I never take for granted.",
+      "Seeing you dedicate yourself to the medical field fills everyone who knows you with immense pride. Healing takes a sharp mind, tireless resilience, and a compassionate heart — qualities you embody effortlessly every single day.",
+      "May this Christmas fill your days with peace, laughter, and the comfort of loved ones. May the year ahead bless you with radiant health, successful clinical milestones, and every happiness your heart wishes for."
+    ],
+    closing: "With sincere respect, gratitude & Christmas cheer,",
+    buttonNext: "Watch Living Keepsakes"
+  },
+
+  // 🎬 Chapter 10: Living Video Keepsakes (Preserving V1.mp4 .. V5.mp4)
   videos: [
     {
       id: 1,
-      title: "Midnight Sparklers & Golden Fire",
-      caption: "The night we held sparklers and laughed under the stars ✨",
-      quote: "You brought light to parts of my soul that had been in the dark for so long.",
+      title: "Golden Spark of Winter",
+      caption: "Celebrating bright beginnings under holiday starlight.",
+      quote: "Like a steady light on a quiet winter night, your guidance makes every step clearer.",
       img: "/V1.mp4",
-      tag: "Spark of Us",
-      icon: "✨",
-      ambient: "Golden Starlight"
+      tag: "Starlight",
+      ambient: "Warm Gold"
     },
     {
       id: 2,
-      title: "Sunset Waves by the Shore",
-      caption: "Walking along the golden shore, our footprints washed away by the tide 🌊",
-      quote: "Just like the waves always return to the ocean, my heart always finds its way back to you.",
+      title: "Calm Horizons",
+      caption: "Grace and serenity that carry through every season.",
+      quote: "A calm healer steadies the storm — thank you for bringing peace to every conversation.",
       img: "/V2.mp4",
-      tag: "Ocean Whispers",
-      icon: "🌊",
-      ambient: "Sunset Glow"
+      tag: "Serenity",
+      ambient: "Soft Pearl"
     },
     {
       id: 3,
-      title: "Fluttering Cherry Blossom Breeze",
-      caption: "Spring petals drifting in slow motion, just like falling in love 🌸",
-      quote: "Of all the flowers blooming in this infinite universe, your smile is the sweetest.",
+      title: "Blush Pink Season",
+      caption: "Delicate joy fluttering gently like pink winter petals.",
+      quote: "May your life always stay filled with color, gentle laughter, and kindness returned.",
       img: "/V3.mp4",
-      tag: "Spring Romance",
-      icon: "🌸",
-      ambient: "Petal Symphony"
+      tag: "Pink Grace",
+      ambient: "Blush Glow"
     },
     {
       id: 4,
-      title: "Candlelit Warmth & Quiet Thoughts",
-      caption: "Gentle flames dancing in the quiet, speaking without words 🕯️",
-      quote: "Sitting in quiet peace with you feels warmer and safer than anywhere else in the world.",
+      title: "Candlelit Peace",
+      caption: "Warm reflections in the stillness of Christmas Eve.",
+      quote: "May every evening after your busiest hospital days feel this restful and warm.",
       img: "/V4.mp4",
-      tag: "Intimate Peace",
-      icon: "🕯️",
-      ambient: "Candlelight Aura"
+      tag: "Peace",
+      ambient: "Holiday Warmth"
     },
     {
       id: 5,
-      title: "Floating Sky Lanterns of Hope",
-      caption: "Releasing our deepest prayers and wishes into the open heavens 🏮",
-      quote: "Every single lantern in the night sky carries a silent prayer for your lifelong happiness.",
+      title: "Lanterns of Hope & Blessing",
+      caption: "Sending prayers for your health, success, and joy skyward.",
+      quote: "Every rising wish carries gratitude for your mentorship and bright blessings for your future.",
       img: "/V5.mp4",
-      tag: "Celestial Dreams",
-      icon: "🏮",
-      ambient: "Heavenly Lanterns"
-    },
+      tag: "Blessings",
+      ambient: "Christmas Sky"
+    }
   ],
 
-  // ✨ Scratch Card Golden Ticket
-  scratchCard: {
-    badge: "Royal Golden Decree ✨",
-    title: "Scratch The Golden Ticket",
-    subtitle: "A rare, unrevocable treat crafted exclusively for you",
-    couponTag: "VIP BIRTHDAY PRIVILEGE 🎟️",
-    couponTitle: "Unlimited Hugs & Pampering",
-    couponMessage: '"Valid for 365 days of infinite cuddles, midnight snacks on demand, and winning every argument forever!"',
-    couponFooter: "Signed with infinite love ❤️",
-    buttonNext: "Read My Love Letter 💌"
-  },
-
-  // 💌 Love Letter
-  loveLetter: {
-    badge: "Words From The Heart 💌",
-    title: "A Letter Written Just For You Debuu",
-    paragraphs: [
-      "I don't think I tell you this enough, but having you in my life has been one of the greatest gifts the universe has ever given me.",
-      "Thank you for being patient with me, for making me laugh until my cheeks hurt, for listening to my endless stories, and for loving me even on the days I am difficult to love.",
-      "No matter how busy the world gets, I hope you always remember one simple truth: you will forever and always be my favorite person in the entire world."
-    ],
-    closing: "With endless adoration,",
-    buttonNext: "Watch Our Love Cinema 🎬"
-  },
-
-  // 🎬 Video Reel Stage
-  videoStage: {
-    badge: "Our Love Cinema 🎬",
-    title: "Moments in Motion",
-    subtitle: "6 moving memories that capture the rhythm of my heart for you",
-    buttonNext: "Grand Birthday Finale 🎆"
-  },
-
-  // 🎆 Grand Finale
+  // 🎆 Chapter 11: Grand Birthday & Christmas Finale
   finale: {
-    badge: "MAY ALL YOUR WISHES COME TRUE",
-    wishesText: "Here’s to another year of pure happiness, glowing health, unforgettable adventures, and a love that only grows deeper with every second that passes.",
-    replayText: "Replay Journey ↺"
+    badge: "MERRY CHRISTMAS & HAPPY BIRTHDAY",
+    wishesText: "May the warmth of Christmas illuminate your home, may your healing hands be blessed with endless wisdom, and may you always know how deeply grateful I am for your guidance. Wishing you radiant health, pink-tinted joy, and a truly extraordinary year ahead!",
+    replayText: "Replay Journey",
+    blessings: [
+      {
+        id: 1,
+        kind: "stethoscope",
+        title: "Healing Grace",
+        text: "May your medical path overflow with clarity, courage, and countless grateful smiles from the lives you touch."
+      },
+      {
+        id: 2,
+        kind: "compass",
+        title: "Guiding North Star",
+        text: "Thank you for always leading with honesty, patience, and kindness. You inspire everyone who learns from you."
+      },
+      {
+        id: 3,
+        kind: "snowflake",
+        title: "Christmas Blessings",
+        text: "May peace, cozy laughter, glowing health, and answered prayers accompany you through every season."
+      }
+    ]
   }
+};
+
+export const getOrdinal = (n) => {
+  const num = parseInt(n, 10);
+  if (Number.isNaN(num)) return String(n);
+  const s = ["th", "st", "nd", "rd"];
+  const v = num % 100;
+  return num + (s[(v - 20) % 10] || s[v] || s[0]).toUpperCase();
 };

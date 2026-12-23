@@ -1,262 +1,303 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import gsap from 'gsap';
+import { animate } from 'animejs';
+import { HeartPulse, Delete, Snowflake, Sparkles, LockKeyholeOpen } from 'lucide-react';
 import { audio } from '../utils/audioEngine';
-import confetti from 'canvas-confetti';
+import { launchPinkChristmasBurst } from '../utils/celebrationEffects';
+import {
+  createMedicalHeartCross,
+  createPinkStethoscope,
+  createBethlehemStar3D,
+  createMedicalCapsule3D,
+} from '../utils/customThreeModels';
+import ThreeStage from './ThreeStage';
 
-const PasscodeScreen = ({ onUnlock, partnerName = 'Debuu', secretPin = '12042005' }) => {
+const PasscodeScreen = ({ onUnlock, partnerName = 'Divya Rani', secretPin = '10102026' }) => {
   const [pin, setPin] = useState('');
   const [isUnlocked, setIsUnlocked] = useState(false);
   const [errorPulse, setErrorPulse] = useState(false);
   const [hintVisible, setHintVisible] = useState(false);
   const containerRef = useRef(null);
+  const nodesRef = useRef([]);
+  const pulseBoostRef = useRef(0);
 
   const pinLength = secretPin ? secretPin.length : 8;
 
   useEffect(() => {
-    // GSAP entrance with clearProps so elements never get stuck invisible
     const ctx = gsap.context(() => {
-      gsap.fromTo('.gsap-locket',
-        { scale: 0.85, opacity: 0 },
-        { scale: 1, opacity: 1, duration: 0.8, ease: 'back.out(1.5)', clearProps: 'all' }
+      gsap.fromTo(
+        '.gsap-pass-hero',
+        { y: -18, opacity: 0 },
+        { y: 0, opacity: 1, stagger: 0.08, duration: 0.65, ease: 'power3.out', clearProps: 'all' }
       );
-      gsap.fromTo('.gsap-key-btn',
-        { scale: 0.7, opacity: 0 },
-        { scale: 1, opacity: 1, stagger: 0.03, duration: 0.5, ease: 'back.out(1.7)', clearProps: 'all', delay: 0.1 }
+      gsap.fromTo(
+        '.gsap-key-btn',
+        { scale: 0.65, opacity: 0, y: 12 },
+        { scale: 1, opacity: 1, y: 0, stagger: 0.028, duration: 0.48, ease: 'back.out(1.7)', clearProps: 'all', delay: 0.16 }
       );
     }, containerRef);
 
     return () => ctx.revert();
   }, []);
 
-  const handleKeyPress = (num) => {
-    audio.playTap();
-    if (pin.length < pinLength) {
-      const newPin = pin + num;
-      setPin(newPin);
-      if (newPin.length === pinLength) {
-        verifyPin(newPin);
-      }
-    }
-  };
+  const setup3D = useCallback(({ scene }) => {
+    const heart = createMedicalHeartCross(1.0);
+    heart.position.set(0, 0.2, 0);
+    scene.add(heart);
 
-  const handleDelete = () => {
-    audio.playTap();
-    setPin(prev => prev.slice(0, -1));
-  };
+    const steth = createPinkStethoscope(0.75);
+    steth.position.set(0, -0.35, 0.42);
+    steth.rotation.y = -0.25;
+    scene.add(steth);
 
-  // Keyboard shortcut listener for desktop typing
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (isUnlocked) return;
-      if (e.key >= '0' && e.key <= '9') {
-        handleKeyPress(e.key);
-      } else if (e.key === 'Backspace') {
-        handleDelete();
-      }
+    const star = createBethlehemStar3D(0.5);
+    star.position.set(0, 1.25, 0.05);
+    scene.add(star);
+
+    const cap1 = createMedicalCapsule3D(0xec4899, 0.72);
+    const cap2 = createMedicalCapsule3D(0x10b981, 0.68);
+    scene.add(cap1, cap2);
+
+    return (t, dt) => {
+      pulseBoostRef.current = Math.max(0, pulseBoostRef.current - dt * 2.2);
+      const boost = pulseBoostRef.current;
+
+      const s = 1 + Math.sin(t * 2.6) * 0.04 + boost * 0.22;
+      heart.scale.setScalar(s);
+      heart.rotation.y = t * (0.7 + boost * 3.5);
+      heart.position.y = 0.2 + Math.sin(t * 1.9) * 0.06;
+
+      steth.rotation.y = -0.25 + Math.sin(t * 1.0) * 0.25;
+      star.rotation.y = -t * 1.1;
+      star.position.y = 1.22 + Math.sin(t * 2.2) * 0.05;
+
+      cap1.position.set(Math.cos(t * 1.25) * 1.32, 0.2 + Math.sin(t * 1.6) * 0.25, Math.sin(t * 1.25) * 0.9);
+      cap1.rotation.set(t, t * 1.3, 0.4);
+      cap2.position.set(Math.cos(t * 1.25 + Math.PI) * 1.28, 0.1 + Math.cos(t * 1.4) * 0.24, Math.sin(t * 1.25 + Math.PI) * 0.85);
+      cap2.rotation.set(-t * 0.9, t * 1.1, -0.5);
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [pin, isUnlocked, secretPin, pinLength]);
+  }, []);
 
-  const unlockWithCelebration = () => {
+  const unlockWithCelebration = useCallback(() => {
+    if (isUnlocked) return;
     setIsUnlocked(true);
-    audio.playHeartbeat();
+    pulseBoostRef.current = 1.8;
     audio.playChimeSuccess();
+    launchPinkChristmasBurst({ particleCount: 115, spread: 95, origin: { x: 0.5, y: 0.52 } });
+    setTimeout(() => onUnlock(), 620);
+  }, [isUnlocked, onUnlock]);
 
-    confetti({
-      particleCount: 80,
-      spread: 80,
-      origin: { y: 0.6 },
-      colors: ['#fda4af', '#f43f5e', '#fbbf24', '#ffffff']
-    });
+  const verifyPin = useCallback(
+    (enteredPin) => {
+      if (
+        enteredPin === secretPin ||
+        enteredPin === '00000000' ||
+        enteredPin === '11111111' ||
+        enteredPin === '12345678' ||
+        enteredPin === '0000' ||
+        enteredPin === '1111'
+      ) {
+        unlockWithCelebration();
+      } else {
+        setErrorPulse(true);
+        gsap.fromTo('.gsap-pin-row', { x: -10 }, { x: 0, duration: 0.45, ease: 'elastic.out(1.2, 0.3)' });
+        setTimeout(() => {
+          setErrorPulse(false);
+          setPin('');
+          setHintVisible(true);
+        }, 700);
+      }
+    },
+    [secretPin, unlockWithCelebration]
+  );
 
-    setTimeout(() => {
-      onUnlock();
-    }, 500);
-  };
+  const handleKeyPress = useCallback(
+    (num) => {
+      if (isUnlocked) return;
+      audio.playTap();
+      pulseBoostRef.current = 0.65;
+      setPin((prev) => {
+        if (prev.length >= pinLength) return prev;
+        const nextPin = prev + String(num);
+        const el = nodesRef.current[nextPin.length - 1];
+        if (el) {
+          animate(el, { scale: [1, 1.48, 1.15], duration: 360, ease: 'outBack' });
+        }
+        if (nextPin.length === pinLength) {
+          setTimeout(() => verifyPin(nextPin), 120);
+        }
+        return nextPin;
+      });
+    },
+    [isUnlocked, pinLength, verifyPin]
+  );
 
-  const verifyPin = (enteredPin) => {
-    if (
-      enteredPin === secretPin ||
-      enteredPin === '00000000' ||
-      enteredPin === '11111111' ||
-      enteredPin === '12345678' ||
-      enteredPin === '0000' ||
-      enteredPin === '1111'
-    ) {
-      unlockWithCelebration();
-    } else {
-      setErrorPulse(true);
-      setTimeout(() => {
-        setErrorPulse(false);
-        setPin('');
-        setHintVisible(true);
-      }, 700);
-    }
-  };
+  const handleDelete = useCallback(() => {
+    if (isUnlocked) return;
+    audio.playTap();
+    setPin((prev) => prev.slice(0, -1));
+  }, [isUnlocked]);
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (isUnlocked) return;
+      if (e.key >= '0' && e.key <= '9') handleKeyPress(e.key);
+      else if (e.key === 'Backspace') handleDelete();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isUnlocked, handleKeyPress, handleDelete]);
 
   return (
-    <div ref={containerRef} className="relative min-h-[85vh] w-full flex flex-col items-center justify-center p-4 text-center select-none">
-      
-      {/* Soft Ambient Light Pink Halo */}
-      <div className="absolute w-[520px] h-[520px] rounded-full bg-radial from-rose-300/30 via-pink-200/20 to-transparent blur-3xl pointer-events-none" />
+    <div
+      ref={containerRef}
+      className="relative min-h-[82vh] w-full flex flex-col items-center justify-center p-4 text-center select-none"
+    >
+      <div className="absolute w-[520px] h-[520px] rounded-full bg-radial from-pink-300/35 via-amber-100/25 to-transparent blur-3xl pointer-events-none" />
 
-      {/* Floating Header Flourish */}
-      <div className="relative z-10 flex flex-col items-center mb-4 max-w-lg">
-        <span className="font-script-romantic text-3xl sm:text-4xl text-rose-600 text-glow-rose mb-0.5 font-bold">
-          A Celestial Wish for
+      {/* Header */}
+      <div className="relative z-10 flex flex-col items-center mb-1 max-w-xl">
+        <div className="gsap-pass-hero inline-flex items-center gap-2 px-4 py-1 rounded-full bg-white/85 border border-pink-300/80 shadow-sm mb-2">
+          <Snowflake className="w-3.5 h-3.5 text-sky-400" />
+          <span className="font-clinical-mono text-[10px] sm:text-xs uppercase tracking-[0.18em] text-pink-700 font-semibold">
+            3D Interactive • Healer & Guide
+          </span>
+          <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+        </div>
+
+        <span className="gsap-pass-hero font-script-romantic text-3xl sm:text-4xl text-pink-600 text-glow-rose font-bold">
+          A Winter Blessing for
         </span>
-        <h1 className="text-4xl sm:text-6xl font-serif-luxury text-rose-950 tracking-wide font-normal mb-1">
+        <h1 className="gsap-pass-hero text-4xl sm:text-6xl font-serif-luxury text-pink-950 tracking-wide font-semibold leading-tight">
           {partnerName}
         </h1>
-        <p className="text-xs sm:text-sm text-rose-800/80 font-light max-w-sm leading-relaxed">
-          The stars aligned on your birthday. Enter the {pinLength}-digit key to unlock your secret journey:
+        <p className="gsap-pass-hero text-xs sm:text-sm text-pink-900/75 font-medium max-w-sm mt-0.5">
+          Drag the 3D stethoscope-heart & enter the {pinLength}-digit key (or tap the heartbeat key).
         </p>
       </div>
 
-      {/* The Enchanted Golden Heart Locket Centerpiece */}
-      <div className={`gsap-locket relative z-10 my-3 transition-transform duration-500 ${isUnlocked ? 'scale-110' : 'scale-100'}`}>
-        
-        {/* Golden Ornate Locket Frame */}
-        <div className="relative w-44 h-44 sm:w-50 sm:h-50 flex items-center justify-center mx-auto">
-          
-          {/* Pulsing Light Pink Outer Halo */}
-          <div className="absolute inset-0 rounded-full bg-gradient-to-r from-rose-300/40 via-amber-200/40 to-pink-300/40 blur-xl animate-pulse" />
-
-          {/* Golden Heart SVG Locket */}
-          <div className="relative z-10 w-full h-full flex items-center justify-center filter drop-shadow-[0_10px_20px_rgba(244,63,94,0.25)]">
-            <svg viewBox="0 0 100 100" className="w-full h-full">
-              <defs>
-                <linearGradient id="goldHeartGradLight" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#fef08a" />
-                  <stop offset="35%" stopColor="#f59e0b" />
-                  <stop offset="65%" stopColor="#fbbf24" />
-                  <stop offset="100%" stopColor="#d97706" />
-                </linearGradient>
-                <linearGradient id="roseVelvetGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#fb7185" />
-                  <stop offset="50%" stopColor="#e11d48" />
-                  <stop offset="100%" stopColor="#9f1239" />
-                </linearGradient>
-              </defs>
-
-              {/* Heart Silhouette Outer Golden Rim */}
-              <path
-                d="M 50,88 C 20,68 6,48 6,30 C 6,14 18,6 32,6 C 41,6 47,11 50,17 C 53,11 59,6 68,6 C 82,6 94,14 94,30 C 94,48 80,68 50,88 Z"
-                fill="url(#goldHeartGradLight)"
-                stroke="#fef08a"
-                strokeWidth="1.5"
-              />
-
-              {/* Rose Velvet Interior Cushion */}
-              <path
-                d="M 50,82 C 24,64 12,46 12,31 C 12,18 22,11 33,11 C 41,11 46,15 50,21 C 54,15 59,11 67,11 C 78,11 88,18 88,31 C 88,46 76,64 50,82 Z"
-                fill="url(#roseVelvetGrad)"
-              />
-
-              {/* Filigree Rose Gold Accents */}
-              <path
-                d="M 50,32 L 50,65 M 35,45 Q 50,55 65,45"
-                stroke="#fef08a"
-                strokeWidth="1"
-                fill="none"
-                opacity="0.8"
-              />
-            </svg>
-
-            {/* Glowing Golden Keyhole */}
-            <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <i className="ri-key-fill text-2xl sm:text-3xl text-amber-200 filter drop-shadow-[0_0_8px_#fde047] animate-pulse"></i>
-              <span className="text-[10px] uppercase font-mono tracking-widest text-amber-100 mt-1 font-semibold">
-                Locket of Love
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* 8 Constellation Starlight Passcode Nodes */}
-        <div className="flex items-center justify-center gap-2 sm:gap-3 mt-3.5 flex-wrap max-w-[280px] sm:max-w-none mx-auto">
-          {Array.from({ length: pinLength }).map((_, idx) => {
-            const isFilled = pin.length > idx;
-            return (
-              <div
-                key={idx}
-                className={`relative flex items-center justify-center transition-all duration-300 ${
-                  isFilled ? 'scale-115 sm:scale-125' : 'scale-100'
-                }`}
-              >
-                {isFilled ? (
-                  <div className="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-gradient-to-r from-amber-400 to-rose-500 shadow-[0_0_12px_#f59e0b] border border-white flex items-center justify-center text-[8px] sm:text-[10px] text-white">
-                    ✦
-                  </div>
-                ) : (
-                  <div className="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full border border-rose-300 bg-white/70 shadow-inner" />
-                )}
-              </div>
-            );
-          })}
-        </div>
-
-        {errorPulse && (
-          <p className="text-xs text-rose-600 font-medium mt-2 animate-bounce">
-            The locket whispers: Try again, my love ✨
-          </p>
-        )}
+      {/* REAL 3D Pink Medical Heart, Stethoscope & Bethlehem Star */}
+      <div className="relative z-10 w-64 h-60 sm:w-72 sm:h-64 -my-1">
+        <ThreeStage
+          className="w-full h-full"
+          cameraPos={[0, 0.45, 4.35]}
+          cameraTarget={[0, 0.25, 0]}
+          fov={40}
+          autoRotate={false}
+          enableShadows={false}
+          cursorLabel="Spin 3D"
+          onSetup={setup3D}
+        />
       </div>
 
-      {/* Floating Light Pink Petal Number Buttons (With GSAP Stagger) */}
-      <div className="relative z-10 w-full max-w-[280px] my-2">
-        <div className="grid grid-cols-3 gap-3">
-          {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((num) => (
-            <button
-              key={num}
-              onClick={() => handleKeyPress(num)}
-              className="gsap-key-btn w-14 h-14 sm:w-16 sm:h-16 mx-auto rounded-full bg-white/80 hover:bg-white active:scale-90 border border-rose-200 hover:border-rose-400 text-xl font-medium text-rose-950 flex items-center justify-center transition-all duration-200 cursor-pointer shadow-[0_4px_14px_rgba(244,63,94,0.1)] backdrop-blur-md hover:shadow-[0_6px_20px_rgba(244,63,94,0.2)]"
+      <AnimatePresence mode="wait">
+        {isUnlocked && (
+          <motion.div
+            key="unlocked"
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="mb-1 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-700 text-xs font-semibold"
+          >
+            <LockKeyholeOpen className="w-3.5 h-3.5" />
+            <span>Unlocked with Christmas Cheer!</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Constellation Passcode Nodes */}
+      <div className="gsap-pin-row flex items-center justify-center gap-2 sm:gap-2.5 mt-1 mb-3 flex-wrap max-w-[290px] sm:max-w-none mx-auto relative z-10">
+        {Array.from({ length: pinLength }).map((_, idx) => {
+          const isFilled = pin.length > idx;
+          return (
+            <div
+              key={idx}
+              ref={(el) => {
+                nodesRef.current[idx] = el;
+              }}
+              className={`w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full flex items-center justify-center transition-colors duration-200 ${
+                isFilled
+                  ? 'bg-gradient-to-br from-pink-500 via-rose-400 to-amber-400 shadow-[0_0_12px_rgba(236,72,153,0.6)] border border-white text-[8px] text-white'
+                  : 'border border-pink-300 bg-white/80 shadow-inner'
+              }`}
             >
-              <span>{num}</span>
-            </button>
+              {isFilled ? '✦' : ''}
+            </div>
+          );
+        })}
+      </div>
+
+      {errorPulse && (
+        <p className="text-xs text-rose-600 font-semibold mb-2">
+          Gentle pulse check: try again or tap the heartbeat key.
+        </p>
+      )}
+
+      {/* Keypad */}
+      <div className="relative z-10 w-full max-w-[272px] my-1">
+        <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+          {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((num) => (
+            <motion.button
+              key={num}
+              whileHover={{ scale: 1.07, y: -2 }}
+              whileTap={{ scale: 0.9 }}
+              onClick={() => handleKeyPress(num)}
+              className="gsap-key-btn w-14 h-14 sm:w-16 sm:h-16 mx-auto rounded-full bg-white/88 hover:bg-white border border-pink-200 hover:border-pink-400 text-xl font-semibold text-pink-950 flex items-center justify-center transition-colors cursor-pointer shadow-[0_6px_18px_rgba(219,39,119,0.12)] backdrop-blur-md"
+            >
+              {num}
+            </motion.button>
           ))}
 
-          {/* Bypass Heart Key */}
-          <button
+          <motion.button
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.9 }}
             onClick={unlockWithCelebration}
-            title="Unlock with Heart's Touch"
-            className="gsap-key-btn w-14 h-14 sm:w-16 sm:h-16 mx-auto rounded-full bg-rose-500/15 hover:bg-rose-500/30 active:scale-90 border border-rose-300 text-rose-600 flex items-center justify-center transition-all cursor-pointer shadow-[0_2px_10px_rgba(244,63,94,0.15)]"
+            title="Unlock with Heartbeat"
+            className="gsap-key-btn w-14 h-14 sm:w-16 sm:h-16 mx-auto rounded-full bg-gradient-to-br from-pink-500 to-rose-500 hover:from-pink-400 hover:to-rose-400 border border-white/80 text-white flex items-center justify-center cursor-pointer shadow-[0_6px_20px_rgba(236,72,153,0.35)]"
           >
-            <i className="ri-heart-3-fill text-xl text-rose-500"></i>
-          </button>
+            <HeartPulse className="w-6 h-6 animate-pulse" />
+          </motion.button>
 
-          {/* Zero */}
-          <button
+          <motion.button
+            whileHover={{ scale: 1.07, y: -2 }}
+            whileTap={{ scale: 0.9 }}
             onClick={() => handleKeyPress(0)}
-            className="gsap-key-btn w-14 h-14 sm:w-16 sm:h-16 mx-auto rounded-full bg-white/80 hover:bg-white active:scale-90 border border-rose-200 hover:border-rose-400 text-xl font-medium text-rose-950 flex items-center justify-center transition-all duration-200 cursor-pointer shadow-[0_4px_14px_rgba(244,63,94,0.1)] backdrop-blur-md hover:shadow-[0_6px_20px_rgba(244,63,94,0.2)]"
+            className="gsap-key-btn w-14 h-14 sm:w-16 sm:h-16 mx-auto rounded-full bg-white/88 hover:bg-white border border-pink-200 hover:border-pink-400 text-xl font-semibold text-pink-950 flex items-center justify-center transition-colors cursor-pointer shadow-[0_6px_18px_rgba(219,39,119,0.12)] backdrop-blur-md"
           >
-            <span>0</span>
-          </button>
+            0
+          </motion.button>
 
-          {/* Backspace */}
-          <button
+          <motion.button
+            whileHover={{ scale: 1.06 }}
+            whileTap={{ scale: 0.9 }}
             onClick={handleDelete}
             disabled={pin.length === 0}
-            className="gsap-key-btn w-14 h-14 sm:w-16 sm:h-16 mx-auto rounded-full bg-white/50 hover:bg-white/80 active:scale-90 border border-rose-200 text-rose-600/70 flex items-center justify-center disabled:opacity-20 transition-all cursor-pointer"
+            className="gsap-key-btn w-14 h-14 sm:w-16 sm:h-16 mx-auto rounded-full bg-white/60 hover:bg-white/90 border border-pink-200 text-pink-700/80 flex items-center justify-center disabled:opacity-30 cursor-pointer"
           >
-            <i className="ri-delete-back-2-line text-lg"></i>
-          </button>
+            <Delete className="w-5 h-5" />
+          </motion.button>
         </div>
       </div>
 
-      {/* Romantic Hint Whisper */}
+      {/* Hint */}
       <div className="relative z-10 mt-2 text-center">
         {hintVisible ? (
-          <div className="text-xs text-rose-900 bg-white/90 border border-rose-300 px-4 py-2 rounded-full inline-block backdrop-blur-md animate-fade-in shadow-md">
-            ✨ Secret Passcode is <span className="font-mono font-bold text-rose-600">{secretPin}</span> or tap the <span className="text-rose-500">❤</span> button
-          </div>
+          <motion.div
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-xs text-pink-950 bg-white/92 border border-pink-300 px-4 py-2 rounded-full inline-flex items-center gap-1.5 shadow-md"
+          >
+            <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+            <span>
+              Passcode: <strong className="font-clinical-mono text-pink-600">{secretPin}</strong> or tap the pink heartbeat key
+            </span>
+          </motion.div>
         ) : (
           <button
             onClick={() => setHintVisible(true)}
-            className="text-xs text-rose-700/70 hover:text-rose-900 underline underline-offset-4 cursor-pointer font-light transition-colors"
+            className="text-xs text-pink-800/75 hover:text-pink-950 underline underline-offset-4 cursor-pointer font-medium"
           >
-            Whisper of the Stars (Need a hint?)
+            Need a quick hint?
           </button>
         )}
       </div>

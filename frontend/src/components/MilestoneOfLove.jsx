@@ -1,14 +1,13 @@
 import { useState, useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
 import gsap from 'gsap';
+import { animate } from 'animejs';
+import { Activity, Award, Sun, Clock, HeartPulse, ArrowRight } from 'lucide-react';
 import { audio } from '../utils/audioEngine';
+import { EcgPulseLine } from './MedicalChristmasIcons';
 
-const MilestoneOfLove = ({ onNext, partnerName = 'Debuu', age = 20, milestoneData }) => {
-  const [animatedValues, setAnimatedValues] = useState({
-    years: 0,
-    days: 0,
-    hours: 0,
-    minutes: 0,
-  });
+const MilestoneOfLove = ({ onNext, partnerName = 'Divya Rani', age = 20, milestoneData }) => {
+  const [values, setValues] = useState({ years: 0, days: 0, hours: 0, minutes: 0 });
   const containerRef = useRef(null);
 
   const parsedAge = parseInt(age, 10) || 20;
@@ -17,159 +16,179 @@ const MilestoneOfLove = ({ onNext, partnerName = 'Debuu', age = 20, milestoneDat
   const targetMinutes = targetHours * 60;
 
   useEffect(() => {
-    // GSAP sphere entrance animation with clearProps
     const ctx = gsap.context(() => {
-      gsap.fromTo('.gsap-milestone-orb',
-        { scale: 0.8, y: 20, opacity: 0 },
-        { scale: 1, y: 0, opacity: 1, stagger: 0.1, duration: 0.6, ease: 'back.out(1.4)', clearProps: 'all' }
+      gsap.fromTo(
+        '.gsap-vital-header',
+        { y: -16, opacity: 0 },
+        { y: 0, opacity: 1, stagger: 0.08, duration: 0.6, ease: 'power3.out', clearProps: 'all' }
       );
-      gsap.fromTo('.gsap-milestone-quote',
-        { opacity: 0, y: 15 },
-        { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out', delay: 0.3, clearProps: 'all' }
+      gsap.fromTo(
+        '.gsap-vital-card',
+        { scale: 0.86, y: 24, opacity: 0 },
+        { scale: 1, y: 0, opacity: 1, stagger: 0.1, duration: 0.65, ease: 'back.out(1.4)', clearProps: 'all', delay: 0.1 }
+      );
+      gsap.fromTo(
+        '.gsap-vital-quote',
+        { y: 18, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.65, ease: 'power2.out', clearProps: 'all', delay: 0.4 }
       );
     }, containerRef);
 
-    let frame = 0;
-    const totalFrames = 45;
-    const interval = setInterval(() => {
-      frame++;
-      const progress = Math.min(1, frame / totalFrames);
-      const ease = 1 - Math.pow(1 - progress, 3);
-
-      setAnimatedValues({
-        years: Math.floor(parsedAge * ease),
-        days: Math.floor(targetDays * ease),
-        hours: Math.floor(targetHours * ease),
-        minutes: Math.floor(targetMinutes * ease),
-      });
-
-      if (frame >= totalFrames) {
-        clearInterval(interval);
-      }
-    }, 25);
+    // Smooth counter choreography powered by Anime.js v5
+    const tracker = { years: 0, days: 0, hours: 0, minutes: 0 };
+    const anim = animate(tracker, {
+      years: parsedAge,
+      days: targetDays,
+      hours: targetHours,
+      minutes: targetMinutes,
+      duration: 1500,
+      ease: 'outExpo',
+      onUpdate: () => {
+        setValues({
+          years: Math.round(tracker.years),
+          days: Math.round(tracker.days),
+          hours: Math.round(tracker.hours),
+          minutes: Math.round(tracker.minutes),
+        });
+      },
+    });
 
     return () => {
-      clearInterval(interval);
+      anim.pause();
       ctx.revert();
     };
   }, [parsedAge, targetDays, targetHours, targetMinutes]);
 
+  const metrics = [
+    {
+      label: 'Years',
+      sub: 'Of Grace & Poise',
+      tag: 'VITAL • 01',
+      value: values.years,
+      icon: Award,
+      border: 'border-pink-300',
+      badge: 'bg-pink-50 text-pink-700',
+      color: 'text-pink-700',
+      iconBg: 'from-pink-500 to-rose-400',
+    },
+    {
+      label: 'Days',
+      sub: 'Of Warmth & Light',
+      tag: 'VITAL • 02',
+      value: values.days.toLocaleString(),
+      icon: Sun,
+      border: 'border-amber-300',
+      badge: 'bg-amber-50 text-amber-700',
+      color: 'text-amber-700',
+      iconBg: 'from-amber-400 to-yellow-500',
+    },
+    {
+      label: 'Hours',
+      sub: 'Of Guiding Wisdom',
+      tag: 'VITAL • 03',
+      value: values.hours.toLocaleString(),
+      icon: Clock,
+      border: 'border-emerald-300',
+      badge: 'bg-emerald-50 text-emerald-700',
+      color: 'text-emerald-700',
+      iconBg: 'from-emerald-400 to-teal-500',
+    },
+    {
+      label: 'Minutes',
+      sub: 'Of Healing Spirit',
+      tag: 'VITAL • 04',
+      value: values.minutes.toLocaleString(),
+      icon: HeartPulse,
+      border: 'border-rose-300',
+      badge: 'bg-rose-50 text-rose-700',
+      color: 'text-rose-700',
+      iconBg: 'from-rose-500 to-pink-500',
+    },
+  ];
+
   return (
-    <div ref={containerRef} className="relative min-h-[85vh] w-full flex flex-col items-center justify-center p-4 text-center select-none">
-      
-      {/* Soft Ambient Light Pink Atmosphere */}
-      <div className="absolute w-[500px] h-[500px] rounded-full bg-radial from-rose-200/25 to-transparent blur-3xl pointer-events-none" />
+    <div
+      ref={containerRef}
+      className="relative min-h-[82vh] w-full flex flex-col items-center justify-center p-4 text-center select-none"
+    >
+      <div className="absolute w-[560px] h-[560px] rounded-full bg-radial from-pink-200/35 via-emerald-100/20 to-transparent blur-3xl pointer-events-none" />
 
-      {/* Header Flourish */}
-      <div className="relative z-10 flex flex-col items-center mb-6 max-w-lg">
-        <span className="font-mono text-xs uppercase tracking-widest text-rose-700 font-bold mb-1">
-          ✦ {milestoneData?.badge || "The Starlit Milestones"} ✦
-        </span>
-        <h2 className="text-3xl sm:text-5xl font-serif-luxury text-rose-950 leading-tight font-normal">
-          A Lifetime of Pure Light
-        </h2>
-        <p className="text-xs sm:text-sm text-rose-900/90 font-medium mt-1.5 max-w-md leading-relaxed">
-          The cosmos has danced with joy for every single moment <span className="font-bold text-rose-700">{partnerName}</span> has illuminated this world:
-        </p>
-      </div>
-
-      {/* High-Contrast Organic Spheres of Time */}
-      <div className="relative z-10 w-full max-w-3xl my-3">
-        
-        {/* Constellation Golden Curve */}
-        <svg className="absolute inset-0 w-full h-full pointer-events-none opacity-30" viewBox="0 0 600 240">
-          <path
-            d="M 120,60 C 250,20 350,180 480,70"
-            fill="none"
-            stroke="url(#constellationGradPink)"
-            strokeWidth="2"
-            strokeDasharray="4 4"
-          />
-          <defs>
-            <linearGradient id="constellationGradPink" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#f43f5e" />
-              <stop offset="50%" stopColor="#d97706" />
-              <stop offset="100%" stopColor="#ec4899" />
-            </linearGradient>
-          </defs>
-        </svg>
-
-        {/* 4 Distinct, Readable Time Spheres */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 px-2">
-          
-          {/* Sphere 1: Years */}
-          <div className="gsap-milestone-orb flex flex-col items-center group cursor-default transform transition-transform hover:scale-105">
-            <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl sm:rounded-full bg-white border-2 border-rose-400 flex flex-col items-center justify-center shadow-[0_10px_25px_rgba(244,63,94,0.18)] relative px-2">
-              <span className="text-3xl sm:text-4xl font-serif-luxury font-black text-rose-800 leading-none">
-                {animatedValues.years}
-              </span>
-              <span className="text-[11px] sm:text-xs font-mono uppercase tracking-widest text-rose-950 font-bold mt-1.5">
-                Years
-              </span>
-            </div>
-            <span className="text-xs text-rose-950 font-serif-luxury mt-2 font-bold">Of Pure Grace</span>
-          </div>
-
-          {/* Sphere 2: Days */}
-          <div className="gsap-milestone-orb flex flex-col items-center group cursor-default transform transition-transform hover:scale-105">
-            <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl sm:rounded-full bg-white border-2 border-amber-400 flex flex-col items-center justify-center shadow-[0_10px_25px_rgba(217,119,6,0.18)] relative px-2">
-              <span className="text-2xl sm:text-3xl font-serif-luxury font-black text-amber-800 leading-none">
-                {animatedValues.days.toLocaleString()}
-              </span>
-              <span className="text-[11px] sm:text-xs font-mono uppercase tracking-widest text-amber-950 font-bold mt-1.5">
-                Days
-              </span>
-            </div>
-            <span className="text-xs text-rose-950 font-serif-luxury mt-2 font-bold">Of Warm Sunshine</span>
-          </div>
-
-          {/* Sphere 3: Hours */}
-          <div className="gsap-milestone-orb flex flex-col items-center group cursor-default transform transition-transform hover:scale-105">
-            <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl sm:rounded-full bg-white border-2 border-purple-400 flex flex-col items-center justify-center shadow-[0_10px_25px_rgba(147,51,234,0.18)] relative px-2">
-              <span className="text-xl sm:text-2xl font-serif-luxury font-black text-purple-900 leading-none">
-                {animatedValues.hours.toLocaleString()}
-              </span>
-              <span className="text-[11px] sm:text-xs font-mono uppercase tracking-widest text-purple-950 font-bold mt-1.5">
-                Hours
-              </span>
-            </div>
-            <span className="text-xs text-rose-950 font-serif-luxury mt-2 font-bold">Of Endless Magic</span>
-          </div>
-
-          {/* Sphere 4: Minutes */}
-          <div className="gsap-milestone-orb flex flex-col items-center group cursor-default transform transition-transform hover:scale-105">
-            <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl sm:rounded-full bg-white border-2 border-rose-400 flex flex-col items-center justify-center shadow-[0_10px_25px_rgba(244,63,94,0.18)] relative px-2">
-              <span className="text-lg sm:text-xl font-serif-luxury font-black text-rose-800 leading-none">
-                {animatedValues.minutes.toLocaleString()}
-              </span>
-              <span className="text-[11px] sm:text-xs font-mono uppercase tracking-widest text-rose-950 font-bold mt-1.5">
-                Minutes
-              </span>
-            </div>
-            <span className="text-xs text-rose-950 font-serif-luxury mt-2 font-bold">Of Cosmic Love</span>
-          </div>
-
+      {/* Header */}
+      <div className="relative z-10 flex flex-col items-center mb-4 max-w-xl">
+        <div className="gsap-vital-header inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/88 border border-pink-300 text-pink-700 font-clinical-mono text-[10px] sm:text-xs uppercase tracking-widest font-semibold mb-2 shadow-sm">
+          <Activity className="w-3.5 h-3.5 text-emerald-500 animate-pulse" />
+          <span>{milestoneData?.badge || 'Vital Signs • Chart of an Inspiring Life'}</span>
         </div>
-      </div>
 
-      {/* Floating Calligraphy Poetry Quote with Crisp Contrast */}
-      <div className="gsap-milestone-quote relative z-10 max-w-lg my-5 px-6 py-4 rounded-3xl bg-white border-2 border-rose-300 shadow-[0_10px_30px_rgba(244,63,94,0.14)]">
-        <p className="font-handwriting-cute text-2xl sm:text-3xl text-rose-950 font-bold italic leading-snug">
-          {milestoneData?.quote || '"And in all those millions of minutes, meeting you was the greatest miracle the stars ever gave me."'}
+        <h2 className="gsap-vital-header text-3xl sm:text-5xl font-serif-luxury text-pink-950 font-semibold leading-tight">
+          A Lifetime of Healing Light
+        </h2>
+        <p className="gsap-vital-header text-xs sm:text-sm text-pink-900/75 font-medium mt-1.5 max-w-md">
+          Tracking every remarkable moment <strong className="text-pink-700">{partnerName}</strong> has brightened this world:
         </p>
       </div>
 
-      {/* Continue Button */}
-      <button
+      {/* Live Clinical ECG Strip Panel */}
+      <div className="relative z-10 w-full max-w-3xl glass-clinical rounded-3xl px-4 sm:px-6 pt-3 pb-2 mb-4">
+        <div className="flex items-center justify-between text-[10px] font-clinical-mono uppercase tracking-wider font-semibold text-pink-700/80 mb-1">
+          <span className="flex items-center gap-1.5">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span>Patient Chart: Radiant & Thriving</span>
+          </span>
+          <span className="text-emerald-700">HR: Steady • Kindness: ∞</span>
+        </div>
+        <EcgPulseLine color="#ec4899" height={42} strokeWidth={2.6} />
+      </div>
+
+      {/* 4 Vital Sign Metric Cards */}
+      <div className="relative z-10 w-full max-w-3xl grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+        {metrics.map((m) => {
+          const Icon = m.icon;
+          return (
+            <motion.div
+              key={m.label}
+              whileHover={{ y: -5, scale: 1.03 }}
+              transition={{ type: 'spring', stiffness: 260, damping: 18 }}
+              className={`gsap-vital-card bg-white/92 backdrop-blur-md rounded-3xl p-4 sm:p-5 border-2 ${m.border} shadow-[0_14px_30px_rgba(219,39,119,0.12)] flex flex-col items-center justify-between`}
+            >
+              <span className={`text-[9px] font-clinical-mono font-bold px-2 py-0.5 rounded-full ${m.badge} mb-2`}>
+                {m.tag}
+              </span>
+              <div className={`w-11 h-11 rounded-2xl bg-gradient-to-br ${m.iconBg} text-white flex items-center justify-center shadow-md mb-2`}>
+                <Icon className="w-5 h-5" />
+              </div>
+              <span className={`text-2xl sm:text-3xl font-serif-luxury font-bold ${m.color} leading-none tabular-nums`}>
+                {m.value}
+              </span>
+              <span className="text-[11px] font-clinical-mono uppercase tracking-widest text-pink-950 font-bold mt-1.5">
+                {m.label}
+              </span>
+              <span className="text-[11px] text-pink-800/75 font-medium mt-0.5">{m.sub}</span>
+            </motion.div>
+          );
+        })}
+      </div>
+
+      {/* Quote Prescription Note */}
+      <div className="gsap-vital-quote relative z-10 max-w-xl my-5 px-6 py-4 rounded-3xl parchment-sheet border border-pink-300/80">
+        <p className="font-handwriting-cute text-xl sm:text-2xl text-pink-950 font-semibold leading-relaxed">
+          "{milestoneData?.quote}"
+        </p>
+      </div>
+
+      {/* Next Button */}
+      <motion.button
+        whileHover={{ scale: 1.05, y: -2 }}
+        whileTap={{ scale: 0.95 }}
         onClick={() => {
           audio.playTap();
           onNext();
         }}
-        className="relative z-10 py-3.5 px-8 rounded-full bg-gradient-to-r from-rose-500 via-pink-500 to-rose-600 hover:from-rose-400 hover:to-pink-400 text-white font-serif-luxury tracking-wide text-sm flex items-center gap-2 shadow-[0_4px_25px_rgba(244,63,94,0.3)] transition-all cursor-pointer transform hover:scale-105 active:scale-95"
+        className="relative z-10 py-3.5 px-8 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 hover:from-pink-400 hover:to-rose-400 text-white font-serif-luxury tracking-wide text-sm flex items-center gap-2 shadow-[0_10px_28px_rgba(236,72,153,0.32)] cursor-pointer"
       >
-        <span>{milestoneData?.buttonText || "Blow The Cake Candles 🕯️"}</span>
-        <i className="ri-arrow-right-line text-base"></i>
-      </button>
+        <span>{milestoneData?.buttonText || 'Make Your Christmas Birthday Wish'}</span>
+        <ArrowRight className="w-4 h-4" />
+      </motion.button>
     </div>
   );
 };
