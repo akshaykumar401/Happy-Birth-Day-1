@@ -7,7 +7,7 @@ import { launchPinkChristmasBurst, launchSideSalvo } from '../utils/celebrationE
 import { createBirthdayCake3D } from '../utils/customThreeModels';
 import ThreeStage from './ThreeStage';
 
-const BirthdayCakeBlow = ({ onNext, partnerName = 'Divya Didi', cakeData }) => {
+const BirthdayCakeBlow = ({ onNext, partnerName = 'Shalini Pandey', cakeData }) => {
   const [candlesLit, setCandlesLit] = useState(true);
   const [isListeningMic, setIsListeningMic] = useState(false);
   const [sliceCut, setSliceCut] = useState(false);
@@ -146,28 +146,28 @@ const BirthdayCakeBlow = ({ onNext, partnerName = 'Divya Didi', cakeData }) => {
 
   return (
     <div className="relative min-h-[82vh] w-full flex flex-col items-center justify-center p-4 text-center select-none overflow-hidden">
-      <div className="absolute w-[600px] h-[600px] rounded-full bg-radial from-pink-300/35 via-amber-100/25 to-transparent blur-3xl pointer-events-none" />
+      <div className="absolute w-[600px] h-[600px] rounded-full bg-radial from-violet-300/35 via-amber-100/25 to-transparent blur-3xl pointer-events-none" />
 
       {/* Header */}
       <div className="relative z-10 flex flex-col items-center mb-2 max-w-xl">
-        <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/88 border border-pink-300 text-pink-700 font-clinical-mono text-[10px] sm:text-xs uppercase tracking-widest font-semibold mb-1.5 shadow-sm">
+        <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/88 border border-violet-300 text-violet-700 font-clinical-mono text-[10px] sm:text-xs uppercase tracking-widest font-semibold mb-1.5 shadow-sm">
           <Snowflake className="w-3.5 h-3.5 text-sky-400" />
           <span>{cakeData?.badge || '3D Christmas Birthday Cake'}</span>
           <Sparkles className="w-3.5 h-3.5 text-amber-500" />
         </div>
 
-        <h2 className="text-3xl sm:text-5xl font-serif-luxury text-pink-950 font-semibold leading-tight">
+        <h2 className="text-3xl sm:text-5xl font-serif-luxury text-violet-950 font-semibold leading-tight">
           Make A Wish,{' '}
-          <span className="font-script-romantic text-4xl sm:text-6xl text-pink-600 text-glow-rose font-bold">
+          <span className="font-script-romantic text-4xl sm:text-6xl text-violet-600 text-glow-rose font-bold">
             {partnerName}
           </span>
         </h2>
 
-        <p className="text-xs sm:text-sm text-pink-900/80 font-medium mt-1 max-w-md">
+        <p className="text-xs sm:text-sm text-violet-900/80 font-medium mt-1 max-w-md">
           {candlesLit ? cakeData?.makeWishPrompt : cakeData?.wishGrantedPrompt}
         </p>
 
-        <span className="mt-1.5 px-3 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-pink-950 font-clinical-mono text-[10px] font-bold">
+        <span className="mt-1.5 px-3 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-violet-950 font-clinical-mono text-[10px] font-bold">
           {cakeData?.topperText || `For ${partnerName} • Grace & Blessings`} • Drag to Spin
         </span>
       </div>
@@ -195,7 +195,7 @@ const BirthdayCakeBlow = ({ onNext, partnerName = 'Divya Didi', cakeData }) => {
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.95 }}
               onClick={handleBlowCandles}
-              className="flex-1 py-3.5 px-6 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 hover:from-pink-400 hover:to-rose-400 text-white font-serif-luxury text-sm flex items-center justify-center gap-2 shadow-[0_10px_28px_rgba(236,72,153,0.34)] cursor-pointer"
+              className="flex-1 py-3.5 px-6 rounded-full bg-gradient-to-r from-violet-500 via-purple-500 to-fuchsia-500 hover:from-violet-400 hover:to-purple-400 text-white font-serif-luxury text-sm flex items-center justify-center gap-2 shadow-[0_10px_28px_rgba(139,92,246,0.34)] cursor-pointer"
             >
               <Wind className="w-4 h-4" />
               <span>{cakeData?.buttonBlow || 'Blow 3D Candles'}</span>
@@ -207,8 +207,8 @@ const BirthdayCakeBlow = ({ onNext, partnerName = 'Divya Didi', cakeData }) => {
               onClick={isListeningMic ? stopMicListening : startMicListening}
               className={`px-5 py-3.5 rounded-full text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                 isListeningMic
-                  ? 'bg-pink-500 text-white shadow-[0_0_18px_rgba(236,72,153,0.65)] animate-pulse border border-pink-300'
-                  : 'bg-white hover:bg-pink-50 text-pink-700 border-2 border-pink-300 shadow-sm'
+                  ? 'bg-violet-500 text-white shadow-[0_0_18px_rgba(139,92,246,0.65)] animate-pulse border border-violet-300'
+                  : 'bg-white hover:bg-violet-50 text-violet-700 border-2 border-violet-300 shadow-sm'
               }`}
             >
               <Mic className="w-4 h-4" />
@@ -226,7 +226,7 @@ const BirthdayCakeBlow = ({ onNext, partnerName = 'Divya Didi', cakeData }) => {
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.96 }}
                 onClick={handleCutSlice}
-                className="py-2.5 px-5 rounded-full bg-pink-100 hover:bg-pink-200 text-pink-800 text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer border border-pink-300 shadow-sm"
+                className="py-2.5 px-5 rounded-full bg-violet-100 hover:bg-violet-200 text-violet-800 text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer border border-violet-300 shadow-sm"
               >
                 <CakeSlice className="w-4 h-4" />
                 <span>Slice 3D Cake for {partnerName}</span>
@@ -236,7 +236,7 @@ const BirthdayCakeBlow = ({ onNext, partnerName = 'Divya Didi', cakeData }) => {
             <div className="flex gap-3">
               <button
                 onClick={handleRelight}
-                className="py-3 px-5 rounded-full bg-white hover:bg-pink-50 border-2 border-pink-300 text-pink-700 text-xs font-serif-luxury font-semibold flex items-center gap-1.5 justify-center cursor-pointer shadow-sm"
+                className="py-3 px-5 rounded-full bg-white hover:bg-violet-50 border-2 border-violet-300 text-violet-700 text-xs font-serif-luxury font-semibold flex items-center gap-1.5 justify-center cursor-pointer shadow-sm"
               >
                 <Flame className="w-4 h-4 text-amber-500" />
                 <span>Relight</span>
@@ -249,7 +249,7 @@ const BirthdayCakeBlow = ({ onNext, partnerName = 'Divya Didi', cakeData }) => {
                   audio.playTap();
                   onNext();
                 }}
-                className="flex-1 py-3 px-6 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 hover:from-pink-400 hover:to-rose-400 text-white font-serif-luxury tracking-wide text-sm flex items-center justify-center gap-2 shadow-[0_10px_28px_rgba(236,72,153,0.34)] cursor-pointer"
+                className="flex-1 py-3 px-6 rounded-full bg-gradient-to-r from-violet-500 via-purple-500 to-fuchsia-500 hover:from-violet-400 hover:to-purple-400 text-white font-serif-luxury tracking-wide text-sm flex items-center justify-center gap-2 shadow-[0_10px_28px_rgba(139,92,246,0.34)] cursor-pointer"
               >
                 <span>{cakeData?.buttonNext || 'Release 6 Christmas Balloons'}</span>
                 <ArrowRight className="w-4 h-4" />

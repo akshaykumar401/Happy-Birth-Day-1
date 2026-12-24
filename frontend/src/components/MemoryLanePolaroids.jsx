@@ -15,7 +15,7 @@ import { HollySprig } from './MedicalChristmasIcons';
 
 const MemoryLanePolaroids = ({
   onNext,
-  partnerName = 'Divya Didi',
+  partnerName = 'Shalini Pandey',
   memoriesData = [],
   togetherData = [],
 }) => {
@@ -83,21 +83,21 @@ const MemoryLanePolaroids = ({
     >
       {/* Header */}
       <div className="relative z-10 flex flex-col items-center mb-4 max-w-2xl">
-        <span className="gsap-gal-header inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/88 border border-pink-300 text-pink-700 font-clinical-mono text-[10px] sm:text-xs uppercase tracking-widest font-semibold mb-2 shadow-sm">
+        <span className="gsap-gal-header inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/88 border border-violet-300 text-violet-700 font-clinical-mono text-[10px] sm:text-xs uppercase tracking-widest font-semibold mb-2 shadow-sm">
           <Sparkles className="w-3.5 h-3.5 text-amber-500" />
           <span>Curated Museum Gallery • {partnerName}</span>
         </span>
 
-        <h2 className="gsap-gal-header text-3xl sm:text-5xl font-serif-luxury text-pink-950 font-semibold leading-tight">
+        <h2 className="gsap-gal-header text-3xl sm:text-5xl font-serif-luxury text-violet-950 font-semibold leading-tight">
           Gallery of Grace &amp; Memories
         </h2>
-        <p className="gsap-gal-header text-xs sm:text-sm text-pink-900/75 font-medium mt-1 max-w-md">
+        <p className="gsap-gal-header text-xs sm:text-sm text-violet-900/75 font-medium mt-1 max-w-md">
           First celebrating Didi&apos;s solo portraits, followed by a dedicated frame collection for memories together.
         </p>
 
         {/* Primary Album Switcher: Didi's Portraits vs Moments With Didi */}
         <div className="gsap-gal-header flex flex-wrap items-center justify-center gap-2 mt-3.5">
-          <div className="relative flex items-center gap-1 bg-white/90 border border-pink-300 p-1 rounded-full shadow-sm">
+          <div className="relative flex items-center gap-1 bg-white/90 border border-violet-300 p-1 rounded-full shadow-sm">
             {[
               { id: 'solo', label: `Didi's Portraits (${memoriesData.length})` },
               { id: 'together', label: `With Didi (${togetherData.length})`, Icon: Users },
@@ -108,14 +108,14 @@ const MemoryLanePolaroids = ({
                   key={id}
                   onClick={() => switchAlbum(id)}
                   className={`relative px-4 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
-                    active ? 'text-white' : 'text-pink-700 hover:text-pink-950'
+                    active ? 'text-white' : 'text-violet-700 hover:text-violet-950'
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="albumTabPill"
                       transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                      className="absolute inset-0 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 shadow-sm"
+                      className="absolute inset-0 rounded-full bg-gradient-to-r from-violet-500 to-purple-500 shadow-sm"
                     />
                   )}
                   {Icon && <Icon className="w-3.5 h-3.5 relative z-10" />}
@@ -132,16 +132,16 @@ const MemoryLanePolaroids = ({
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          className="relative z-10 w-full max-w-xl parchment-sheet rounded-[2rem] border-2 border-pink-200 p-8 sm:p-10 my-4 flex flex-col items-center"
+          className="relative z-10 w-full max-w-xl parchment-sheet rounded-[2rem] border-2 border-violet-200 p-8 sm:p-10 my-4 flex flex-col items-center"
         >
           <HollySprig className="w-12 h-7 mb-2" />
-          <div className="w-14 h-14 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center mb-3 shadow-inner">
+          <div className="w-14 h-14 rounded-2xl bg-violet-100 text-violet-600 flex items-center justify-center mb-3 shadow-inner">
             <Users className="w-7 h-7" />
           </div>
-          <h3 className="font-serif-luxury text-2xl font-bold text-pink-950 mb-1.5">
+          <h3 className="font-serif-luxury text-2xl font-bold text-violet-950 mb-1.5">
             Memories With {partnerName}
           </h3>
-          <p className="font-handwriting-cute text-xl sm:text-2xl text-pink-900/90 leading-relaxed max-w-md">
+          <p className="font-handwriting-cute text-xl sm:text-2xl text-violet-900/90 leading-relaxed max-w-md">
             &ldquo;Some of the best moments are the guidance, conversations, and respect shared quietly — this space is always saved for memories with you, Didi.&rdquo;
           </p>
         </motion.div>
@@ -180,7 +180,7 @@ const MemoryLanePolaroids = ({
                     }
                   }}
                   data-cursor={isCenter ? 'Zoom' : 'View'}
-                  className="absolute w-64 sm:w-76 h-[345px] sm:h-[395px] rounded-t-[999px] rounded-b-[2rem] overflow-hidden border-[3px] border-amber-200 bg-white shadow-[0_26px_55px_rgba(131,24,67,0.24)] cursor-pointer group"
+                  className="absolute w-64 sm:w-76 h-[345px] sm:h-[395px] rounded-t-[999px] rounded-b-[2rem] overflow-hidden border-[3px] border-amber-200 bg-white shadow-[0_26px_55px_rgba(76,29,149,0.24)] cursor-pointer group"
                 >
                   <img
                     src={item.img}
@@ -189,7 +189,7 @@ const MemoryLanePolaroids = ({
                     decoding="async"
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-pink-950/85 via-pink-950/15 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-violet-950/85 via-violet-950/15 to-transparent" />
 
                   {isCenter && (
                     <button
@@ -197,7 +197,7 @@ const MemoryLanePolaroids = ({
                         e.stopPropagation();
                         setLightboxItem(item);
                       }}
-                      className="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/85 text-pink-700 flex items-center justify-center shadow-md cursor-pointer"
+                      className="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/85 text-violet-700 flex items-center justify-center shadow-md cursor-pointer"
                       title="Open fullscreen"
                     >
                       <Maximize2 className="w-3.5 h-3.5" />
@@ -222,17 +222,17 @@ const MemoryLanePolaroids = ({
             <motion.button
               whileTap={{ scale: 0.9 }}
               onClick={goPrev}
-              className="w-10 h-10 rounded-full bg-white hover:bg-pink-50 border-2 border-pink-300 text-pink-700 flex items-center justify-center shadow-sm cursor-pointer"
+              className="w-10 h-10 rounded-full bg-white hover:bg-violet-50 border-2 border-violet-300 text-violet-700 flex items-center justify-center shadow-sm cursor-pointer"
             >
               <ChevronLeft className="w-5 h-5" />
             </motion.button>
-            <span className="font-clinical-mono text-xs font-bold text-pink-800 px-3 py-1 rounded-full bg-white/85 border border-pink-200">
+            <span className="font-clinical-mono text-xs font-bold text-violet-800 px-3 py-1 rounded-full bg-white/85 border border-violet-200">
               {safeIdx + 1} / {currentList.length}
             </span>
             <motion.button
               whileTap={{ scale: 0.9 }}
               onClick={goNext}
-              className="w-10 h-10 rounded-full bg-white hover:bg-pink-50 border-2 border-pink-300 text-pink-700 flex items-center justify-center shadow-sm cursor-pointer"
+              className="w-10 h-10 rounded-full bg-white hover:bg-violet-50 border-2 border-violet-300 text-violet-700 flex items-center justify-center shadow-sm cursor-pointer"
             >
               <ChevronRight className="w-5 h-5" />
             </motion.button>
@@ -247,10 +247,10 @@ const MemoryLanePolaroids = ({
                 exit={{ opacity: 0, y: -8 }}
                 className="w-full max-w-xl glass-clinical rounded-3xl px-6 py-4 text-center"
               >
-                <p className="text-xs sm:text-sm text-pink-800 font-semibold mb-1">
+                <p className="text-xs sm:text-sm text-violet-800 font-semibold mb-1">
                   {activeItem.caption}
                 </p>
-                <p className="font-handwriting-cute text-xl sm:text-2xl text-pink-950 font-semibold leading-snug">
+                <p className="font-handwriting-cute text-xl sm:text-2xl text-violet-950 font-semibold leading-snug">
                   &ldquo;{activeItem.secretNote}&rdquo;
                 </p>
               </motion.div>
@@ -267,7 +267,7 @@ const MemoryLanePolaroids = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setLightboxItem(null)}
-            className="fixed inset-0 z-[100] bg-pink-950/85 backdrop-blur-md flex items-center justify-center p-4"
+            className="fixed inset-0 z-[100] bg-violet-950/85 backdrop-blur-md flex items-center justify-center p-4"
           >
             <motion.div
               initial={{ scale: 0.9, opacity: 0 }}
@@ -278,12 +278,12 @@ const MemoryLanePolaroids = ({
             >
               <button
                 onClick={() => setLightboxItem(null)}
-                className="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-white/90 text-pink-800 flex items-center justify-center shadow-md cursor-pointer"
+                className="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-white/90 text-violet-800 flex items-center justify-center shadow-md cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
 
-              <div className="h-80 md:h-[460px] bg-pink-50">
+              <div className="h-80 md:h-[460px] bg-violet-50">
                 <img src={lightboxItem.img} alt={lightboxItem.title} className="w-full h-full object-cover" />
               </div>
 
@@ -292,22 +292,22 @@ const MemoryLanePolaroids = ({
                   <span className="font-clinical-mono text-[10px] uppercase tracking-widest text-emerald-700 font-bold">
                     {lightboxItem.date} • {partnerName}
                   </span>
-                  <h3 className="font-serif-luxury text-2xl sm:text-3xl font-bold text-pink-950 mt-1">
+                  <h3 className="font-serif-luxury text-2xl sm:text-3xl font-bold text-violet-950 mt-1">
                     {lightboxItem.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-pink-800/80 font-medium mt-2">
+                  <p className="text-xs sm:text-sm text-violet-800/80 font-medium mt-2">
                     {lightboxItem.caption}
                   </p>
-                  <p className="font-handwriting-cute text-2xl text-pink-950 font-semibold leading-relaxed mt-4">
+                  <p className="font-handwriting-cute text-2xl text-violet-950 font-semibold leading-relaxed mt-4">
                     &ldquo;{lightboxItem.secretNote}&rdquo;
                   </p>
                 </div>
 
-                <div className="pt-4 mt-4 border-t border-pink-200 flex items-center justify-between">
-                  <span className="font-script-romantic text-2xl text-pink-600 font-bold">
+                <div className="pt-4 mt-4 border-t border-violet-200 flex items-center justify-between">
+                  <span className="font-script-romantic text-2xl text-violet-600 font-bold">
                     With Respect
                   </span>
-                  <span className="text-[10px] font-clinical-mono text-pink-700/70">
+                  <span className="text-[10px] font-clinical-mono text-violet-700/70">
                     Press Esc to close
                   </span>
                 </div>
@@ -325,7 +325,7 @@ const MemoryLanePolaroids = ({
           audio.playTap();
           onNext();
         }}
-        className="relative z-10 mt-6 py-3.5 px-8 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 hover:from-pink-400 hover:to-rose-400 text-white font-serif-luxury tracking-wide text-sm flex items-center gap-2 shadow-[0_10px_28px_rgba(236,72,153,0.32)] cursor-pointer"
+        className="relative z-10 mt-6 py-3.5 px-8 rounded-full bg-gradient-to-r from-violet-500 via-purple-500 to-fuchsia-500 hover:from-violet-400 hover:to-purple-400 text-white font-serif-luxury tracking-wide text-sm flex items-center gap-2 shadow-[0_10px_28px_rgba(139,92,246,0.32)] cursor-pointer"
       >
         <span>Scratch Official Rx Ticket</span>
         <ArrowRight className="w-4 h-4" />

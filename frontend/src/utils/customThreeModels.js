@@ -74,11 +74,11 @@ export function createMedicalHeartCross(scale = 1) {
   heartGeo.center();
 
   const heartMat = new THREE.MeshPhysicalMaterial({
-    color: 0xec4899,
-    emissive: 0x9d174d,
-    emissiveIntensity: 0.22,
-    roughness: 0.18,
-    metalness: 0.08,
+    color: 0x8b5cf6,
+    emissive: 0x5b21b6,
+    emissiveIntensity: 0.24,
+    roughness: 0.16,
+    metalness: 0.1,
     clearcoat: 1.0,
     clearcoatRoughness: 0.12,
   });
@@ -140,10 +140,10 @@ export function createPinkStethoscope(scale = 1) {
   const group = new THREE.Group();
 
   const tubingMat = new THREE.MeshPhysicalMaterial({
-    color: 0xf472b6,
-    roughness: 0.32,
-    metalness: 0.05,
-    clearcoat: 0.65,
+    color: 0xa78bfa,
+    roughness: 0.3,
+    metalness: 0.06,
+    clearcoat: 0.7,
   });
 
   const goldMat = new THREE.MeshStandardMaterial({
@@ -417,9 +417,9 @@ export function createSnowPedestal() {
   const skirt = new THREE.Mesh(
     new THREE.CylinderGeometry(4.12, 4.35, 0.36, 64),
     new THREE.MeshStandardMaterial({
-      color: 0xdb2777,
-      roughness: 0.45,
-      metalness: 0.12,
+      color: 0x7c3aed,
+      roughness: 0.42,
+      metalness: 0.14,
     })
   );
   skirt.position.y = -0.5;
@@ -492,9 +492,9 @@ export function createPinkChristmasTree3D(scale = 1) {
 
   // 3 Frosted Pink Pine Tiers with white snowy rim
   const tiers = [
-    { r: 1.38, h: 1.3, y: 1.15, col: 0xdb2777 },
-    { r: 1.06, h: 1.2, y: 1.92, col: 0xec4899 },
-    { r: 0.72, h: 1.05, y: 2.6, col: 0xf472b6 },
+    { r: 1.38, h: 1.3, y: 1.15, col: 0x6d28d9 },
+    { r: 1.06, h: 1.2, y: 1.92, col: 0x8b5cf6 },
+    { r: 0.72, h: 1.05, y: 2.6, col: 0xc4b5fd },
   ];
 
   tiers.forEach((tier) => {
@@ -578,8 +578,8 @@ export function create3DSnowGlobe(scale = 1) {
 
   // Ornate Rose-Gold & Pink Pedestal Base
   const baseMat = new THREE.MeshPhysicalMaterial({
-    color: 0xdb2777,
-    roughness: 0.3,
+    color: 0x7c3aed,
+    roughness: 0.28,
     metalness: 0.25,
     clearcoat: 0.85,
   });
@@ -754,17 +754,17 @@ export function createBirthdayCake3D(scale = 1) {
   // Bottom Tier (Berry Rose Velvet)
   const tier3 = new THREE.Mesh(
     new THREE.CylinderGeometry(1.36, 1.38, 0.62, 48),
-    new THREE.MeshPhysicalMaterial({ color: 0xdb2777, roughness: 0.42, clearcoat: 0.35 })
+    new THREE.MeshPhysicalMaterial({ color: 0x7c3aed, roughness: 0.4, clearcoat: 0.35 })
   );
   tier3.position.y = 0.75;
   tier3.castShadow = true;
   tier3.receiveShadow = true;
   group.add(tier3);
 
-  // Middle Tier (Blush Pink Velvet)
+  // Middle Tier (Soft Lavender Velvet)
   const tier2 = new THREE.Mesh(
     new THREE.CylinderGeometry(1.02, 1.04, 0.56, 48),
-    new THREE.MeshPhysicalMaterial({ color: 0xf472b6, roughness: 0.38, clearcoat: 0.4 })
+    new THREE.MeshPhysicalMaterial({ color: 0xc4b5fd, roughness: 0.36, clearcoat: 0.4 })
   );
   tier2.position.y = 1.32;
   tier2.castShadow = true;
@@ -930,14 +930,14 @@ export function createEnvelope3D(scale = 1) {
   const group = new THREE.Group();
 
   const paperMat = new THREE.MeshPhysicalMaterial({
-    color: 0xfce7f3,
-    roughness: 0.48,
-    clearcoat: 0.2,
+    color: 0xede9fe,
+    roughness: 0.46,
+    clearcoat: 0.22,
     side: THREE.DoubleSide,
   });
   const backMat = new THREE.MeshPhysicalMaterial({
-    color: 0xf472b6,
-    roughness: 0.45,
+    color: 0xa78bfa,
+    roughness: 0.42,
     side: THREE.DoubleSide,
   });
 
@@ -978,16 +978,16 @@ export function createEnvelope3D(scale = 1) {
   flapShape.lineTo(0, -1.0);
   flapShape.closePath();
   const flapGeo = new THREE.ExtrudeGeometry(flapShape, { depth: 0.03, bevelEnabled: false });
-  const flapMesh = new THREE.Mesh(flapGeo, new THREE.MeshPhysicalMaterial({ color: 0xf9a8d4, roughness: 0.4, clearcoat: 0.3 }));
+  const flapMesh = new THREE.Mesh(flapGeo, new THREE.MeshPhysicalMaterial({ color: 0xc4b5fd, roughness: 0.38, clearcoat: 0.32 }));
   flapPivot.add(flapMesh);
   group.add(flapPivot);
 
-  // Rose-Gold Wax Seal with Tiny White Medical Cross
+  // Amethyst-Gold Wax Seal with Tiny White Medical Cross
   const sealGroup = new THREE.Group();
   sealGroup.position.set(0, -0.05, 0.14);
   const sealDisc = new THREE.Mesh(
     new THREE.CylinderGeometry(0.28, 0.3, 0.08, 28),
-    new THREE.MeshPhysicalMaterial({ color: 0xdb2777, roughness: 0.2, metalness: 0.25, clearcoat: 0.9 })
+    new THREE.MeshPhysicalMaterial({ color: 0x6d28d9, roughness: 0.2, metalness: 0.28, clearcoat: 0.9 })
   );
   sealDisc.rotation.x = Math.PI / 2;
   sealGroup.add(sealDisc);

@@ -164,7 +164,7 @@ const CustomCursor = () => {
       {ripples.map((r) => (
         <span
           key={r.id}
-          className="cursor-click-ripple fixed rounded-full border-2 border-pink-500"
+          className="cursor-click-ripple fixed rounded-full border-2 border-violet-500"
           style={{
             left: r.x,
             top: r.y,
@@ -184,7 +184,7 @@ const CustomCursor = () => {
         }}
       >
         <div
-          className="rounded-full bg-radial from-pink-400/40 via-amber-200/20 to-transparent blur-md"
+          className="rounded-full bg-radial from-violet-400/40 via-amber-200/20 to-transparent blur-md"
           style={{
             width: isHovering ? 76 : 54,
             height: isHovering ? 76 : 54,
@@ -206,15 +206,15 @@ const CustomCursor = () => {
         <div
           className={`rounded-full flex items-center justify-center transition-all duration-200 ${
             isHovering
-              ? 'w-12 h-12 border-2 border-amber-400 bg-pink-200/25 shadow-[0_0_20px_rgba(251,191,36,0.5)]'
-              : 'w-9 h-9 border-2 border-pink-500/85 bg-white/15 shadow-[0_0_12px_rgba(236,72,153,0.38)]'
+              ? 'w-12 h-12 border-2 border-amber-400 bg-violet-200/25 shadow-[0_0_20px_rgba(251,191,36,0.5)]'
+              : 'w-9 h-9 border-2 border-violet-500/85 bg-white/15 shadow-[0_0_12px_rgba(139,92,246,0.42)]'
           }`}
           style={{
             transform: `translate(-50%, -50%) scale(${isPressed ? 0.78 : isHovering ? 1.08 : 1})`,
           }}
         >
           {isHovering && (
-            <Snowflake className="w-4 h-4 text-pink-600/85 animate-spin-slow" />
+            <Snowflake className="w-4 h-4 text-violet-600/85 animate-spin-slow" />
           )}
         </div>
       </div>
@@ -237,7 +237,7 @@ const CustomCursor = () => {
           {isHovering ? (
             <Sparkles className="w-3.5 h-3.5 text-amber-500 fill-amber-300 drop-shadow-[0_0_6px_rgba(245,158,11,0.9)]" />
           ) : (
-            <span className="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-pink-600 via-rose-400 to-amber-300 border border-white shadow-[0_0_10px_rgba(236,72,153,0.85)] block" />
+            <span className="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-violet-600 via-purple-400 to-amber-300 border border-white shadow-[0_0_10px_rgba(139,92,246,0.85)] block" />
           )}
         </div>
       </div>
@@ -251,7 +251,7 @@ const CustomCursor = () => {
           transition: 'opacity 160ms ease',
         }}
       >
-        <span className="px-2.5 py-0.5 rounded-full bg-pink-600 text-white font-clinical-mono text-[9px] font-bold uppercase tracking-wider shadow-md whitespace-nowrap block">
+        <span className="px-2.5 py-0.5 rounded-full bg-violet-600 text-white font-clinical-mono text-[9px] font-bold uppercase tracking-wider shadow-md whitespace-nowrap block">
           {cursorLabel}
         </span>
       </div>

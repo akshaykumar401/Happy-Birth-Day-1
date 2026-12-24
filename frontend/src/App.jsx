@@ -52,7 +52,7 @@ const App = () => {
   const [direction, setDirection] = useState(1);
   const [liteMode, setLiteMode] = useState(() => detectDeviceTier() === 'low');
 
-  const partnerName = birthdayData.partnerName || 'Divya Didi';
+  const partnerName = birthdayData.partnerName || 'Shalini Pandey';
   const secretPin = birthdayData.secretPin || '10102026';
   const senderName = birthdayData.senderName || 'With Sincere Respect & Gratitude';
 
@@ -225,8 +225,8 @@ const App = () => {
           <VideoReelMoments
             onNext={nextStep}
             partnerName={partnerName}
-            soloPhotos={birthdayData.memories}
-            togetherPhotos={birthdayData.togetherMemories}
+            soloPhotos={birthdayData.memories.filter((m) => m.img.startsWith('/PA'))}
+            togetherPhotos={birthdayData.togetherMemories.filter((m) => m.img.startsWith('/PA'))}
             showcaseData={birthdayData.storyShowcase}
           />
         );
@@ -244,14 +244,14 @@ const App = () => {
 
   return (
     <MotionConfig reducedMotion={liteMode ? 'always' : 'user'}>
-      <div className={`min-h-screen relative bg-[#fff4f8] text-[#4a1030] selection:bg-pink-400 selection:text-white flex flex-col justify-between overflow-x-hidden ${liteMode ? 'lite-mode' : ''}`}>
+      <div className={`min-h-screen relative bg-[#f8f4ff] text-[#2e1065] selection:bg-violet-400 selection:text-white flex flex-col justify-between overflow-x-hidden ${liteMode ? 'lite-mode' : ''}`}>
         {/* Custom Pink Rose-Gold Winter Cursor (Desktop) */}
         {!liteMode && <CustomCursor />}
 
         {/* Luminous Top Journey Progress Bar */}
-        <div className="fixed top-0 left-0 right-0 h-1 z-50 bg-pink-200/40 pointer-events-none">
+        <div className="fixed top-0 left-0 right-0 h-1 z-50 bg-violet-200/40 pointer-events-none">
           <motion.div
-            className="h-full bg-gradient-to-r from-pink-500 via-amber-400 to-emerald-400 shadow-[0_0_10px_rgba(236,72,153,0.7)]"
+            className="h-full bg-gradient-to-r from-violet-500 via-amber-400 to-emerald-400 shadow-[0_0_10px_rgba(139,92,246,0.7)]"
             animate={{ width: `${progressPct}%` }}
             transition={{ type: 'spring', stiffness: 160, damping: 24 }}
           />
@@ -275,7 +275,7 @@ const App = () => {
             onClick={prevStep}
             data-cursor="Prev"
             aria-label="Previous chapter"
-            className="hidden md:flex fixed left-4 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-white/88 hover:bg-white border border-pink-300/80 text-pink-600 items-center justify-center shadow-[0_8px_22px_rgba(219,39,119,0.14)] backdrop-blur-md cursor-pointer"
+            className="hidden md:flex fixed left-4 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-white/88 hover:bg-white border border-violet-300/80 text-violet-600 items-center justify-center shadow-[0_8px_22px_rgba(109,40,217,0.14)] backdrop-blur-md cursor-pointer"
           >
             <ChevronLeft className="w-5 h-5" />
           </motion.button>
@@ -288,7 +288,7 @@ const App = () => {
             onClick={nextStep}
             data-cursor="Next"
             aria-label="Next chapter"
-            className="hidden md:flex fixed right-4 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-white/88 hover:bg-white border border-pink-300/80 text-pink-600 items-center justify-center shadow-[0_8px_22px_rgba(219,39,119,0.14)] backdrop-blur-md cursor-pointer"
+            className="hidden md:flex fixed right-4 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-white/88 hover:bg-white border border-violet-300/80 text-violet-600 items-center justify-center shadow-[0_8px_22px_rgba(109,40,217,0.14)] backdrop-blur-md cursor-pointer"
           >
             <ChevronRight className="w-5 h-5" />
           </motion.button>
@@ -316,7 +316,7 @@ const App = () => {
         {/* Bottom Constellation Progress Ribbon + Lite/Rich Toggle */}
         <footer className="relative z-20 pb-5 flex flex-col items-center gap-1.5 pointer-events-auto px-3">
           <div className="flex items-center gap-2 flex-wrap justify-center">
-            <div className="flex items-center gap-1 sm:gap-1.5 px-3.5 py-2 rounded-full bg-white/88 backdrop-blur-md border border-pink-300/90 shadow-[0_8px_24px_rgba(219,39,119,0.14)] max-w-full overflow-x-auto [&::-webkit-scrollbar]:hidden">
+            <div className="flex items-center gap-1 sm:gap-1.5 px-3.5 py-2 rounded-full bg-white/88 backdrop-blur-md border border-violet-300/90 shadow-[0_8px_24px_rgba(109,40,217,0.14)] max-w-full overflow-x-auto [&::-webkit-scrollbar]:hidden">
               {Array.from({ length: TOTAL_STEPS }).map((_, idx) => {
                 const isActive = currentStep === idx;
                 return (
@@ -332,12 +332,12 @@ const App = () => {
                       <motion.span
                         layoutId="activeChapterPill"
                         transition={{ type: 'spring', stiffness: 380, damping: 28 }}
-                        className="w-6 h-2.5 rounded-full bg-gradient-to-r from-pink-500 via-rose-400 to-amber-400 shadow-[0_0_12px_rgba(236,72,153,0.65)] block"
+                        className="w-6 h-2.5 rounded-full bg-gradient-to-r from-violet-500 via-purple-400 to-amber-400 shadow-[0_0_12px_rgba(139,92,246,0.65)] block"
                       />
                     ) : (
                       <span
                         className={`w-2 h-2 rounded-full transition-colors block ${
-                          idx < currentStep ? 'bg-pink-400/80' : 'bg-pink-200 group-hover:bg-pink-400'
+                          idx < currentStep ? 'bg-violet-400/80' : 'bg-violet-200 group-hover:bg-violet-400'
                         }`}
                       />
                     )}
@@ -353,7 +353,7 @@ const App = () => {
               className={`px-3 py-1.5 rounded-full text-[10px] font-clinical-mono font-bold uppercase tracking-wider border flex items-center gap-1 cursor-pointer shadow-sm transition-colors ${
                 liteMode
                   ? 'bg-emerald-50 border-emerald-300 text-emerald-700'
-                  : 'bg-white/88 border-pink-300 text-pink-700 hover:bg-white'
+                  : 'bg-white/88 border-violet-300 text-violet-700 hover:bg-white'
               }`}
             >
               {liteMode ? <Zap className="w-3 h-3" /> : <Sparkles className="w-3 h-3 text-amber-500" />}
@@ -361,7 +361,7 @@ const App = () => {
             </button>
           </div>
 
-          <span className="text-[10px] font-clinical-mono uppercase tracking-[0.2em] text-pink-900/75 font-semibold">
+          <span className="text-[10px] font-clinical-mono uppercase tracking-[0.2em] text-violet-900/75 font-semibold">
             {currentStep + 1}/{TOTAL_STEPS} • {chapterTitles[currentStep]}
           </span>
         </footer>

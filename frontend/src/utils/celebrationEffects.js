@@ -1,7 +1,7 @@
 import confetti from 'canvas-confetti';
 
-// Brand palette: Blush Pink, Rose-Gold, Champagne Gold, Pine Sage & Frost Pearl
-export const THEME_COLORS = ['#ec4899', '#f472b6', '#f43f5e', '#fbbf24', '#fde68a', '#10b981', '#e0f2fe', '#ffffff'];
+// Brand palette: Lavender, Lilac, Blush Rose, Champagne Gold, Pine Sage & Frost Pearl
+export const THEME_COLORS = ['#8b5cf6', '#a78bfa', '#c4b5fd', '#ec4899', '#fbbf24', '#fde68a', '#10b981', '#ffffff'];
 
 let cachedSnowflake = null;
 let cachedHeart = null;
@@ -21,7 +21,7 @@ function getHeartShape() {
   if (!cachedHeart && typeof confetti.shapeFromPath === 'function') {
     try {
       cachedHeart = confetti.shapeFromPath({
-        path: 'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'
+        path: 'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z',
       });
     } catch {
       cachedHeart = null;
@@ -57,7 +57,7 @@ export function launchPinkChristmasBurst(options = {}) {
         spread: spread + 15,
         origin,
         shapes,
-        colors: ['#f9a8d4', '#ec4899', '#fbbf24', '#bae6fd', '#ffffff'],
+        colors: ['#a78bfa', '#c4b5fd', '#f472b6', '#fbbf24', '#ffffff'],
         scalar: 1.35,
         gravity: 0.65,
         ticks: 220,
@@ -67,7 +67,7 @@ export function launchPinkChristmasBurst(options = {}) {
 }
 
 export function launchSideSalvo() {
-  const colors = ['#ec4899', '#f472b6', '#fbbf24', '#10b981', '#ffffff'];
+  const colors = ['#8b5cf6', '#c4b5fd', '#ec4899', '#fbbf24', '#10b981', '#ffffff'];
   confetti({
     particleCount: 65,
     angle: 60,
@@ -90,7 +90,7 @@ export function launchMiniSparkle(xNorm = 0.5, yNorm = 0.5, customColors) {
     particleCount: 28,
     spread: 58,
     origin: { x: xNorm, y: yNorm },
-    colors: customColors || ['#ec4899', '#f9a8d4', '#fbbf24', '#ffffff'],
+    colors: customColors || ['#8b5cf6', '#c4b5fd', '#fbbf24', '#f472b6', '#ffffff'],
     shapes: heart ? [heart, 'circle'] : ['circle'],
     scalar: 0.95,
     gravity: 0.8,

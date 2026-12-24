@@ -10,7 +10,7 @@ import ThreeStage from './ThreeStage';
 
 const LoveLetterModal = ({
   onNext,
-  partnerName = 'Divya Rani',
+  partnerName = 'Shalini Pandey',
   senderName = 'With Endless Gratitude',
   letterData,
 }) => {
@@ -49,7 +49,7 @@ const LoveLetterModal = ({
       gsap.to(letter.position, { y: 1.15, z: 0.12, delay: 0.45, duration: 0.8, ease: 'back.out(1.4)' });
     }
 
-    launchMiniSparkle(0.5, 0.45, ['#ec4899', '#fde68a', '#10b981', '#ffffff']);
+    launchMiniSparkle(0.5, 0.45, ['#8b5cf6', '#fde68a', '#10b981', '#ffffff']);
 
     setTimeout(() => {
       setStage('opened');
@@ -77,19 +77,19 @@ const LoveLetterModal = ({
 
   return (
     <div className="relative min-h-[82vh] w-full flex flex-col items-center justify-center p-3 sm:p-6 text-center select-none overflow-hidden">
-      <div className="absolute w-[620px] h-[620px] rounded-full bg-radial from-pink-300/28 via-amber-100/20 to-transparent blur-3xl pointer-events-none" />
+      <div className="absolute w-[620px] h-[620px] rounded-full bg-radial from-violet-300/28 via-amber-100/20 to-transparent blur-3xl pointer-events-none" />
 
       {/* Header */}
       <div className="relative z-10 flex flex-col items-center mb-3 max-w-xl">
-        <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/88 border border-pink-300 text-pink-700 font-clinical-mono text-[10px] sm:text-xs uppercase tracking-widest font-semibold mb-1.5 shadow-sm">
-          <Mail className="w-3.5 h-3.5 text-pink-500" />
+        <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/88 border border-violet-300 text-violet-700 font-clinical-mono text-[10px] sm:text-xs uppercase tracking-widest font-semibold mb-1.5 shadow-sm">
+          <Mail className="w-3.5 h-3.5 text-violet-500" />
           <span>{letterData?.badge || '3D Wax-Sealed Holiday Letter'}</span>
         </div>
 
-        <h2 className="text-3xl sm:text-5xl font-serif-luxury text-pink-950 font-semibold leading-tight">
+        <h2 className="text-3xl sm:text-5xl font-serif-luxury text-violet-950 font-semibold leading-tight">
           {letterData?.title || `For My Guiding Light, ${partnerName}`}
         </h2>
-        <p className="text-xs sm:text-sm text-pink-900/75 font-medium mt-1 max-w-md">
+        <p className="text-xs sm:text-sm text-violet-900/75 font-medium mt-1 max-w-md">
           {stage === 'sealed'
             ? 'Drag to inspect the 3D wax-sealed envelope, then click Open Letter!'
             : 'Written with sincere gratitude for your mentorship & healing spirit.'}
@@ -118,7 +118,7 @@ const LoveLetterModal = ({
               whileTap={{ scale: 0.95 }}
               onClick={handleOpenEnvelope}
               disabled={stage === 'opening'}
-              className="mt-2 py-3 px-7 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 hover:from-pink-400 hover:to-rose-400 text-white font-serif-luxury font-semibold text-sm flex items-center gap-2 shadow-[0_10px_28px_rgba(236,72,153,0.34)] cursor-pointer disabled:opacity-75"
+              className="mt-2 py-3 px-7 rounded-full bg-gradient-to-r from-violet-500 via-purple-500 to-fuchsia-500 hover:from-violet-400 hover:to-purple-400 text-white font-serif-luxury font-semibold text-sm flex items-center gap-2 shadow-[0_10px_28px_rgba(139,92,246,0.34)] cursor-pointer disabled:opacity-75"
             >
               <Mail className="w-4 h-4 text-amber-200" />
               <span>{stage === 'opening' ? 'Opening 3D Seal...' : 'Break 3D Seal & Open Letter'}</span>
@@ -130,13 +130,13 @@ const LoveLetterModal = ({
             initial={{ opacity: 0, scale: 0.94, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.45 }}
-            className="relative w-full parchment-sheet rounded-3xl p-6 sm:p-10 text-pink-950 border-2 border-pink-300/90 text-left overflow-hidden"
+            className="relative w-full parchment-sheet rounded-3xl p-6 sm:p-10 text-violet-950 border-2 border-violet-300/90 text-left overflow-hidden"
           >
-            <div className="absolute top-0 left-0 right-0 h-2.5 bg-gradient-to-r from-pink-500 via-amber-300 to-emerald-400" />
+            <div className="absolute top-0 left-0 right-0 h-2.5 bg-gradient-to-r from-violet-500 via-amber-300 to-emerald-400" />
             <HollySprig className="w-14 h-8 absolute top-4 right-5 opacity-95" />
 
             <div className="gsap-letter-para mb-4">
-              <span className="font-script-romantic text-4xl sm:text-5xl text-pink-700 font-bold block leading-tight">
+              <span className="font-script-romantic text-4xl sm:text-5xl text-violet-700 font-bold block leading-tight">
                 Dear {partnerName},
               </span>
               <span className="font-clinical-mono text-[10px] sm:text-xs uppercase tracking-[0.18em] text-emerald-700 font-bold block mt-1">
@@ -145,10 +145,10 @@ const LoveLetterModal = ({
             </div>
 
             <div className="max-w-xs mb-4 opacity-80">
-              <EcgPulseLine color="#ec4899" height={24} strokeWidth={2} />
+              <EcgPulseLine color="#8b5cf6" height={24} strokeWidth={2} />
             </div>
 
-            <div className="space-y-3.5 font-handwriting-cute text-2xl sm:text-[26px] text-pink-950/95 leading-relaxed font-medium">
+            <div className="space-y-3.5 font-handwriting-cute text-2xl sm:text-[26px] text-violet-950/95 leading-relaxed font-medium">
               {paragraphs.map((p, idx) => (
                 <p key={idx} className="gsap-letter-para">
                   {p}
@@ -156,12 +156,12 @@ const LoveLetterModal = ({
               ))}
             </div>
 
-            <div className="gsap-letter-signoff mt-7 pt-5 border-t border-pink-200 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-3">
+            <div className="gsap-letter-signoff mt-7 pt-5 border-t border-violet-200 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-3">
               <div>
-                <span className="font-clinical-mono text-[10px] uppercase tracking-widest text-pink-700/75 block font-semibold">
+                <span className="font-clinical-mono text-[10px] uppercase tracking-widest text-violet-700/75 block font-semibold">
                   {letterData?.closing || 'With sincere gratitude & Christmas cheer,'}
                 </span>
-                <span className="font-script-romantic text-3xl sm:text-4xl text-pink-600 block mt-0.5 font-bold">
+                <span className="font-script-romantic text-3xl sm:text-4xl text-violet-600 block mt-0.5 font-bold">
                   {senderName}
                 </span>
               </div>
@@ -171,7 +171,7 @@ const LoveLetterModal = ({
                   audio.playTap();
                   setStage('sealed');
                 }}
-                className="py-1.5 px-3.5 rounded-full bg-pink-50 hover:bg-pink-100 text-pink-700 text-xs font-semibold border border-pink-300 shadow-xs transition-colors cursor-pointer flex items-center gap-1.5"
+                className="py-1.5 px-3.5 rounded-full bg-violet-50 hover:bg-violet-100 text-violet-700 text-xs font-semibold border border-violet-300 shadow-xs transition-colors cursor-pointer flex items-center gap-1.5"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>Re-seal 3D</span>
@@ -187,7 +187,7 @@ const LoveLetterModal = ({
             audio.playTap();
             onNext();
           }}
-          className="mt-6 py-3.5 px-8 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 hover:from-pink-400 hover:to-rose-400 text-white font-serif-luxury tracking-wide text-sm flex items-center gap-2 shadow-[0_10px_28px_rgba(236,72,153,0.34)] cursor-pointer"
+          className="mt-6 py-3.5 px-8 rounded-full bg-gradient-to-r from-violet-500 via-purple-500 to-fuchsia-500 hover:from-violet-400 hover:to-purple-400 text-white font-serif-luxury tracking-wide text-sm flex items-center gap-2 shadow-[0_10px_28px_rgba(139,92,246,0.34)] cursor-pointer"
         >
           <span>{letterData?.buttonNext || 'Watch Living Keepsakes'}</span>
           <ArrowRight className="w-4 h-4" />

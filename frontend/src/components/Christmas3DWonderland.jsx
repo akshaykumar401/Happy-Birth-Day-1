@@ -106,7 +106,7 @@ function detectWebGL() {
   }
 }
 
-const Christmas3DWonderland = ({ onNext, partnerName = 'Divya Rani', wonderlandData }) => {
+const Christmas3DWonderland = ({ onNext, partnerName = 'Shalini Pandey', wonderlandData }) => {
   const mountRef = useRef(null);
   const cameraRef = useRef(null);
   const controlsRef = useRef(null);
@@ -159,9 +159,9 @@ const Christmas3DWonderland = ({ onNext, partnerName = 'Divya Rani', wonderlandD
     mount.innerHTML = '';
     mount.appendChild(renderer.domElement);
 
-    // Scene + Subtle Rose Mist Fog
+    // Scene + Subtle Royal Lavender Mist Fog
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x3a1029, 0.032);
+    scene.fog = new THREE.FogExp2(0x251347, 0.032);
 
     // Studio Environment Lighting (skipped on low-end to avoid PMREM stutter!)
     let pmrem = null;
@@ -210,9 +210,9 @@ const Christmas3DWonderland = ({ onNext, partnerName = 'Divya Rani', wonderlandD
     }
     scene.add(keyLight);
 
-    const pinkFill = new THREE.PointLight(0xf472b6, 12, 16, 1.4);
-    pinkFill.position.set(-4.5, 3.2, 3.2);
-    scene.add(pinkFill);
+    const lavFill = new THREE.PointLight(0xa78bfa, 13, 16, 1.4);
+    lavFill.position.set(-4.5, 3.2, 3.2);
+    scene.add(lavFill);
 
     const goldRim = new THREE.PointLight(0xfbbf24, 11, 16, 1.4);
     goldRim.position.set(3.8, 3.8, -3.5);
@@ -583,30 +583,30 @@ const Christmas3DWonderland = ({ onNext, partnerName = 'Divya Rani', wonderlandD
     <div className="relative min-h-[82vh] w-full flex flex-col items-center justify-center p-2 sm:p-4 text-center select-none">
       {/* Header */}
       <div className="relative z-10 flex flex-col items-center mb-3 max-w-2xl">
-        <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/88 border border-pink-300 text-pink-700 font-clinical-mono text-[10px] sm:text-xs uppercase tracking-widest font-semibold mb-1.5 shadow-sm">
-          <Box className="w-3.5 h-3.5 text-pink-500" />
+        <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/88 border border-violet-300 text-violet-700 font-clinical-mono text-[10px] sm:text-xs uppercase tracking-widest font-semibold mb-1.5 shadow-sm">
+          <Box className="w-3.5 h-3.5 text-violet-500" />
           <span>{wonderlandData?.badge || 'Interactive 3D • Three.js Wonderland'}</span>
           <Sparkles className="w-3.5 h-3.5 text-amber-500" />
         </div>
 
-        <h2 className="text-3xl sm:text-5xl font-serif-luxury text-pink-950 font-semibold leading-tight">
+        <h2 className="text-3xl sm:text-5xl font-serif-luxury text-violet-950 font-semibold leading-tight">
           {wonderlandData?.title || `3D Christmas World for ${partnerName}`}
         </h2>
-        <p className="text-xs sm:text-sm text-pink-900/75 font-medium mt-1 max-w-lg">
+        <p className="text-xs sm:text-sm text-violet-900/75 font-medium mt-1 max-w-lg">
           Drag to orbit 360°, scroll to zoom — featuring Santa Claus, stylized Christmas Tree, glowing Ball Ornaments & custom 3D pink medical models.
         </p>
       </div>
 
       {/* 3D WebGL Stage */}
-      <div className="relative w-full max-w-4xl h-[400px] sm:h-[490px] rounded-[2rem] overflow-hidden border-2 border-amber-200/90 shadow-[0_28px_64px_rgba(74,16,48,0.28)] bg-gradient-to-b from-[#2f0b21] via-[#531338] to-[#831843]">
+      <div className="relative w-full max-w-4xl h-[400px] sm:h-[490px] rounded-[2rem] overflow-hidden border-2 border-amber-200/90 shadow-[0_28px_64px_rgba(46,16,101,0.3)] bg-gradient-to-b from-[#1e1038] via-[#3b1f6e] to-[#6d28d9]">
         <div ref={mountRef} className="w-full h-full" data-cursor="Orbit" />
 
         {/* WebGL Fallback */}
         {webglError && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-white bg-pink-950/90">
-            <Snowflake className="w-10 h-10 text-pink-300 mb-2" />
+          <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-white bg-violet-950/90">
+            <Snowflake className="w-10 h-10 text-violet-300 mb-2" />
             <p className="font-serif-luxury text-lg font-semibold">3D view requires WebGL</p>
-            <p className="text-xs text-pink-200 mt-1">Please enable hardware acceleration or continue to the next chapter.</p>
+            <p className="text-xs text-violet-200 mt-1">Please enable hardware acceleration or continue to the next chapter.</p>
           </div>
         )}
 
@@ -619,14 +619,14 @@ const Christmas3DWonderland = ({ onNext, partnerName = 'Divya Rani', wonderlandD
               exit={{ opacity: 0 }}
               className="absolute top-3 left-3 z-20 px-4 py-2 rounded-2xl bg-black/55 backdrop-blur-md border border-white/20 text-white flex items-center gap-3"
             >
-              <Snowflake className="w-4 h-4 text-pink-300 animate-spin-slow shrink-0" />
+              <Snowflake className="w-4 h-4 text-violet-300 animate-spin-slow shrink-0" />
               <div className="text-left">
                 <div className="text-[10px] font-clinical-mono uppercase tracking-wider font-bold">
                   Loading 3D Models • {modelsLoaded}/3 ({loadProgress}%)
                 </div>
                 <div className="w-36 h-1.5 bg-white/20 rounded-full overflow-hidden mt-1">
                   <div
-                    className="h-full bg-gradient-to-r from-pink-400 via-amber-300 to-emerald-400 transition-all duration-200"
+                    className="h-full bg-gradient-to-r from-violet-400 via-amber-300 to-emerald-400 transition-all duration-200"
                     style={{ width: `${loadProgress}%` }}
                   />
                 </div>
@@ -642,7 +642,7 @@ const Christmas3DWonderland = ({ onNext, partnerName = 'Divya Rani', wonderlandD
             data-cursor="Toggle"
             className={`px-3 py-1.5 rounded-full text-[11px] font-clinical-mono font-bold backdrop-blur-md border flex items-center gap-1.5 cursor-pointer transition-all ${
               autoRotate
-                ? 'bg-pink-500/85 text-white border-pink-300'
+                ? 'bg-violet-500/85 text-white border-violet-300'
                 : 'bg-black/50 text-white/85 border-white/20 hover:bg-black/70'
             }`}
           >
@@ -655,7 +655,7 @@ const Christmas3DWonderland = ({ onNext, partnerName = 'Divya Rani', wonderlandD
             data-cursor="Snow"
             className={`px-3 py-1.5 rounded-full text-[11px] font-clinical-mono font-bold backdrop-blur-md border flex items-center gap-1.5 cursor-pointer transition-all ${
               blizzardActive
-                ? 'bg-sky-400/90 text-pink-950 border-white shadow-[0_0_16px_rgba(186,230,253,0.8)]'
+                ? 'bg-sky-400/90 text-violet-950 border-white shadow-[0_0_16px_rgba(186,230,253,0.8)]'
                 : 'bg-black/50 text-sky-200 border-white/20 hover:bg-black/70'
             }`}
           >
@@ -675,14 +675,14 @@ const Christmas3DWonderland = ({ onNext, partnerName = 'Divya Rani', wonderlandD
                 onClick={() => flyToPreset(key)}
                 data-cursor="Focus"
                 className={`relative px-3 py-1.5 rounded-full text-[11px] font-semibold flex items-center gap-1.5 cursor-pointer whitespace-nowrap transition-colors ${
-                  active ? 'text-pink-950' : 'text-white/90 hover:text-white'
+                  active ? 'text-violet-950' : 'text-white/90 hover:text-white'
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="cameraPresetPill"
                     transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                    className="absolute inset-0 rounded-full bg-gradient-to-r from-amber-200 to-pink-200"
+                    className="absolute inset-0 rounded-full bg-gradient-to-r from-amber-200 to-violet-200"
                   />
                 )}
                 <Icon className="w-3.5 h-3.5 relative z-10" />
@@ -693,7 +693,7 @@ const Christmas3DWonderland = ({ onNext, partnerName = 'Divya Rani', wonderlandD
         </div>
 
         {/* Subtle Model Legend */}
-        <div className="hidden sm:flex absolute bottom-3 left-3 z-20 text-[9px] font-clinical-mono text-pink-100/75 bg-black/35 px-2.5 py-1 rounded-full">
+        <div className="hidden sm:flex absolute bottom-3 left-3 z-20 text-[9px] font-clinical-mono text-violet-100/75 bg-black/35 px-2.5 py-1 rounded-full">
           Drag • Scroll • 3 GLB + 6 Custom 3D Models
         </div>
       </div>
@@ -712,7 +712,7 @@ const Christmas3DWonderland = ({ onNext, partnerName = 'Divya Rani', wonderlandD
           audio.playTap();
           onNext();
         }}
-        className="mt-5 py-3.5 px-8 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 hover:from-pink-400 hover:to-rose-400 text-white font-serif-luxury tracking-wide text-sm flex items-center gap-2 shadow-[0_10px_28px_rgba(236,72,153,0.34)] cursor-pointer"
+        className="mt-5 py-3.5 px-8 rounded-full bg-gradient-to-r from-violet-500 via-purple-500 to-fuchsia-500 hover:from-violet-400 hover:to-purple-400 text-white font-serif-luxury tracking-wide text-sm flex items-center gap-2 shadow-[0_10px_28px_rgba(139,92,246,0.34)] cursor-pointer"
       >
         <span>{wonderlandData?.buttonText || 'Light the Pink Christmas Tree'}</span>
         <ArrowRight className="w-4 h-4" />

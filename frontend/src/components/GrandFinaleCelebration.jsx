@@ -32,7 +32,7 @@ const BlessingIcon = ({ kind, className = 'w-5 h-5' }) => {
 
 const GrandFinaleCelebration = ({
   onRestart,
-  partnerName = 'Divya Didi',
+  partnerName = 'Shalini Pandey',
   senderName = 'With Sincere Respect & Gratitude',
   finaleData,
 }) => {
@@ -103,7 +103,7 @@ const GrandFinaleCelebration = ({
     const particles = [];
 
     const createFirework = (cx, cy) => {
-      const colors = ['#ec4899', '#f472b6', '#fbbf24', '#fde68a', '#10b981', '#e0f2fe', '#ffffff'];
+      const colors = ['#8b5cf6', '#f472b6', '#fbbf24', '#fde68a', '#10b981', '#e0f2fe', '#ffffff'];
       const color = colors[Math.floor(Math.random() * colors.length)];
       const isHeart = Math.random() > 0.35;
       const scale = Math.random() * 0.14 + 0.22;
@@ -232,7 +232,7 @@ const GrandFinaleCelebration = ({
         <div className="flex flex-col items-center mb-3">
           <div className="flex items-center gap-2 px-4 py-1 rounded-full bg-white/90 border border-amber-300 shadow-[0_6px_18px_rgba(245,158,11,0.25)] mb-3">
             <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-400" />
-            <span className="font-clinical-mono font-bold text-[10px] sm:text-xs uppercase tracking-[0.18em] text-pink-950">
+            <span className="font-clinical-mono font-bold text-[10px] sm:text-xs uppercase tracking-[0.18em] text-violet-950">
               BHU Scholar • Guiding Didi • Christmas Star
             </span>
             <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-400" />
@@ -246,7 +246,7 @@ const GrandFinaleCelebration = ({
             className="relative flex items-center justify-center cursor-pointer"
             title="Tap to shower Christmas blessings!"
           >
-            <div className="absolute inset-4 rounded-full bg-radial from-pink-400/35 via-amber-200/25 to-transparent blur-2xl pointer-events-none" />
+            <div className="absolute inset-4 rounded-full bg-radial from-violet-400/35 via-amber-200/25 to-transparent blur-2xl pointer-events-none" />
             <Mini3DHeartOrnament size={156} />
             <BethlehemStar className="w-7 h-7 absolute top-2 right-2 animate-star-halo pointer-events-none" />
             <MedicalCrossBadge size={24} className="absolute bottom-3 right-3 pointer-events-none" />
@@ -257,14 +257,14 @@ const GrandFinaleCelebration = ({
           {finaleData?.badge || 'MERRY CHRISTMAS & HAPPY BIRTHDAY'}
         </span>
 
-        <h1 className="text-4xl sm:text-6xl font-serif-luxury text-pink-950 font-semibold leading-tight mb-1">
+        <h1 className="text-4xl sm:text-6xl font-serif-luxury text-violet-950 font-semibold leading-tight mb-1">
           HAPPY BIRTHDAY,
           <span className="font-script-romantic text-5xl sm:text-7xl lg:text-8xl rose-gold-shimmer block mt-1 font-bold leading-none">
             {partnerName}
           </span>
         </h1>
 
-        <p className="text-xs sm:text-sm text-pink-900/80 font-medium max-w-lg mt-2 mb-4">
+        <p className="text-xs sm:text-sm text-violet-900/80 font-medium max-w-lg mt-2 mb-4">
           Wishing you good health, calm days, proud achievements at BHU, and a peaceful, blessed Christmas season.
         </p>
 
@@ -282,21 +282,21 @@ const GrandFinaleCelebration = ({
                 }}
                 className={`gsap-blessing-card p-4 rounded-2xl cursor-pointer transition-all border-2 text-left flex flex-col gap-2 ${
                   active
-                    ? 'bg-white border-pink-500 shadow-[0_12px_28px_rgba(236,72,153,0.22)] ring-2 ring-pink-200'
-                    : 'bg-white/84 hover:bg-white border-pink-200 opacity-85 hover:opacity-100'
+                    ? 'bg-white border-violet-500 shadow-[0_12px_28px_rgba(139,92,246,0.22)] ring-2 ring-violet-200'
+                    : 'bg-white/84 hover:bg-white border-violet-200 opacity-85 hover:opacity-100'
                 }`}
               >
                 <div className="flex items-center gap-2">
                   <div className={`w-8 h-8 rounded-xl flex items-center justify-center text-white shadow-sm ${
-                    idx === 0 ? 'bg-pink-500' : idx === 1 ? 'bg-amber-500' : 'bg-emerald-500'
+                    idx === 0 ? 'bg-violet-500' : idx === 1 ? 'bg-amber-500' : 'bg-emerald-500'
                   }`}>
                     <BlessingIcon kind={b.kind} className="w-4 h-4" />
                   </div>
-                  <span className="font-serif-luxury font-bold text-sm text-pink-950">
+                  <span className="font-serif-luxury font-bold text-sm text-violet-950">
                     {b.title}
                   </span>
                 </div>
-                <p className="font-handwriting-cute text-lg text-pink-900 font-semibold leading-snug">
+                <p className="font-handwriting-cute text-lg text-violet-900 font-semibold leading-snug">
                   "{b.text}"
                 </p>
               </motion.div>
@@ -305,27 +305,27 @@ const GrandFinaleCelebration = ({
         </div>
 
         {/* Toast Decree */}
-        <div className="w-full parchment-sheet rounded-3xl p-6 sm:p-8 my-4 text-pink-950 border-2 border-pink-300 relative text-left overflow-hidden">
-          <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-pink-500 via-amber-300 to-emerald-400" />
+        <div className="w-full parchment-sheet rounded-3xl p-6 sm:p-8 my-4 text-violet-950 border-2 border-violet-300 relative text-left overflow-hidden">
+          <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-violet-500 via-amber-300 to-emerald-400" />
           <HollySprig className="w-13 h-7 absolute top-4 right-5" />
 
-          <span className="font-clinical-mono text-[10px] uppercase tracking-widest text-pink-700 font-bold block mb-2">
+          <span className="font-clinical-mono text-[10px] uppercase tracking-widest text-violet-700 font-bold block mb-2">
             Birthday & Christmas Blessing Decree
           </span>
 
           <div className="max-w-xs mb-2 opacity-80">
-            <EcgPulseLine color="#ec4899" height={24} strokeWidth={2} />
+            <EcgPulseLine color="#8b5cf6" height={24} strokeWidth={2} />
           </div>
 
-          <p className="font-handwriting-cute text-2xl sm:text-[26px] text-pink-950 leading-relaxed font-medium">
+          <p className="font-handwriting-cute text-2xl sm:text-[26px] text-violet-950 leading-relaxed font-medium">
             "{finaleData?.wishesText}"
           </p>
 
-          <div className="mt-4 pt-3 border-t border-pink-200 flex justify-between items-end">
+          <div className="mt-4 pt-3 border-t border-violet-200 flex justify-between items-end">
             <span className="font-clinical-mono text-[10px] text-emerald-700 font-bold">
               Merry Christmas • Dec 2026
             </span>
-            <span className="font-script-romantic text-3xl text-pink-600 font-bold">
+            <span className="font-script-romantic text-3xl text-violet-600 font-bold">
               {senderName}
             </span>
           </div>
@@ -337,7 +337,7 @@ const GrandFinaleCelebration = ({
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.95 }}
             onClick={triggerExtraCelebration}
-            className="flex-1 py-3.5 px-6 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 hover:from-pink-400 hover:to-rose-400 text-white font-serif-luxury tracking-wide text-xs sm:text-sm flex items-center justify-center gap-2 shadow-[0_10px_28px_rgba(236,72,153,0.34)] cursor-pointer"
+            className="flex-1 py-3.5 px-6 rounded-full bg-gradient-to-r from-violet-500 via-purple-500 to-fuchsia-500 hover:from-violet-400 hover:to-purple-400 text-white font-serif-luxury tracking-wide text-xs sm:text-sm flex items-center justify-center gap-2 shadow-[0_10px_28px_rgba(139,92,246,0.34)] cursor-pointer"
           >
             <Sparkles className="w-4 h-4 text-amber-200" />
             <span>Fireworks & Snow Burst</span>
@@ -357,7 +357,7 @@ const GrandFinaleCelebration = ({
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.95 }}
             onClick={onRestart}
-            className="py-3.5 px-5 rounded-full bg-white hover:bg-pink-50 border-2 border-pink-300 text-pink-700 font-serif-luxury font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
+            className="py-3.5 px-5 rounded-full bg-white hover:bg-violet-50 border-2 border-violet-300 text-violet-700 font-serif-luxury font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
           >
             <RotateCcw className="w-4 h-4" />
             <span>{finaleData?.replayText || 'Replay'}</span>

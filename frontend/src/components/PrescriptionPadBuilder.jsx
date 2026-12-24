@@ -7,7 +7,7 @@ import { audio } from '../utils/audioEngine';
 import { launchPinkChristmasBurst, launchSideSalvo } from '../utils/celebrationEffects';
 import { MedicalCrossBadge, HollySprig, EcgPulseLine } from './MedicalChristmasIcons';
 
-const PrescriptionPadBuilder = ({ onNext, partnerName = 'Divya Rani', careRxData }) => {
+const PrescriptionPadBuilder = ({ onNext, partnerName = 'Shalini Pandey', careRxData }) => {
   const doses = careRxData?.doses || [];
   const [checkedIds, setCheckedIds] = useState(() => new Set([doses[0]?.id].filter(Boolean)));
   const [isStamped, setIsStamped] = useState(false);
@@ -74,46 +74,46 @@ const PrescriptionPadBuilder = ({ onNext, partnerName = 'Divya Rani', careRxData
       ref={containerRef}
       className="relative min-h-[82vh] w-full flex flex-col items-center justify-center p-3 sm:p-5 text-center select-none"
     >
-      <div className="absolute w-[620px] h-[620px] rounded-full bg-radial from-pink-300/25 via-emerald-100/20 to-transparent blur-3xl pointer-events-none" />
+      <div className="absolute w-[620px] h-[620px] rounded-full bg-radial from-violet-300/25 via-emerald-100/20 to-transparent blur-3xl pointer-events-none" />
 
       {/* Header */}
       <div className="relative z-10 flex flex-col items-center mb-4 max-w-xl">
-        <div className="gsap-rxpad-header inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/88 border border-pink-300 text-pink-700 font-clinical-mono text-[10px] sm:text-xs uppercase tracking-widest font-semibold mb-1.5 shadow-sm">
+        <div className="gsap-rxpad-header inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/88 border border-violet-300 text-violet-700 font-clinical-mono text-[10px] sm:text-xs uppercase tracking-widest font-semibold mb-1.5 shadow-sm">
           <ClipboardCheck className="w-3.5 h-3.5 text-emerald-500" />
           <span>{careRxData?.badge || 'Interactive Medical Tribute • Rx Form'}</span>
         </div>
 
-        <h2 className="gsap-rxpad-header text-3xl sm:text-5xl font-serif-luxury text-pink-950 font-semibold leading-tight">
+        <h2 className="gsap-rxpad-header text-3xl sm:text-5xl font-serif-luxury text-violet-950 font-semibold leading-tight">
           {careRxData?.title || 'Your Holiday Care Prescription'}
         </h2>
-        <p className="gsap-rxpad-header text-xs sm:text-sm text-pink-900/75 font-medium mt-1 max-w-md">
+        <p className="gsap-rxpad-header text-xs sm:text-sm text-violet-900/75 font-medium mt-1 max-w-md">
           {careRxData?.subtitle}
         </p>
       </div>
 
       {/* Luxury Pink Prescription Sheet */}
-      <div className="gsap-rxpad-sheet relative z-10 w-full max-w-2xl parchment-sheet rounded-3xl border-2 border-pink-300 p-5 sm:p-8 text-left overflow-hidden">
-        <div className="absolute top-0 left-0 right-0 h-2.5 bg-gradient-to-r from-pink-500 via-amber-300 to-emerald-400" />
+      <div className="gsap-rxpad-sheet relative z-10 w-full max-w-2xl parchment-sheet rounded-3xl border-2 border-violet-300 p-5 sm:p-8 text-left overflow-hidden">
+        <div className="absolute top-0 left-0 right-0 h-2.5 bg-gradient-to-r from-violet-500 via-amber-300 to-emerald-400" />
         <HollySprig className="w-12 h-7 absolute top-4 right-5" />
 
         {/* Sheet Clinical Header */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-dashed border-pink-200 pb-4 mb-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-dashed border-violet-200 pb-4 mb-4">
           <div className="flex items-center gap-3">
             <MedicalCrossBadge size={40} />
             <div>
-              <h3 className="font-serif-luxury text-lg sm:text-xl font-bold text-pink-950 leading-tight">
+              <h3 className="font-serif-luxury text-lg sm:text-xl font-bold text-violet-950 leading-tight">
                 North Pole Wellness Clinic
               </h3>
-              <span className="font-clinical-mono text-[10px] uppercase tracking-wider text-pink-600 font-semibold">
+              <span className="font-clinical-mono text-[10px] uppercase tracking-wider text-violet-600 font-semibold">
                 Patient: {partnerName} • Dept: Healing & Guidance
               </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 bg-pink-50 px-3 py-1.5 rounded-2xl border border-pink-200">
-            <Stethoscope className="w-4 h-4 text-pink-600" />
+          <div className="flex items-center gap-2 bg-violet-50 px-3 py-1.5 rounded-2xl border border-violet-200">
+            <Stethoscope className="w-4 h-4 text-violet-600" />
             <div className="text-right">
-              <span className="block text-[9px] font-clinical-mono uppercase text-pink-700/75 leading-none">
+              <span className="block text-[9px] font-clinical-mono uppercase text-violet-700/75 leading-none">
                 Care Index
               </span>
               <span className="font-clinical-mono text-sm font-bold text-emerald-700 tabular-nums">
@@ -125,11 +125,11 @@ const PrescriptionPadBuilder = ({ onNext, partnerName = 'Divya Rani', careRxData
 
         {/* Wellness Progress Meter */}
         <div className="mb-4">
-          <div className="h-2.5 w-full rounded-full bg-pink-100 overflow-hidden border border-pink-200/70">
+          <div className="h-2.5 w-full rounded-full bg-violet-100 overflow-hidden border border-violet-200/70">
             <motion.div
               animate={{ width: `${wellnessPct}%` }}
               transition={{ type: 'spring', stiffness: 180, damping: 24 }}
-              className="h-full rounded-full bg-gradient-to-r from-pink-500 via-amber-400 to-emerald-500"
+              className="h-full rounded-full bg-gradient-to-r from-violet-500 via-amber-400 to-emerald-500"
             />
           </div>
         </div>
@@ -147,26 +147,26 @@ const PrescriptionPadBuilder = ({ onNext, partnerName = 'Divya Rani', careRxData
                 className={`gsap-dose-row p-3.5 rounded-2xl border-2 text-left flex items-start gap-3 transition-all cursor-pointer ${
                   isChecked
                     ? 'bg-white border-emerald-400 shadow-[0_8px_18px_rgba(16,185,129,0.12)]'
-                    : 'bg-white/72 hover:bg-white border-pink-200'
+                    : 'bg-white/72 hover:bg-white border-violet-200'
                 }`}
               >
                 <div
                   className={`w-6 h-6 rounded-lg flex items-center justify-center shrink-0 mt-0.5 border-2 transition-colors ${
                     isChecked
                       ? 'bg-emerald-500 border-emerald-500 text-white'
-                      : 'bg-white border-pink-300 text-transparent'
+                      : 'bg-white border-violet-300 text-transparent'
                   }`}
                 >
                   <Check className="w-3.5 h-3.5 stroke-[3]" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <span className="font-clinical-mono text-[9px] uppercase tracking-wider font-bold text-pink-600 block">
+                  <span className="font-clinical-mono text-[9px] uppercase tracking-wider font-bold text-violet-600 block">
                     {dose.time}
                   </span>
-                  <span className="font-serif-luxury text-sm font-bold text-pink-950 block leading-snug">
+                  <span className="font-serif-luxury text-sm font-bold text-violet-950 block leading-snug">
                     {dose.title}
                   </span>
-                  <span className="text-[11px] text-pink-900/75 leading-snug block mt-0.5">
+                  <span className="text-[11px] text-violet-900/75 leading-snug block mt-0.5">
                     {dose.detail}
                   </span>
                 </div>
@@ -176,10 +176,10 @@ const PrescriptionPadBuilder = ({ onNext, partnerName = 'Divya Rani', careRxData
         </div>
 
         {/* Signature Footer + Stamp */}
-        <div className="relative flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 pt-3 border-t border-pink-200">
+        <div className="relative flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 pt-3 border-t border-violet-200">
           <div className="w-44">
-            <EcgPulseLine color="#ec4899" height={24} strokeWidth={2} />
-            <span className="font-clinical-mono text-[9px] uppercase tracking-widest text-pink-700/75 block -mt-0.5">
+            <EcgPulseLine color="#8b5cf6" height={24} strokeWidth={2} />
+            <span className="font-clinical-mono text-[9px] uppercase tracking-widest text-violet-700/75 block -mt-0.5">
               Authorized Holiday Signature
             </span>
           </div>
@@ -221,7 +221,7 @@ const PrescriptionPadBuilder = ({ onNext, partnerName = 'Divya Rani', careRxData
           audio.playTap();
           onNext();
         }}
-        className="relative z-10 mt-6 py-3.5 px-8 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 hover:from-pink-400 hover:to-rose-400 text-white font-serif-luxury tracking-wide text-sm flex items-center gap-2 shadow-[0_10px_28px_rgba(236,72,153,0.34)] cursor-pointer"
+        className="relative z-10 mt-6 py-3.5 px-8 rounded-full bg-gradient-to-r from-violet-500 via-purple-500 to-fuchsia-500 hover:from-violet-400 hover:to-purple-400 text-white font-serif-luxury tracking-wide text-sm flex items-center gap-2 shadow-[0_10px_28px_rgba(139,92,246,0.34)] cursor-pointer"
       >
         <span>{careRxData?.buttonNext || 'Open Gratitude & Blessing Letter'}</span>
         <ArrowRight className="w-4 h-4" />

@@ -7,7 +7,7 @@ import { launchPinkChristmasBurst } from '../utils/celebrationEffects';
 import { create3DSnowGlobe } from '../utils/customThreeModels';
 import ThreeStage from './ThreeStage';
 
-const ChristmasSnowGlobe = ({ onNext, partnerName = 'Divya Rani', snowGlobeData }) => {
+const ChristmasSnowGlobe = ({ onNext, partnerName = 'Shalini Pandey', snowGlobeData }) => {
   const blessings = snowGlobeData?.blessings || [];
   const [blessingIndex, setBlessingIndex] = useState(0);
   const [shakeCount, setShakeCount] = useState(0);
@@ -106,19 +106,19 @@ const ChristmasSnowGlobe = ({ onNext, partnerName = 'Divya Rani', snowGlobeData 
       ref={containerRef}
       className="relative min-h-[82vh] w-full flex flex-col items-center justify-center p-4 text-center select-none"
     >
-      <div className="absolute w-[620px] h-[620px] rounded-full bg-radial from-sky-200/30 via-pink-200/25 to-transparent blur-3xl pointer-events-none" />
+      <div className="absolute w-[620px] h-[620px] rounded-full bg-radial from-sky-200/30 via-violet-200/25 to-transparent blur-3xl pointer-events-none" />
 
       {/* Header */}
       <div className="relative z-10 flex flex-col items-center mb-2 max-w-xl">
-        <div className="gsap-globe-header inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/88 border border-sky-200 text-pink-700 font-clinical-mono text-[10px] sm:text-xs uppercase tracking-widest font-semibold mb-1.5 shadow-sm">
+        <div className="gsap-globe-header inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/88 border border-sky-200 text-violet-700 font-clinical-mono text-[10px] sm:text-xs uppercase tracking-widest font-semibold mb-1.5 shadow-sm">
           <Snowflake className="w-3.5 h-3.5 text-sky-400 animate-spin-slow" />
           <span>{snowGlobeData?.badge || '3D Glass Snow Globe'}</span>
         </div>
 
-        <h2 className="gsap-globe-header text-3xl sm:text-5xl font-serif-luxury text-pink-950 font-semibold leading-tight">
+        <h2 className="gsap-globe-header text-3xl sm:text-5xl font-serif-luxury text-violet-950 font-semibold leading-tight">
           {snowGlobeData?.title || 'The Pink Christmas Snow Globe'}
         </h2>
-        <p className="gsap-globe-header text-xs sm:text-sm text-pink-900/75 font-medium mt-1 max-w-md">
+        <p className="gsap-globe-header text-xs sm:text-sm text-violet-900/75 font-medium mt-1 max-w-md">
           Orbit the 3D frosted glass globe around {partnerName}&apos;s pink pine &amp; medical cottage — tap Shake for a blizzard!
         </p>
       </div>
@@ -143,7 +143,7 @@ const ChristmasSnowGlobe = ({ onNext, partnerName = 'Divya Rani', snowGlobeData 
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.94 }}
         onClick={handleShakeGlobe}
-        className="relative z-10 mt-1 py-2.5 px-6 rounded-full bg-white/92 hover:bg-white border-2 border-sky-300 text-pink-700 text-xs font-semibold flex items-center gap-2 shadow-sm cursor-pointer"
+        className="relative z-10 mt-1 py-2.5 px-6 rounded-full bg-white/92 hover:bg-white border-2 border-sky-300 text-violet-700 text-xs font-semibold flex items-center gap-2 shadow-sm cursor-pointer"
       >
         <RefreshCw className={`w-3.5 h-3.5 text-sky-500 ${isBlizzard ? 'animate-spin' : ''}`} />
         <span>
@@ -159,7 +159,7 @@ const ChristmasSnowGlobe = ({ onNext, partnerName = 'Divya Rani', snowGlobeData 
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: -10, scale: 0.95 }}
           transition={{ duration: 0.3 }}
-          className="relative z-10 w-full max-w-lg my-3 px-6 py-4 rounded-3xl parchment-sheet border-2 border-pink-200/90"
+          className="relative z-10 w-full max-w-lg my-3 px-6 py-4 rounded-3xl parchment-sheet border-2 border-violet-200/90"
         >
           <div className="flex items-center justify-center gap-1.5 text-[10px] font-clinical-mono uppercase tracking-widest font-bold text-emerald-700 mb-1">
             <Sparkles className="w-3.5 h-3.5 text-amber-500" />
@@ -167,7 +167,7 @@ const ChristmasSnowGlobe = ({ onNext, partnerName = 'Divya Rani', snowGlobeData 
               {currentBlessing.tag} • {blessingIndex + 1}/{blessings.length}
             </span>
           </div>
-          <p className="font-handwriting-cute text-2xl sm:text-[26px] text-pink-950 font-semibold leading-snug">
+          <p className="font-handwriting-cute text-2xl sm:text-[26px] text-violet-950 font-semibold leading-snug">
             &ldquo;{currentBlessing.text}&rdquo;
           </p>
         </motion.div>
@@ -180,7 +180,7 @@ const ChristmasSnowGlobe = ({ onNext, partnerName = 'Divya Rani', snowGlobeData 
           audio.playTap();
           onNext();
         }}
-        className="relative z-10 mt-1 py-3.5 px-8 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 hover:from-pink-400 hover:to-rose-400 text-white font-serif-luxury tracking-wide text-sm flex items-center gap-2 shadow-[0_10px_28px_rgba(236,72,153,0.34)] cursor-pointer"
+        className="relative z-10 mt-1 py-3.5 px-8 rounded-full bg-gradient-to-r from-violet-500 via-purple-500 to-fuchsia-500 hover:from-violet-400 hover:to-purple-400 text-white font-serif-luxury tracking-wide text-sm flex items-center gap-2 shadow-[0_10px_28px_rgba(139,92,246,0.34)] cursor-pointer"
       >
         <span>{snowGlobeData?.buttonText || 'Make Your Christmas Birthday Wish'}</span>
         <ArrowRight className="w-4 h-4" />

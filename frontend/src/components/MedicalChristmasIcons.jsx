@@ -1,6 +1,6 @@
 // Custom Medical + Christmas + Pink SVG Artwork Components
 
-export const EcgPulseLine = ({ className = '', color = '#ec4899', strokeWidth = 2.2, height = 36 }) => (
+export const EcgPulseLine = ({ className = '', color = '#8b5cf6', strokeWidth = 2.2, height = 36 }) => (
   <svg
     viewBox="0 0 600 60"
     fill="none"
@@ -44,9 +44,9 @@ export const HollySprig = ({ className = 'w-10 h-6' }) => (
       strokeWidth="1"
     />
     <path d="M38 22 L14 22 M42 22 L66 22" stroke="#a7f3d0" strokeWidth="1" strokeOpacity="0.65" />
-    <circle cx="40" cy="18" r="5" fill="#ec4899" stroke="#fff" strokeWidth="1" />
-    <circle cx="35" cy="24" r="4.3" fill="#f43f5e" stroke="#fff" strokeWidth="0.9" />
-    <circle cx="45" cy="24" r="4.3" fill="#db2777" stroke="#fff" strokeWidth="0.9" />
+    <circle cx="40" cy="18" r="5" fill="#8b5cf6" stroke="#fff" strokeWidth="1" />
+    <circle cx="35" cy="24" r="4.3" fill="#a78bfa" stroke="#fff" strokeWidth="0.9" />
+    <circle cx="45" cy="24" r="4.3" fill="#8b5cf6" stroke="#fff" strokeWidth="0.9" />
     <circle cx="38.5" cy="16.5" r="1.3" fill="#fff" fillOpacity="0.85" />
     <circle cx="33.5" cy="22.5" r="1.1" fill="#fff" fillOpacity="0.8" />
     <defs>
@@ -72,8 +72,8 @@ export const MedicalCrossBadge = ({ size = 28, className = '' }) => (
     />
     <defs>
       <linearGradient id="medBadgePink" x1="4" y1="4" x2="36" y2="36">
-        <stop stopColor="#f472b6" />
-        <stop offset="1" stopColor="#db2777" />
+        <stop stopColor="#a78bfa" />
+        <stop offset="1" stopColor="#6d28d9" />
       </linearGradient>
     </defs>
   </svg>

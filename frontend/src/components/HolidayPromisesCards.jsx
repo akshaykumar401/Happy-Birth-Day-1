@@ -98,23 +98,23 @@ const HolidayPromisesCards = ({ onNext, adventData }) => {
       ref={containerRef}
       className="relative min-h-[82vh] w-full flex flex-col items-center justify-center p-3 sm:p-5 text-center select-none"
     >
-      <div className="absolute w-[640px] h-[640px] rounded-full bg-radial from-pink-300/28 via-emerald-100/18 to-transparent blur-3xl pointer-events-none" />
+      <div className="absolute w-[640px] h-[640px] rounded-full bg-radial from-violet-300/28 via-emerald-100/18 to-transparent blur-3xl pointer-events-none" />
 
       {/* Header */}
       <div className="relative z-10 flex flex-col items-center mb-5 max-w-xl">
         <div className="gsap-advent-header inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/88 border border-emerald-300 text-emerald-700 font-clinical-mono text-[10px] sm:text-xs uppercase tracking-widest font-semibold mb-1.5 shadow-sm">
-          <Gift className="w-3.5 h-3.5 text-pink-500" />
+          <Gift className="w-3.5 h-3.5 text-violet-500" />
           <span>{adventData?.badge || 'Advent Calendar • 8 Pocket Blessings'}</span>
         </div>
 
-        <h2 className="gsap-advent-header text-3xl sm:text-5xl font-serif-luxury text-pink-950 font-semibold leading-tight">
+        <h2 className="gsap-advent-header text-3xl sm:text-5xl font-serif-luxury text-violet-950 font-semibold leading-tight">
           {adventData?.title || 'Flip Every Christmas Wish'}
         </h2>
-        <p className="gsap-advent-header text-xs sm:text-sm text-pink-900/75 font-medium mt-1 max-w-md">
+        <p className="gsap-advent-header text-xs sm:text-sm text-violet-900/75 font-medium mt-1 max-w-md">
           {adventData?.subtitle}
         </p>
 
-        <span className="mt-2 text-[11px] font-clinical-mono font-bold text-pink-700 bg-white/88 border border-pink-300 px-3.5 py-0.5 rounded-full shadow-xs">
+        <span className="mt-2 text-[11px] font-clinical-mono font-bold text-violet-700 bg-white/88 border border-violet-300 px-3.5 py-0.5 rounded-full shadow-xs">
           Opened: {flippedIds.size} / {cards.length}
         </span>
       </div>
@@ -136,9 +136,9 @@ const HolidayPromisesCards = ({ onNext, adventData }) => {
                 }`}
               >
                 {/* FRONT */}
-                <div className="absolute inset-0 backface-hidden rounded-3xl overflow-hidden shimmer-hover bg-gradient-to-br from-white via-[#fff4f9] to-[#fce7f3] border-2 border-pink-200 hover:border-pink-400 shadow-[0_14px_30px_rgba(219,39,119,0.12)] flex flex-col items-center justify-center p-4">
+                <div className="absolute inset-0 backface-hidden rounded-3xl overflow-hidden shimmer-hover bg-gradient-to-br from-white via-[#f7f3ff] to-[#ede9fe] border-2 border-violet-200 hover:border-violet-400 shadow-[0_14px_30px_rgba(109,40,217,0.12)] flex flex-col items-center justify-center p-4">
                   <HollySprig className="w-9 h-5 absolute top-2 right-2 opacity-80" />
-                  <span className="text-[9px] font-clinical-mono uppercase tracking-widest font-bold text-pink-600/80 mb-2">
+                  <span className="text-[9px] font-clinical-mono uppercase tracking-widest font-bold text-violet-600/80 mb-2">
                     {card.label}
                   </span>
                   <div
@@ -147,19 +147,19 @@ const HolidayPromisesCards = ({ onNext, adventData }) => {
                   >
                     <CardIcon kind={card.kind} className="w-6 h-6" />
                   </div>
-                  <h3 className="font-serif-luxury text-sm sm:text-base font-bold text-pink-950 leading-tight">
+                  <h3 className="font-serif-luxury text-sm sm:text-base font-bold text-violet-950 leading-tight">
                     {card.frontTitle}
                   </h3>
-                  <span className="text-[10px] font-clinical-mono text-pink-500 font-semibold mt-1">
+                  <span className="text-[10px] font-clinical-mono text-violet-500 font-semibold mt-1">
                     Tap to open
                   </span>
                 </div>
 
                 {/* BACK */}
                 <div
-                  className="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl p-4 flex flex-col items-center justify-between text-white shadow-[0_16px_34px_rgba(219,39,119,0.22)] border-2 border-white/70"
+                  className="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl p-4 flex flex-col items-center justify-between text-white shadow-[0_16px_34px_rgba(109,40,217,0.22)] border-2 border-white/70"
                   style={{
-                    background: `linear-gradient(145deg, ${card.color}, #831843)`,
+                    background: `linear-gradient(145deg, ${card.color}, #4c1d95)`,
                   }}
                 >
                   <span className="text-[9px] font-clinical-mono uppercase tracking-[0.18em] bg-white/20 px-2.5 py-0.5 rounded-full font-bold">
@@ -183,7 +183,7 @@ const HolidayPromisesCards = ({ onNext, adventData }) => {
         {!allFlipped && (
           <button
             onClick={handleFlipAll}
-            className="py-3 px-5 rounded-full bg-white/90 hover:bg-white border border-pink-300 text-pink-700 text-xs font-semibold cursor-pointer shadow-sm transition-colors"
+            className="py-3 px-5 rounded-full bg-white/90 hover:bg-white border border-violet-300 text-violet-700 text-xs font-semibold cursor-pointer shadow-sm transition-colors"
           >
             Flip All 8 Cards Open
           </button>
@@ -196,7 +196,7 @@ const HolidayPromisesCards = ({ onNext, adventData }) => {
             audio.playTap();
             onNext();
           }}
-          className="py-3.5 px-8 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 hover:from-pink-400 hover:to-rose-400 text-white font-serif-luxury tracking-wide text-sm flex items-center gap-2 shadow-[0_10px_28px_rgba(236,72,153,0.34)] cursor-pointer"
+          className="py-3.5 px-8 rounded-full bg-gradient-to-r from-violet-500 via-purple-500 to-fuchsia-500 hover:from-violet-400 hover:to-purple-400 text-white font-serif-luxury tracking-wide text-sm flex items-center gap-2 shadow-[0_10px_28px_rgba(139,92,246,0.34)] cursor-pointer"
         >
           <span>{adventData?.buttonText || 'View 10 Cherished Portraits'}</span>
           <ArrowRight className="w-4 h-4" />

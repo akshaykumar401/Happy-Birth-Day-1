@@ -13,7 +13,7 @@ import {
 } from '../utils/customThreeModels';
 import ThreeStage from './ThreeStage';
 
-const PasscodeScreen = ({ onUnlock, partnerName = 'Divya Rani', secretPin = '10102026' }) => {
+const PasscodeScreen = ({ onUnlock, partnerName = 'Shalini Pandey', secretPin = '10102026' }) => {
   const [pin, setPin] = useState('');
   const [isUnlocked, setIsUnlocked] = useState(false);
   const [errorPulse, setErrorPulse] = useState(false);
@@ -154,25 +154,25 @@ const PasscodeScreen = ({ onUnlock, partnerName = 'Divya Rani', secretPin = '101
       ref={containerRef}
       className="relative min-h-[82vh] w-full flex flex-col items-center justify-center p-4 text-center select-none"
     >
-      <div className="absolute w-[520px] h-[520px] rounded-full bg-radial from-pink-300/35 via-amber-100/25 to-transparent blur-3xl pointer-events-none" />
+      <div className="absolute w-[520px] h-[520px] rounded-full bg-radial from-violet-300/35 via-amber-100/25 to-transparent blur-3xl pointer-events-none" />
 
       {/* Header */}
       <div className="relative z-10 flex flex-col items-center mb-1 max-w-xl">
-        <div className="gsap-pass-hero inline-flex items-center gap-2 px-4 py-1 rounded-full bg-white/85 border border-pink-300/80 shadow-sm mb-2">
+        <div className="gsap-pass-hero inline-flex items-center gap-2 px-4 py-1 rounded-full bg-white/85 border border-violet-300/80 shadow-sm mb-2">
           <Snowflake className="w-3.5 h-3.5 text-sky-400" />
-          <span className="font-clinical-mono text-[10px] sm:text-xs uppercase tracking-[0.18em] text-pink-700 font-semibold">
+          <span className="font-clinical-mono text-[10px] sm:text-xs uppercase tracking-[0.18em] text-violet-700 font-semibold">
             3D Interactive • Healer & Guide
           </span>
           <Sparkles className="w-3.5 h-3.5 text-amber-500" />
         </div>
 
-        <span className="gsap-pass-hero font-script-romantic text-3xl sm:text-4xl text-pink-600 text-glow-rose font-bold">
+        <span className="gsap-pass-hero font-script-romantic text-3xl sm:text-4xl text-violet-600 text-glow-rose font-bold">
           A Winter Blessing for
         </span>
-        <h1 className="gsap-pass-hero text-4xl sm:text-6xl font-serif-luxury text-pink-950 tracking-wide font-semibold leading-tight">
+        <h1 className="gsap-pass-hero text-4xl sm:text-6xl font-serif-luxury text-violet-950 tracking-wide font-semibold leading-tight">
           {partnerName}
         </h1>
-        <p className="gsap-pass-hero text-xs sm:text-sm text-pink-900/75 font-medium max-w-sm mt-0.5">
+        <p className="gsap-pass-hero text-xs sm:text-sm text-violet-900/75 font-medium max-w-sm mt-0.5">
           Drag the 3D stethoscope-heart & enter the {pinLength}-digit key (or tap the heartbeat key).
         </p>
       </div>
@@ -217,8 +217,8 @@ const PasscodeScreen = ({ onUnlock, partnerName = 'Divya Rani', secretPin = '101
               }}
               className={`w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full flex items-center justify-center transition-colors duration-200 ${
                 isFilled
-                  ? 'bg-gradient-to-br from-pink-500 via-rose-400 to-amber-400 shadow-[0_0_12px_rgba(236,72,153,0.6)] border border-white text-[8px] text-white'
-                  : 'border border-pink-300 bg-white/80 shadow-inner'
+                  ? 'bg-gradient-to-br from-violet-500 via-purple-400 to-amber-400 shadow-[0_0_12px_rgba(139,92,246,0.6)] border border-white text-[8px] text-white'
+                  : 'border border-violet-300 bg-white/80 shadow-inner'
               }`}
             >
               {isFilled ? '✦' : ''}
@@ -242,7 +242,7 @@ const PasscodeScreen = ({ onUnlock, partnerName = 'Divya Rani', secretPin = '101
               whileHover={{ scale: 1.07, y: -2 }}
               whileTap={{ scale: 0.9 }}
               onClick={() => handleKeyPress(num)}
-              className="gsap-key-btn w-14 h-14 sm:w-16 sm:h-16 mx-auto rounded-full bg-white/88 hover:bg-white border border-pink-200 hover:border-pink-400 text-xl font-semibold text-pink-950 flex items-center justify-center transition-colors cursor-pointer shadow-[0_6px_18px_rgba(219,39,119,0.12)] backdrop-blur-md"
+              className="gsap-key-btn w-14 h-14 sm:w-16 sm:h-16 mx-auto rounded-full bg-white/88 hover:bg-white border border-violet-200 hover:border-violet-400 text-xl font-semibold text-violet-950 flex items-center justify-center transition-colors cursor-pointer shadow-[0_6px_18px_rgba(109,40,217,0.12)] backdrop-blur-md"
             >
               {num}
             </motion.button>
@@ -253,7 +253,7 @@ const PasscodeScreen = ({ onUnlock, partnerName = 'Divya Rani', secretPin = '101
             whileTap={{ scale: 0.9 }}
             onClick={unlockWithCelebration}
             title="Unlock with Heartbeat"
-            className="gsap-key-btn w-14 h-14 sm:w-16 sm:h-16 mx-auto rounded-full bg-gradient-to-br from-pink-500 to-rose-500 hover:from-pink-400 hover:to-rose-400 border border-white/80 text-white flex items-center justify-center cursor-pointer shadow-[0_6px_20px_rgba(236,72,153,0.35)]"
+            className="gsap-key-btn w-14 h-14 sm:w-16 sm:h-16 mx-auto rounded-full bg-gradient-to-br from-violet-500 to-purple-500 hover:from-violet-400 hover:to-purple-400 border border-white/80 text-white flex items-center justify-center cursor-pointer shadow-[0_6px_20px_rgba(139,92,246,0.35)]"
           >
             <HeartPulse className="w-6 h-6 animate-pulse" />
           </motion.button>
@@ -262,7 +262,7 @@ const PasscodeScreen = ({ onUnlock, partnerName = 'Divya Rani', secretPin = '101
             whileHover={{ scale: 1.07, y: -2 }}
             whileTap={{ scale: 0.9 }}
             onClick={() => handleKeyPress(0)}
-            className="gsap-key-btn w-14 h-14 sm:w-16 sm:h-16 mx-auto rounded-full bg-white/88 hover:bg-white border border-pink-200 hover:border-pink-400 text-xl font-semibold text-pink-950 flex items-center justify-center transition-colors cursor-pointer shadow-[0_6px_18px_rgba(219,39,119,0.12)] backdrop-blur-md"
+            className="gsap-key-btn w-14 h-14 sm:w-16 sm:h-16 mx-auto rounded-full bg-white/88 hover:bg-white border border-violet-200 hover:border-violet-400 text-xl font-semibold text-violet-950 flex items-center justify-center transition-colors cursor-pointer shadow-[0_6px_18px_rgba(109,40,217,0.12)] backdrop-blur-md"
           >
             0
           </motion.button>
@@ -272,7 +272,7 @@ const PasscodeScreen = ({ onUnlock, partnerName = 'Divya Rani', secretPin = '101
             whileTap={{ scale: 0.9 }}
             onClick={handleDelete}
             disabled={pin.length === 0}
-            className="gsap-key-btn w-14 h-14 sm:w-16 sm:h-16 mx-auto rounded-full bg-white/60 hover:bg-white/90 border border-pink-200 text-pink-700/80 flex items-center justify-center disabled:opacity-30 cursor-pointer"
+            className="gsap-key-btn w-14 h-14 sm:w-16 sm:h-16 mx-auto rounded-full bg-white/60 hover:bg-white/90 border border-violet-200 text-violet-700/80 flex items-center justify-center disabled:opacity-30 cursor-pointer"
           >
             <Delete className="w-5 h-5" />
           </motion.button>
@@ -285,17 +285,17 @@ const PasscodeScreen = ({ onUnlock, partnerName = 'Divya Rani', secretPin = '101
           <motion.div
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-xs text-pink-950 bg-white/92 border border-pink-300 px-4 py-2 rounded-full inline-flex items-center gap-1.5 shadow-md"
+            className="text-xs text-violet-950 bg-white/92 border border-violet-300 px-4 py-2 rounded-full inline-flex items-center gap-1.5 shadow-md"
           >
             <Sparkles className="w-3.5 h-3.5 text-amber-500" />
             <span>
-              Passcode: <strong className="font-clinical-mono text-pink-600">{secretPin}</strong> or tap the pink heartbeat key
+              Passcode: <strong className="font-clinical-mono text-violet-600">{secretPin}</strong> or tap the pink heartbeat key
             </span>
           </motion.div>
         ) : (
           <button
             onClick={() => setHintVisible(true)}
-            className="text-xs text-pink-800/75 hover:text-pink-950 underline underline-offset-4 cursor-pointer font-medium"
+            className="text-xs text-violet-800/75 hover:text-violet-950 underline underline-offset-4 cursor-pointer font-medium"
           >
             Need a quick hint?
           </button>

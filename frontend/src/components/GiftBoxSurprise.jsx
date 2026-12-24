@@ -12,7 +12,7 @@ import {
 import { HollySprig, MedicalCrossBadge, EcgPulseLine } from './MedicalChristmasIcons';
 import ThreeStage from './ThreeStage';
 
-const GiftBoxSurprise = ({ onNext, partnerName = 'Divya Rani', giftData }) => {
+const GiftBoxSurprise = ({ onNext, partnerName = 'Shalini Pandey', giftData }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isOpening3D, setIsOpening3D] = useState(false);
   const containerRef = useRef(null);
@@ -31,7 +31,7 @@ const GiftBoxSurprise = ({ onNext, partnerName = 'Divya Rani', giftData }) => {
   }, []);
 
   const setup3D = useCallback(({ scene, THREE }) => {
-    const box = createGiftBox3D({ boxColor: 0xec4899, ribbonColor: 0xfbbf24, size: 1.5 });
+    const box = createGiftBox3D({ boxColor: 0x8b5cf6, ribbonColor: 0xfbbf24, size: 1.5 });
     box.position.y = -0.35;
     scene.add(box);
 
@@ -92,7 +92,7 @@ const GiftBoxSurprise = ({ onNext, partnerName = 'Divya Rani', giftData }) => {
       ref={containerRef}
       className="relative min-h-[82vh] w-full flex flex-col items-center justify-center p-4 text-center select-none"
     >
-      <div className="absolute w-[560px] h-[560px] rounded-full bg-radial from-pink-300/30 via-amber-100/20 to-transparent blur-3xl pointer-events-none" />
+      <div className="absolute w-[560px] h-[560px] rounded-full bg-radial from-violet-300/30 via-amber-100/20 to-transparent blur-3xl pointer-events-none" />
 
       <AnimatePresence mode="wait">
         {!isOpen ? (
@@ -104,18 +104,18 @@ const GiftBoxSurprise = ({ onNext, partnerName = 'Divya Rani', giftData }) => {
             transition={{ duration: 0.35 }}
             className="relative z-10 flex flex-col items-center max-w-lg w-full"
           >
-            <div className="gsap-gift-intro inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/88 border border-pink-300 text-pink-700 text-xs font-semibold mb-3 shadow-sm">
+            <div className="gsap-gift-intro inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/88 border border-violet-300 text-violet-700 text-xs font-semibold mb-3 shadow-sm">
               <Snowflake className="w-3.5 h-3.5 text-sky-400" />
               <span>{giftData?.badge}</span>
               <Sparkles className="w-3.5 h-3.5 text-amber-500" />
             </div>
 
-            <h2 className="gsap-gift-intro text-3xl sm:text-5xl font-serif-luxury text-pink-950 mb-1.5 leading-tight font-semibold">
+            <h2 className="gsap-gift-intro text-3xl sm:text-5xl font-serif-luxury text-violet-950 mb-1.5 leading-tight font-semibold">
               For My Guiding Light,{' '}
               <span className="rose-gold-shimmer font-bold">{partnerName}</span>
             </h2>
 
-            <p className="gsap-gift-intro text-xs sm:text-sm text-pink-900/75 mb-2 max-w-md font-medium">
+            <p className="gsap-gift-intro text-xs sm:text-sm text-violet-900/75 mb-2 max-w-md font-medium">
               {giftData?.subtitle}
             </p>
 
@@ -137,7 +137,7 @@ const GiftBoxSurprise = ({ onNext, partnerName = 'Divya Rani', giftData }) => {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={handleOpenGift}
-              className="mt-2 inline-flex items-center gap-2 px-7 py-3 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 hover:from-pink-400 hover:to-rose-400 text-white font-serif-luxury font-semibold text-sm shadow-[0_10px_28px_rgba(236,72,153,0.35)] cursor-pointer"
+              className="mt-2 inline-flex items-center gap-2 px-7 py-3 rounded-full bg-gradient-to-r from-violet-500 via-purple-500 to-fuchsia-500 hover:from-violet-400 hover:to-purple-400 text-white font-serif-luxury font-semibold text-sm shadow-[0_10px_28px_rgba(139,92,246,0.35)] cursor-pointer"
             >
               <Gift className="w-4 h-4 text-amber-200" />
               <span>{isOpening3D ? 'Unwrapping 3D Gift...' : 'Unwrap Your 3D Christmas Gift'}</span>
@@ -162,23 +162,23 @@ const GiftBoxSurprise = ({ onNext, partnerName = 'Divya Rani', giftData }) => {
               Christmas Blessing Unwrapped
             </span>
 
-            <h2 className="text-3xl sm:text-4xl font-serif-luxury text-pink-950 font-semibold leading-snug mb-3">
+            <h2 className="text-3xl sm:text-4xl font-serif-luxury text-violet-950 font-semibold leading-snug mb-3">
               {giftData?.revealedTitle}
             </h2>
 
-            <div className="relative w-full parchment-sheet rounded-3xl p-6 sm:p-8 border-2 border-pink-200/90 text-center overflow-hidden">
-              <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-pink-400 via-amber-300 to-emerald-400" />
+            <div className="relative w-full parchment-sheet rounded-3xl p-6 sm:p-8 border-2 border-violet-200/90 text-center overflow-hidden">
+              <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-violet-400 via-amber-300 to-emerald-400" />
               <div className="max-w-xs mx-auto mb-2">
-                <EcgPulseLine color="#ec4899" height={28} strokeWidth={2} />
+                <EcgPulseLine color="#8b5cf6" height={28} strokeWidth={2} />
               </div>
-              <p className="font-handwriting-cute text-2xl sm:text-3xl text-pink-950 leading-relaxed font-medium">
+              <p className="font-handwriting-cute text-2xl sm:text-3xl text-violet-950 leading-relaxed font-medium">
                 {giftData?.revealedText}
               </p>
-              <div className="mt-4 pt-3 border-t border-pink-200/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+              <div className="mt-4 pt-3 border-t border-violet-200/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
                 <span className="font-clinical-mono uppercase tracking-wider text-emerald-700 font-semibold">
                   {giftData?.vowsTag}
                 </span>
-                <span className="font-script-romantic text-2xl text-pink-600 font-bold">
+                <span className="font-script-romantic text-2xl text-violet-600 font-bold">
                   Merry Christmas
                 </span>
               </div>
@@ -191,7 +191,7 @@ const GiftBoxSurprise = ({ onNext, partnerName = 'Divya Rani', giftData }) => {
                 audio.playTap();
                 onNext();
               }}
-              className="mt-6 py-3.5 px-8 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 hover:from-pink-400 hover:to-rose-400 text-white font-serif-luxury tracking-wide text-sm sm:text-base flex items-center gap-2 shadow-[0_10px_28px_rgba(236,72,153,0.35)] cursor-pointer"
+              className="mt-6 py-3.5 px-8 rounded-full bg-gradient-to-r from-violet-500 via-purple-500 to-fuchsia-500 hover:from-violet-400 hover:to-purple-400 text-white font-serif-luxury tracking-wide text-sm sm:text-base flex items-center gap-2 shadow-[0_10px_28px_rgba(139,92,246,0.35)] cursor-pointer"
             >
               <span>{giftData?.buttonText || 'Enter 3D Christmas Wonderland'}</span>
               <ArrowRight className="w-4 h-4" />

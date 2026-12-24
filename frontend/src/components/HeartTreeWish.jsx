@@ -34,7 +34,7 @@ const OrnamentIcon = ({ kind, className = 'w-4 h-4' }) => {
   }
 };
 
-const HeartTreeWish = ({ onNext, partnerName = 'Divya Rani', treeData }) => {
+const HeartTreeWish = ({ onNext, partnerName = 'Shalini Pandey', treeData }) => {
   const ornaments = useMemo(() => treeData?.ornaments || [], [treeData?.ornaments]);
   const [litIds, setLitIds] = useState(() => new Set([ornaments[0]?.id || 1]));
   const [activeOrnament, setActiveOrnament] = useState(ornaments[0] || null);
@@ -150,23 +150,23 @@ const HeartTreeWish = ({ onNext, partnerName = 'Divya Rani', treeData }) => {
       ref={containerRef}
       className="relative min-h-[82vh] w-full flex flex-col items-center justify-center p-4 text-center select-none"
     >
-      <div className="absolute w-[620px] h-[620px] rounded-full bg-radial from-pink-300/25 via-emerald-100/20 to-transparent blur-3xl pointer-events-none" />
+      <div className="absolute w-[620px] h-[620px] rounded-full bg-radial from-violet-300/25 via-emerald-100/20 to-transparent blur-3xl pointer-events-none" />
 
       {/* Header */}
       <div className="gsap-tree-header relative z-10 flex flex-col items-center mb-1 max-w-xl">
-        <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/85 border border-pink-300/80 text-emerald-700 font-clinical-mono text-[10px] sm:text-xs uppercase tracking-widest font-semibold mb-1.5 shadow-sm">
+        <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/85 border border-violet-300/80 text-emerald-700 font-clinical-mono text-[10px] sm:text-xs uppercase tracking-widest font-semibold mb-1.5 shadow-sm">
           <TreePine className="w-3.5 h-3.5 text-emerald-500" />
           <span>{treeData?.badge || '3D Frosted Pink Christmas Tree'}</span>
         </div>
 
-        <h2 className="text-3xl sm:text-5xl font-serif-luxury text-pink-950 font-semibold leading-tight">
+        <h2 className="text-3xl sm:text-5xl font-serif-luxury text-violet-950 font-semibold leading-tight">
           Merry Christmas,{' '}
-          <span className="font-script-romantic text-4xl sm:text-6xl text-pink-600 text-glow-rose font-bold">
+          <span className="font-script-romantic text-4xl sm:text-6xl text-violet-600 text-glow-rose font-bold">
             {partnerName}
           </span>
         </h2>
 
-        <p className="text-xs sm:text-sm text-pink-900/75 font-medium mt-1 max-w-md">
+        <p className="text-xs sm:text-sm text-violet-900/75 font-medium mt-1 max-w-md">
           {treeData?.subtitle}
         </p>
       </div>
@@ -199,10 +199,10 @@ const HeartTreeWish = ({ onNext, partnerName = 'Divya Rani', treeData }) => {
               onClick={(e) => handleOrnamentClick(orn, e)}
               className={`px-3 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-semibold border-2 cursor-pointer transition-all ${
                 isSelected
-                  ? 'text-white border-white shadow-[0_0_18px_rgba(236,72,153,0.45)]'
+                  ? 'text-white border-white shadow-[0_0_18px_rgba(139,92,246,0.45)]'
                   : isLit
-                  ? 'bg-white border-pink-300 text-pink-900'
-                  : 'bg-white/80 border-pink-200 text-pink-700'
+                  ? 'bg-white border-violet-300 text-violet-900'
+                  : 'bg-white/80 border-violet-200 text-violet-700'
               }`}
               style={isSelected ? { backgroundColor: orn.color } : undefined}
             >
@@ -231,11 +231,11 @@ const HeartTreeWish = ({ onNext, partnerName = 'Divya Rani', treeData }) => {
               <OrnamentIcon kind={activeOrnament.kind} className="w-5 h-5" />
             </div>
             <div>
-              <div className="flex items-center gap-1.5 text-[10px] font-clinical-mono uppercase tracking-wider font-bold text-pink-600">
+              <div className="flex items-center gap-1.5 text-[10px] font-clinical-mono uppercase tracking-wider font-bold text-violet-600">
                 <Sparkles className="w-3 h-3 text-amber-500" />
                 <span>{activeOrnament.title} • {litIds.size}/{ornaments.length} Lit</span>
               </div>
-              <p className="font-handwriting-cute text-xl sm:text-2xl text-pink-950 font-semibold leading-snug">
+              <p className="font-handwriting-cute text-xl sm:text-2xl text-violet-950 font-semibold leading-snug">
                 {activeOrnament.text}
               </p>
             </div>
@@ -251,7 +251,7 @@ const HeartTreeWish = ({ onNext, partnerName = 'Divya Rani', treeData }) => {
           audio.playTap();
           onNext();
         }}
-        className="relative z-10 mt-3 py-3.5 px-8 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 hover:from-pink-400 hover:to-rose-400 text-white font-serif-luxury tracking-wide text-sm flex items-center gap-2 shadow-[0_10px_28px_rgba(236,72,153,0.32)] cursor-pointer"
+        className="relative z-10 mt-3 py-3.5 px-8 rounded-full bg-gradient-to-r from-violet-500 via-purple-500 to-fuchsia-500 hover:from-violet-400 hover:to-purple-400 text-white font-serif-luxury tracking-wide text-sm flex items-center gap-2 shadow-[0_10px_28px_rgba(139,92,246,0.32)] cursor-pointer"
       >
         <span>{treeData?.buttonText || 'Trace My Guiding Constellation'}</span>
         <ArrowRight className="w-4 h-4" />

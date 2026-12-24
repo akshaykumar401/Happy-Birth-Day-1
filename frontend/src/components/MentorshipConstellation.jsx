@@ -17,7 +17,7 @@ const CONNECTIONS = [
   [0, 5],
 ];
 
-const MentorshipConstellation = ({ onNext, partnerName = 'Divya Rani', constellationData }) => {
+const MentorshipConstellation = ({ onNext, partnerName = 'Shalini Pandey', constellationData }) => {
   const stars = constellationData?.stars || [];
   const [litIds, setLitIds] = useState(() => new Set([stars[0]?.id || 1]));
   const [activeStar, setActiveStar] = useState(stars[0] || null);
@@ -102,32 +102,32 @@ const MentorshipConstellation = ({ onNext, partnerName = 'Divya Rani', constella
       ref={containerRef}
       className="relative min-h-[82vh] w-full flex flex-col items-center justify-center p-4 text-center select-none"
     >
-      <div className="absolute w-[620px] h-[620px] rounded-full bg-radial from-pink-300/30 via-amber-100/20 to-transparent blur-3xl pointer-events-none" />
+      <div className="absolute w-[620px] h-[620px] rounded-full bg-radial from-violet-300/30 via-amber-100/20 to-transparent blur-3xl pointer-events-none" />
 
       {/* Header */}
       <div className="relative z-10 flex flex-col items-center mb-4 max-w-xl">
-        <div className="gsap-const-header inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/88 border border-amber-300 text-pink-700 font-clinical-mono text-[10px] sm:text-xs uppercase tracking-widest font-semibold mb-1.5 shadow-sm">
+        <div className="gsap-const-header inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/88 border border-amber-300 text-violet-700 font-clinical-mono text-[10px] sm:text-xs uppercase tracking-widest font-semibold mb-1.5 shadow-sm">
           <Compass className="w-3.5 h-3.5 text-amber-500" />
           <span>{constellationData?.badge || 'Guiding Compass • Starlight Tribute'}</span>
         </div>
 
-        <h2 className="gsap-const-header text-3xl sm:text-5xl font-serif-luxury text-pink-950 font-semibold leading-tight">
+        <h2 className="gsap-const-header text-3xl sm:text-5xl font-serif-luxury text-violet-950 font-semibold leading-tight">
           {constellationData?.title || 'How You Guide My Path'}
         </h2>
 
-        <p className="gsap-const-header text-xs sm:text-sm text-pink-900/75 font-medium mt-1 max-w-md">
+        <p className="gsap-const-header text-xs sm:text-sm text-violet-900/75 font-medium mt-1 max-w-md">
           {constellationData?.subtitle}
         </p>
 
-        <span className="mt-2 text-[11px] font-clinical-mono font-bold text-pink-700 bg-white/88 border border-pink-300 px-3 py-0.5 rounded-full shadow-xs">
+        <span className="mt-2 text-[11px] font-clinical-mono font-bold text-violet-700 bg-white/88 border border-violet-300 px-3 py-0.5 rounded-full shadow-xs">
           Stars Illuminated: {litIds.size} / {stars.length}
         </span>
       </div>
 
-      {/* Rose-Plum Starlit Winter Sky Constellation Map */}
-      <div className="gsap-const-sky relative z-10 w-full max-w-xl h-[360px] sm:h-[390px] rounded-[2rem] border-2 border-amber-200/80 bg-gradient-to-br from-[#4a1030] via-[#6b1a46] to-[#8f1f55] shadow-[0_26px_60px_rgba(74,16,48,0.34)] overflow-hidden">
+      {/* Royal Lavender Starlit Winter Sky Constellation Map */}
+      <div className="gsap-const-sky relative z-10 w-full max-w-xl h-[360px] sm:h-[390px] rounded-[2rem] border-2 border-amber-200/80 bg-gradient-to-br from-[#231047] via-[#4c1d95] to-[#6d28d9] shadow-[0_26px_60px_rgba(46,16,101,0.34)] overflow-hidden">
         {/* Soft Internal Pink-Gold Nebula Glow */}
-        <div className="absolute top-6 left-1/2 -translate-x-1/2 w-72 h-72 rounded-full bg-pink-400/20 blur-3xl pointer-events-none" />
+        <div className="absolute top-6 left-1/2 -translate-x-1/2 w-72 h-72 rounded-full bg-violet-400/20 blur-3xl pointer-events-none" />
         <div className="absolute bottom-4 right-10 w-48 h-48 rounded-full bg-amber-300/18 blur-3xl pointer-events-none" />
 
         {/* Ambient Tiny Sky Stars */}
@@ -194,7 +194,7 @@ const MentorshipConstellation = ({ onNext, partnerName = 'Divya Rani', constella
                     ? 'scale-118 border-amber-200 shadow-[0_0_28px_rgba(251,191,36,0.9)]'
                     : isLit
                     ? 'border-white/90 shadow-[0_0_20px_rgba(244,114,182,0.7)] hover:scale-112'
-                    : 'border-pink-200/60 bg-white/15 hover:scale-110'
+                    : 'border-violet-200/60 bg-white/15 hover:scale-110'
                 }`}
                 style={{
                   backgroundColor: isLit ? star.color : 'rgba(255,255,255,0.16)',
@@ -203,14 +203,14 @@ const MentorshipConstellation = ({ onNext, partnerName = 'Divya Rani', constella
                 {star.id === 1 && isLit ? (
                   <BethlehemStar className="w-8 h-8 animate-star-halo" />
                 ) : (
-                  <Star className={`w-5 h-5 ${isLit ? 'text-white fill-white/80' : 'text-pink-100'}`} />
+                  <Star className={`w-5 h-5 ${isLit ? 'text-white fill-white/80' : 'text-violet-100'}`} />
                 )}
               </div>
               <span
                 className={`mt-1.5 px-2 py-0.5 rounded-full text-[10px] font-clinical-mono font-bold tracking-wider transition-all ${
                   isSelected
-                    ? 'bg-amber-300 text-pink-950 shadow-sm'
-                    : 'bg-black/35 text-pink-50 border border-white/20'
+                    ? 'bg-amber-300 text-violet-950 shadow-sm'
+                    : 'bg-black/35 text-violet-50 border border-white/20'
                 }`}
               >
                 {star.label}
@@ -220,7 +220,7 @@ const MentorshipConstellation = ({ onNext, partnerName = 'Divya Rani', constella
         })}
 
         {/* Corner Label */}
-        <span className="absolute bottom-3 left-4 text-[9px] font-clinical-mono uppercase tracking-[0.2em] text-pink-200/75">
+        <span className="absolute bottom-3 left-4 text-[9px] font-clinical-mono uppercase tracking-[0.2em] text-violet-200/75">
           North Star Map • {partnerName}
         </span>
       </div>
@@ -242,10 +242,10 @@ const MentorshipConstellation = ({ onNext, partnerName = 'Divya Rani', constella
               <Sparkles className="w-5 h-5" />
             </div>
             <div>
-              <span className="font-clinical-mono text-[10px] uppercase tracking-wider font-bold text-pink-600 block">
+              <span className="font-clinical-mono text-[10px] uppercase tracking-wider font-bold text-violet-600 block">
                 Star #{activeStar.id} • {activeStar.label}
               </span>
-              <p className="font-handwriting-cute text-xl sm:text-2xl text-pink-950 font-semibold leading-snug">
+              <p className="font-handwriting-cute text-xl sm:text-2xl text-violet-950 font-semibold leading-snug">
                 "{activeStar.note}"
               </p>
             </div>
@@ -258,7 +258,7 @@ const MentorshipConstellation = ({ onNext, partnerName = 'Divya Rani', constella
         {!allLit && (
           <button
             onClick={handleLightAll}
-            className="py-3 px-5 rounded-full bg-white/90 hover:bg-white border border-pink-300 text-pink-700 text-xs font-semibold cursor-pointer shadow-sm transition-colors"
+            className="py-3 px-5 rounded-full bg-white/90 hover:bg-white border border-violet-300 text-violet-700 text-xs font-semibold cursor-pointer shadow-sm transition-colors"
           >
             Illuminate All Stars
           </button>
@@ -271,7 +271,7 @@ const MentorshipConstellation = ({ onNext, partnerName = 'Divya Rani', constella
             audio.playTap();
             onNext();
           }}
-          className="py-3.5 px-8 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 hover:from-pink-400 hover:to-rose-400 text-white font-serif-luxury tracking-wide text-sm flex items-center gap-2 shadow-[0_10px_28px_rgba(236,72,153,0.34)] cursor-pointer"
+          className="py-3.5 px-8 rounded-full bg-gradient-to-r from-violet-500 via-purple-500 to-fuchsia-500 hover:from-violet-400 hover:to-purple-400 text-white font-serif-luxury tracking-wide text-sm flex items-center gap-2 shadow-[0_10px_28px_rgba(139,92,246,0.34)] cursor-pointer"
         >
           <span>{constellationData?.buttonText || 'Inspect Vital Signs of Grace'}</span>
           <ArrowRight className="w-4 h-4" />

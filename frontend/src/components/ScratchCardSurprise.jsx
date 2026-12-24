@@ -6,7 +6,7 @@ import { audio } from '../utils/audioEngine';
 import { launchPinkChristmasBurst } from '../utils/celebrationEffects';
 import { MedicalCrossBadge, HollySprig } from './MedicalChristmasIcons';
 
-const ScratchCardSurprise = ({ onNext, partnerName = 'Divya Rani', scratchData }) => {
+const ScratchCardSurprise = ({ onNext, partnerName = 'Shalini Pandey', scratchData }) => {
   const canvasRef = useRef(null);
   const [isScratchedEnough, setIsScratchedEnough] = useState(false);
   const isDrawing = useRef(false);
@@ -32,7 +32,7 @@ const ScratchCardSurprise = ({ onNext, partnerName = 'Divya Rani', scratchData }
 
     // Rose-Gold & Champagne Foil Gradient
     const grad = cctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-    grad.addColorStop(0, '#ec4899');
+    grad.addColorStop(0, '#8b5cf6');
     grad.addColorStop(0.28, '#fde68a');
     grad.addColorStop(0.54, '#f59e0b');
     grad.addColorStop(0.78, '#f9a8d4');
@@ -49,13 +49,13 @@ const ScratchCardSurprise = ({ onNext, partnerName = 'Divya Rani', scratchData }
       cctx.fill();
     }
 
-    cctx.fillStyle = '#4a1030';
+    cctx.fillStyle = '#2e1065';
     cctx.font = 'bold 17px "Playfair Display", serif';
     cctx.textAlign = 'center';
     cctx.fillText('Rx • SCRATCH TO REVEAL', canvas.width / 2, canvas.height / 2 - 8);
 
     cctx.font = '12px "Plus Jakarta Sans", sans-serif';
-    cctx.fillStyle = '#831843';
+    cctx.fillStyle = '#4c1d95';
     cctx.fillText('Swipe or drag across the rose-gold foil', canvas.width / 2, canvas.height / 2 + 18);
 
     return () => ctx.revert();
@@ -110,19 +110,19 @@ const ScratchCardSurprise = ({ onNext, partnerName = 'Divya Rani', scratchData }
       ref={containerRef}
       className="relative min-h-[82vh] w-full flex flex-col items-center justify-center p-4 text-center select-none"
     >
-      <div className="absolute w-[600px] h-[600px] rounded-full bg-radial from-amber-200/30 via-pink-200/25 to-transparent blur-3xl pointer-events-none" />
+      <div className="absolute w-[600px] h-[600px] rounded-full bg-radial from-amber-200/30 via-violet-200/25 to-transparent blur-3xl pointer-events-none" />
 
       {/* Header */}
       <div className="gsap-rx-header relative z-10 flex flex-col items-center mb-5 max-w-lg">
-        <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/88 border border-amber-300 text-pink-700 font-clinical-mono text-[10px] sm:text-xs uppercase tracking-widest font-semibold mb-1.5 shadow-sm">
-          <Stethoscope className="w-3.5 h-3.5 text-pink-500" />
+        <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/88 border border-amber-300 text-violet-700 font-clinical-mono text-[10px] sm:text-xs uppercase tracking-widest font-semibold mb-1.5 shadow-sm">
+          <Stethoscope className="w-3.5 h-3.5 text-violet-500" />
           <span>{scratchData?.badge || 'Official Christmas Prescription'}</span>
         </div>
 
-        <h2 className="text-3xl sm:text-5xl font-serif-luxury text-pink-950 font-semibold leading-tight">
+        <h2 className="text-3xl sm:text-5xl font-serif-luxury text-violet-950 font-semibold leading-tight">
           {scratchData?.title || 'Scratch The Golden Rx Ticket'}
         </h2>
-        <p className="text-xs sm:text-sm text-pink-900/75 font-medium mt-1 max-w-md">
+        <p className="text-xs sm:text-sm text-violet-900/75 font-medium mt-1 max-w-md">
           {isScratchedEnough
             ? 'Prescription verified & signed for a joyful year ahead!'
             : scratchData?.subtitle || `Prepared especially for ${partnerName}`}
@@ -130,11 +130,11 @@ const ScratchCardSurprise = ({ onNext, partnerName = 'Divya Rani', scratchData }
       </div>
 
       {/* Rx Prescription Card Frame */}
-      <div className="gsap-scratch-card relative z-10 w-[330px] sm:w-[430px] h-[250px] sm:h-[260px] rounded-3xl overflow-hidden shadow-[0_22px_50px_rgba(219,39,119,0.2)] border-2 border-amber-300 bg-gradient-to-br from-white via-[#fff5f9] to-[#fce7f3] flex flex-col items-center justify-center p-5">
+      <div className="gsap-scratch-card relative z-10 w-[330px] sm:w-[430px] h-[250px] sm:h-[260px] rounded-3xl overflow-hidden shadow-[0_22px_50px_rgba(109,40,217,0.2)] border-2 border-amber-300 bg-gradient-to-br from-white via-[#f8f4ff] to-[#ede9fe] flex flex-col items-center justify-center p-5">
         <HollySprig className="w-11 h-6 absolute top-2.5 right-3 pointer-events-none z-10" />
         <div className="absolute top-3 left-3 flex items-center gap-1.5 z-10">
           <MedicalCrossBadge size={24} />
-          <span className="font-serif-luxury font-bold text-lg text-pink-600 leading-none">Rx</span>
+          <span className="font-serif-luxury font-bold text-lg text-violet-600 leading-none">Rx</span>
         </div>
 
         {/* UNDERNEATH REVEALED PRESCRIPTION */}
@@ -143,13 +143,13 @@ const ScratchCardSurprise = ({ onNext, partnerName = 'Divya Rani', scratchData }
             <Pill className="w-3 h-3" />
             <span>{scratchData?.couponTag}</span>
           </span>
-          <h3 className="font-serif-luxury text-xl sm:text-2xl text-pink-950 font-bold mt-2">
+          <h3 className="font-serif-luxury text-xl sm:text-2xl text-violet-950 font-bold mt-2">
             {scratchData?.couponTitle}
           </h3>
-          <p className="font-handwriting-cute text-xl sm:text-2xl text-pink-900 font-semibold mt-1 leading-snug">
+          <p className="font-handwriting-cute text-xl sm:text-2xl text-violet-900 font-semibold mt-1 leading-snug">
             {scratchData?.couponMessage}
           </p>
-          <span className="mt-2 text-[11px] font-serif-luxury italic text-pink-600 font-semibold">
+          <span className="mt-2 text-[11px] font-serif-luxury italic text-violet-600 font-semibold">
             {scratchData?.couponFooter}
           </span>
         </div>
@@ -186,7 +186,7 @@ const ScratchCardSurprise = ({ onNext, partnerName = 'Divya Rani', scratchData }
       {!isScratchedEnough ? (
         <button
           onClick={revealPrize}
-          className="relative z-10 text-xs text-pink-700/80 hover:text-pink-950 underline underline-offset-4 mt-3 cursor-pointer font-medium transition-colors"
+          className="relative z-10 text-xs text-violet-700/80 hover:text-violet-950 underline underline-offset-4 mt-3 cursor-pointer font-medium transition-colors"
         >
           Reveal prescription instantly
         </button>
@@ -209,7 +209,7 @@ const ScratchCardSurprise = ({ onNext, partnerName = 'Divya Rani', scratchData }
           audio.playTap();
           onNext();
         }}
-        className="relative z-10 mt-5 py-3.5 px-8 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 hover:from-pink-400 hover:to-rose-400 text-white font-serif-luxury tracking-wide text-sm flex items-center gap-2 shadow-[0_10px_28px_rgba(236,72,153,0.34)] cursor-pointer"
+        className="relative z-10 mt-5 py-3.5 px-8 rounded-full bg-gradient-to-r from-violet-500 via-purple-500 to-fuchsia-500 hover:from-violet-400 hover:to-purple-400 text-white font-serif-luxury tracking-wide text-sm flex items-center gap-2 shadow-[0_10px_28px_rgba(139,92,246,0.34)] cursor-pointer"
       >
         <span>{scratchData?.buttonNext || 'Open Gratitude & Blessing Letter'}</span>
         <ArrowRight className="w-4 h-4" />

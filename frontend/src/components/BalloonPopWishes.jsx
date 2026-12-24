@@ -7,7 +7,7 @@ import { launchMiniSparkle, launchPinkChristmasBurst } from '../utils/celebratio
 import { createBalloon3D } from '../utils/customThreeModels';
 import ThreeStage from './ThreeStage';
 
-const BalloonPopWishes = ({ onNext, partnerName = 'Divya Rani', balloonWishes = [] }) => {
+const BalloonPopWishes = ({ onNext, partnerName = 'Shalini Pandey', balloonWishes = [] }) => {
   const [revealedIds, setRevealedIds] = useState(new Set());
   const [revealedList, setRevealedList] = useState([]);
   const [activeWish, setActiveWish] = useState(null);
@@ -128,20 +128,20 @@ const BalloonPopWishes = ({ onNext, partnerName = 'Divya Rani', balloonWishes = 
 
   return (
     <div className="relative min-h-[82vh] w-full flex flex-col items-center justify-center p-4 text-center select-none overflow-hidden">
-      <div className="absolute w-[600px] h-[600px] rounded-full bg-radial from-pink-300/25 via-amber-100/20 to-transparent blur-3xl pointer-events-none" />
+      <div className="absolute w-[600px] h-[600px] rounded-full bg-radial from-violet-300/25 via-amber-100/20 to-transparent blur-3xl pointer-events-none" />
 
       {/* Header */}
       <div className="relative z-10 flex flex-col items-center mb-2 max-w-xl">
-        <span className="font-clinical-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] text-pink-700 font-bold mb-1">
+        <span className="font-clinical-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] text-violet-700 font-bold mb-1">
           3D Interactive Holiday Balloons
         </span>
-        <h2 className="text-3xl sm:text-5xl font-serif-luxury text-pink-950 font-semibold leading-tight">
+        <h2 className="text-3xl sm:text-5xl font-serif-luxury text-violet-950 font-semibold leading-tight">
           6 Blessings for My Guide
         </h2>
-        <p className="text-xs sm:text-sm text-pink-900/75 font-medium mt-1 max-w-md">
+        <p className="text-xs sm:text-sm text-violet-900/75 font-medium mt-1 max-w-md">
           Tap directly on any 3D glossy balloon (or pill below) — odd balloons fly skyward, even balloons burst with glitter!
         </p>
-        <div className="mt-2 text-xs font-clinical-mono text-pink-700 font-bold bg-white/88 border border-pink-300 px-3.5 py-0.5 rounded-full shadow-sm">
+        <div className="mt-2 text-xs font-clinical-mono text-violet-700 font-bold bg-white/88 border border-violet-300 px-3.5 py-0.5 rounded-full shadow-sm">
           Released: {revealedIds.size} / {balloonWishes.length}
         </div>
       </div>
@@ -172,7 +172,7 @@ const BalloonPopWishes = ({ onNext, partnerName = 'Divya Rani', balloonWishes = 
               onClick={(e) => releaseBalloon(b, e.clientX, e.clientY)}
               className={`px-3 py-1 rounded-full text-xs font-semibold border cursor-pointer transition-all ${
                 done
-                  ? 'bg-white border-pink-300 text-pink-800'
+                  ? 'bg-white border-violet-300 text-violet-800'
                   : 'text-white border-white shadow-sm'
               }`}
               style={!done ? { backgroundColor: b.color } : undefined}
@@ -201,10 +201,10 @@ const BalloonPopWishes = ({ onNext, partnerName = 'Divya Rani', balloonWishes = 
                 <HeartPulse className="w-5 h-5" />
               </div>
               <div>
-                <span className="text-[10px] uppercase tracking-wider font-clinical-mono text-pink-600 font-bold block">
+                <span className="text-[10px] uppercase tracking-wider font-clinical-mono text-violet-600 font-bold block">
                   Blessing #{activeWish.id} • {activeWish.label || partnerName}
                 </span>
-                <p className="font-handwriting-cute text-xl sm:text-2xl text-pink-950 font-semibold leading-snug">
+                <p className="font-handwriting-cute text-xl sm:text-2xl text-violet-950 font-semibold leading-snug">
                   &ldquo;{activeWish.message}&rdquo;
                 </p>
               </div>
@@ -216,8 +216,8 @@ const BalloonPopWishes = ({ onNext, partnerName = 'Divya Rani', balloonWishes = 
       {/* Collected List */}
       {revealedList.length > 0 && (
         <div className="relative z-10 w-full max-w-2xl my-2 glass-blush rounded-3xl p-4 sm:p-5 text-left">
-          <div className="flex items-center gap-2 mb-2 text-pink-950 font-serif-luxury font-bold">
-            <ScrollText className="w-4 h-4 text-pink-600" />
+          <div className="flex items-center gap-2 mb-2 text-violet-950 font-serif-luxury font-bold">
+            <ScrollText className="w-4 h-4 text-violet-600" />
             <span>Collected Wishes ({revealedList.length}/{balloonWishes.length})</span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -225,9 +225,9 @@ const BalloonPopWishes = ({ onNext, partnerName = 'Divya Rani', balloonWishes = 
               <div
                 key={b.id}
                 onClick={() => setActiveWish(b)}
-                className="p-2.5 rounded-xl bg-white border border-pink-200 text-xs text-pink-950 cursor-pointer hover:border-pink-400"
+                className="p-2.5 rounded-xl bg-white border border-violet-200 text-xs text-violet-950 cursor-pointer hover:border-violet-400"
               >
-                <strong className="font-clinical-mono text-pink-600">#{b.id} {b.label}:</strong> {b.message}
+                <strong className="font-clinical-mono text-violet-600">#{b.id} {b.label}:</strong> {b.message}
               </div>
             ))}
           </div>
@@ -244,7 +244,7 @@ const BalloonPopWishes = ({ onNext, partnerName = 'Divya Rani', balloonWishes = 
               audio.playTap();
               onNext();
             }}
-            className="py-3.5 px-8 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 hover:from-pink-400 hover:to-rose-400 text-white font-serif-luxury tracking-wide text-sm flex items-center gap-2 shadow-[0_10px_28px_rgba(236,72,153,0.34)] cursor-pointer"
+            className="py-3.5 px-8 rounded-full bg-gradient-to-r from-violet-500 via-purple-500 to-fuchsia-500 hover:from-violet-400 hover:to-purple-400 text-white font-serif-luxury tracking-wide text-sm flex items-center gap-2 shadow-[0_10px_28px_rgba(139,92,246,0.34)] cursor-pointer"
           >
             <span>Flip 8 Advent Blessings</span>
             <ArrowRight className="w-4 h-4" />
@@ -252,7 +252,7 @@ const BalloonPopWishes = ({ onNext, partnerName = 'Divya Rani', balloonWishes = 
         ) : (
           <button
             onClick={handleReleaseAll}
-            className="py-2.5 px-5 rounded-full bg-white/90 hover:bg-white text-xs text-pink-700 font-semibold border border-pink-300 shadow-sm cursor-pointer"
+            className="py-2.5 px-5 rounded-full bg-white/90 hover:bg-white text-xs text-violet-700 font-semibold border border-violet-300 shadow-sm cursor-pointer"
           >
             Release all 3D balloons at once
           </button>

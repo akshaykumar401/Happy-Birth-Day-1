@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { getPerfConfig } from '../utils/deviceTier';
 
 const FAIRY_BULBS = Array.from({ length: 16 }, (_, i) => {
-  const palette = ['#fbbf24', '#f472b6', '#ffffff', '#fda4af', '#fde68a', '#34d399'];
+  const palette = ['#fbbf24', '#a78bfa', '#ffffff', '#f472b6', '#c4b5fd', '#34d399'];
   const t = i / 15;
   const sag = Math.sin(t * Math.PI) * 26;
   return {
@@ -28,7 +28,7 @@ const BackgroundAmbiance = ({ liteMode = false }) => {
       size: Math.random() * 2.8 + 1.4,
       duration: Math.random() * 3 + 2.2,
       delay: Math.random() * 4,
-      color: i % 3 === 0 ? '#f59e0b' : i % 3 === 1 ? '#f472b6' : '#ffffff',
+      color: i % 3 === 0 ? '#f59e0b' : i % 3 === 1 ? '#a78bfa' : '#ffffff',
     }))
   );
 
@@ -128,7 +128,7 @@ const BackgroundAmbiance = ({ liteMode = false }) => {
             ctx.translate(f.x, f.y);
             ctx.rotate(f.rot);
             ctx.globalAlpha = f.alpha * 0.55;
-            ctx.fillStyle = '#f472b6';
+            ctx.fillStyle = '#c4b5fd';
             ctx.beginPath();
             ctx.ellipse(0, 0, f.r * 1.5, f.r * 0.9, 0, 0, Math.PI * 2);
             ctx.fill();
@@ -178,7 +178,7 @@ const BackgroundAmbiance = ({ liteMode = false }) => {
 
     const addTrail = (x, y) => {
       if (perf.maxTrailSparkles <= 0) return;
-      const colors = ['#ec4899', '#f9a8d4', '#fbbf24', '#ffffff', '#10b981'];
+      const colors = ['#8b5cf6', '#c4b5fd', '#fbbf24', '#f472b6', '#ffffff', '#10b981'];
       sparklesRef.current.push({
         x: x + (Math.random() * 12 - 6),
         y: y + (Math.random() * 12 - 6),
@@ -213,27 +213,27 @@ const BackgroundAmbiance = ({ liteMode = false }) => {
 
   return (
     <div ref={containerRef} className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-      {/* Lush Blush-Pearl Winter Base Gradient */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#fff8fc] via-[#fde8f2] to-[#f6cfe3]" />
-      <div className="absolute inset-0 bg-medical-frost opacity-70" />
+      {/* Lush Lavender-Pearl Winter Base Gradient */}
+      <div className="absolute inset-0 bg-gradient-to-br from-[#fcfaff] via-[#f0e7ff] to-[#e2d1fb]" />
+      <div className="absolute inset-0 bg-medical-frost opacity-75" />
 
-      {/* Zero-Blur Radial Gradient Halos (10× faster than CSS blur-[140px] on mobile GPUs!) */}
+      {/* Zero-Blur Radial Gradient Halos (silky-smooth on low-end GPUs) */}
       <div
         className="gsap-orb-pink absolute -top-40 -left-40 w-[680px] h-[680px] rounded-full will-change-transform"
         style={{
-          background: 'radial-gradient(circle, rgba(244,114,182,0.3) 0%, rgba(251,207,232,0.14) 45%, transparent 72%)',
+          background: 'radial-gradient(circle, rgba(167,139,250,0.34) 0%, rgba(221,214,254,0.16) 45%, transparent 72%)',
         }}
       />
       <div
         className="gsap-orb-gold absolute -bottom-40 -right-40 w-[700px] h-[700px] rounded-full will-change-transform"
         style={{
-          background: 'radial-gradient(circle, rgba(251,191,36,0.24) 0%, rgba(249,168,212,0.12) 48%, transparent 74%)',
+          background: 'radial-gradient(circle, rgba(244,114,182,0.18) 0%, rgba(251,191,36,0.16) 46%, transparent 74%)',
         }}
       />
       <div
         className="absolute top-1/4 right-1/4 w-[480px] h-[480px] rounded-full"
         style={{
-          background: 'radial-gradient(circle, rgba(52,211,153,0.14) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(52,211,153,0.12) 0%, transparent 70%)',
         }}
       />
 
@@ -278,10 +278,10 @@ const BackgroundAmbiance = ({ liteMode = false }) => {
         ))}
 
       {/* Decorative Corner Frost Filigree */}
-      <div className="hidden lg:block fixed bottom-6 left-6 text-pink-300/45 text-5xl font-serif-luxury select-none pointer-events-none">
+      <div className="hidden lg:block fixed bottom-6 left-6 text-violet-300/55 text-5xl font-serif-luxury select-none pointer-events-none">
         ❄
       </div>
-      <div className="hidden lg:block fixed bottom-6 right-6 text-amber-300/45 text-5xl font-serif-luxury select-none pointer-events-none">
+      <div className="hidden lg:block fixed bottom-6 right-6 text-amber-300/50 text-5xl font-serif-luxury select-none pointer-events-none">
         ✦
       </div>
 

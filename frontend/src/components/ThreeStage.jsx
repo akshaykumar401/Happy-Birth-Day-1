@@ -108,8 +108,8 @@ const ThreeStage = ({
     controls.autoRotateSpeed = autoRotateSpeed;
     controls.update();
 
-    // Rich Studio Blush-Gold Lighting Rig (looks crisp even without PMREM on low-end!)
-    scene.add(new THREE.HemisphereLight(0xfff0f7, 0x6b1a46, perf.enableEnvMap ? 0.95 : 1.4));
+    // Rich Studio Lavender-Gold Lighting Rig
+    scene.add(new THREE.HemisphereLight(0xf5f0ff, 0x3b1f6e, perf.enableEnvMap ? 0.95 : 1.4));
 
     const key = new THREE.DirectionalLight(0xfff7ea, perf.enableEnvMap ? 2.25 : 2.6);
     key.position.set(4, 7, 5);
@@ -120,9 +120,9 @@ const ThreeStage = ({
     }
     scene.add(key);
 
-    const pinkFill = new THREE.PointLight(0xf472b6, perf.enableEnvMap ? 9 : 13, 15, 1.3);
-    pinkFill.position.set(-3.8, 2.4, 2.8);
-    scene.add(pinkFill);
+    const lavFill = new THREE.PointLight(0xa78bfa, perf.enableEnvMap ? 10 : 14, 15, 1.3);
+    lavFill.position.set(-3.8, 2.4, 2.8);
+    scene.add(lavFill);
 
     const goldRim = new THREE.PointLight(0xfbbf24, perf.enableEnvMap ? 8 : 11, 15, 1.3);
     goldRim.position.set(3.5, 2.8, -3);
@@ -211,8 +211,8 @@ const ThreeStage = ({
 
   if (webglError) {
     return (
-      <div className={`flex flex-col items-center justify-center rounded-3xl bg-pink-100/70 border border-pink-300 text-pink-700 p-4 ${className}`}>
-        <Snowflake className="w-8 h-8 mb-1 text-pink-500" />
+      <div className={`flex flex-col items-center justify-center rounded-3xl bg-violet-100/70 border border-violet-300 text-violet-700 p-4 ${className}`}>
+        <Snowflake className="w-8 h-8 mb-1 text-violet-500" />
         <span className="text-xs font-semibold">3D preview requires WebGL</span>
       </div>
     );
