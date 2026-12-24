@@ -1,192 +1,131 @@
-import { useState, useRef, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import gsap from 'gsap';
+import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   Play,
   Pause,
-  Volume2,
-  VolumeX,
   ChevronLeft,
   ChevronRight,
+  Users,
   Sparkles,
-  Smartphone,
-  Film,
   ArrowRight,
   Snowflake,
 } from 'lucide-react';
 import { audio } from '../utils/audioEngine';
 import { launchMiniSparkle } from '../utils/celebrationEffects';
+import { HollySprig } from './MedicalChristmasIcons';
 
-const VideoReelMoments = ({ onNext, partnerName = 'Divya Rani', videosData = [] }) => {
-  const [moments] = useState(videosData);
+/**
+ * 3D Photo-Story Gallery Showcase (Act 1: Didi's Portraits → Act 2: With Didi)
+ * Pure GPU-accelerated 3D curved perspective carousel for silky 60fps even on low-end devices.
+ */
+const VideoReelMoments = ({
+  onNext,
+  partnerName = 'Divya Didi',
+  soloPhotos = [],
+  togetherPhotos = [],
+  showcaseData,
+}) => {
+  const [act, setAct] = useState('solo'); // 'solo' | 'together'
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [isMuted, setIsMuted] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [aspectMode, setAspectMode] = useState('reel');
-  const [floatingSparkles, setFloatingSparkles] = useState([]);
+  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+  const [isCompact, setIsCompact] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 640 : false
+  );
 
-  const containerRef = useRef(null);
-  const stageCardRef = useRef(null);
-  const videoRef = useRef(null);
-  const sparkIdRef = useRef(0);
-
-  const current = moments[currentIndex] || moments[0] || {};
-  const isVideo = current.img?.endsWith('.mp4') || current.img?.includes('.mp4');
+  const slides = act === 'solo' ? soloPhotos : togetherPhotos;
+  const safeIdx = slides.length > 0 ? Math.min(currentIndex, slides.length - 1) : 0;
+  const current = slides[safeIdx] || null;
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        '.gsap-cinema-header',
-        { y: -16, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out', clearProps: 'all' }
-      );
-      gsap.fromTo(
-        '.gsap-cinema-stage',
-        { scale: 0.92, opacity: 0, y: 22 },
-        { scale: 1, opacity: 1, y: 0, duration: 0.7, ease: 'back.out(1.4)', clearProps: 'all', delay: 0.08 }
-      );
-    }, containerRef);
-
-    return () => ctx.revert();
+    const onResize = () => setIsCompact(window.innerWidth < 640);
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => window.removeEventListener('resize', onResize);
   }, []);
 
   useEffect(() => {
-    const vid = videoRef.current;
-    if (vid) {
-      vid.currentTime = 0;
-      vid.play().catch(() => {
-        vid.muted = true;
-        setIsMuted(true);
-        vid.play().catch(() => {});
+    if (!isAutoPlaying || slides.length <= 1) return;
+    const timer = setInterval(() => {
+      setCurrentIndex((prev) => {
+        if (prev + 1 >= slides.length) {
+          if (act === 'solo' && togetherPhotos.length > 0) {
+            setAct('together');
+            return 0;
+          }
+          return 0;
+        }
+        return prev + 1;
       });
-    }
-  }, [currentIndex]);
+    }, 4200);
+    return () => clearInterval(timer);
+  }, [isAutoPlaying, slides.length, act, togetherPhotos.length]);
 
-  const handleSelectMoment = (idx) => {
+  const handleSwitchAct = (nextAct) => {
     audio.playTap();
-    if (idx === currentIndex) return;
-    setProgress(0);
-    setIsPlaying(true);
-    setCurrentIndex(idx);
-    if (stageCardRef.current) {
-      gsap.fromTo(
-        stageCardRef.current,
-        { opacity: 0.72, scale: 0.97 },
-        { opacity: 1, scale: 1, duration: 0.4, ease: 'power2.out', clearProps: 'all' }
-      );
-    }
+    setAct(nextAct);
+    setCurrentIndex(0);
   };
 
-  const handleNext = () => handleSelectMoment((currentIndex + 1) % moments.length);
-  const handlePrev = () => handleSelectMoment((currentIndex - 1 + moments.length) % moments.length);
-
-  const togglePlayPause = () => {
+  const handleNext = () => {
+    if (!slides.length) return;
     audio.playTap();
-    if (!videoRef.current) return;
-    if (videoRef.current.paused) {
-      videoRef.current.play();
-      setIsPlaying(true);
-    } else {
-      videoRef.current.pause();
-      setIsPlaying(false);
-    }
+    setCurrentIndex((i) => (i + 1) % slides.length);
   };
 
-  const toggleMute = (e) => {
-    e?.stopPropagation();
+  const handlePrev = () => {
+    if (!slides.length) return;
     audio.playTap();
-    if (!videoRef.current) return;
-    const nextMuted = !isMuted;
-    videoRef.current.muted = nextMuted;
-    setIsMuted(nextMuted);
-    if (!nextMuted) audio.pause();
+    setCurrentIndex((i) => (i - 1 + slides.length) % slides.length);
   };
 
-  const handleTimeUpdate = () => {
-    if (videoRef.current?.duration) {
-      setProgress((videoRef.current.currentTime / videoRef.current.duration) * 100);
-    }
-  };
-
-  const handleSeek = (e) => {
+  const handleStagePointerMove = (e) => {
+    if (e.pointerType === 'touch') return;
     const rect = e.currentTarget.getBoundingClientRect();
-    const pct = (e.clientX - rect.left) / rect.width;
-    if (videoRef.current?.duration) {
-      videoRef.current.currentTime = pct * videoRef.current.duration;
-      setProgress(pct * 100);
-    }
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({ rx: -ny * 10, ry: nx * 12 });
   };
 
-  const handleSendBlessing = (e) => {
-    audio.playTap();
-    sparkIdRef.current += 1;
-    const id = sparkIdRef.current;
-    const symbols = ['❄', '✨', '💗', '⭐', '🌟'];
-    const rect = containerRef.current?.getBoundingClientRect();
-    const x = rect ? e.clientX - rect.left : window.innerWidth / 2;
-    const y = rect ? e.clientY - rect.top : 240;
-
-    setFloatingSparkles((prev) => [...prev.slice(-6), { id, x, y, symbol: symbols[id % symbols.length] }]);
-    setTimeout(() => {
-      setFloatingSparkles((prev) => prev.filter((item) => item.id !== id));
-    }, 1400);
-
-    launchMiniSparkle(e.clientX / window.innerWidth, e.clientY / window.innerHeight);
-  };
+  const resetTilt = () => setTilt({ rx: 0, ry: 0 });
 
   return (
-    <div
-      ref={containerRef}
-      className="relative min-h-[82vh] w-full flex flex-col items-center justify-center p-3 sm:p-6 text-center select-none overflow-hidden"
-    >
-      <div className="absolute w-[640px] h-[640px] rounded-full bg-radial from-pink-300/25 via-amber-100/15 to-transparent blur-3xl pointer-events-none" />
-
-      {floatingSparkles.map((s) => (
-        <span
-          key={s.id}
-          className="absolute z-50 pointer-events-none text-3xl floating-petal"
-          style={{ left: s.x, top: s.y }}
-        >
-          {s.symbol}
-        </span>
-      ))}
-
+    <div className="relative min-h-[82vh] w-full flex flex-col items-center justify-center p-3 sm:p-6 text-center select-none overflow-hidden">
       {/* Header */}
-      <div className="gsap-cinema-header relative z-10 flex flex-col items-center mb-3 max-w-lg px-2">
-        <span className="font-clinical-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] text-pink-700 font-bold mb-1">
-          Living Keepsakes • {moments.length} Winter Chapters
+      <div className="relative z-10 flex flex-col items-center mb-3 max-w-xl px-2">
+        <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/88 border border-pink-300 text-pink-700 font-clinical-mono text-[10px] sm:text-xs uppercase tracking-[0.18em] font-bold mb-1.5 shadow-xs">
+          <Snowflake className="w-3.5 h-3.5 text-sky-400" />
+          <span>{showcaseData?.badge || '3D Story Gallery • Photos First, Then Together'}</span>
         </span>
         <h2 className="text-3xl sm:text-5xl font-serif-luxury text-pink-950 font-semibold leading-tight">
-          Moments in Motion
+          {showcaseData?.title || 'Moments of Grace & Gratitude'}
         </h2>
         <p className="text-xs sm:text-sm text-pink-900/75 font-medium mt-1 max-w-md">
-          Dedicated with gratitude and Christmas blessings to <strong className="text-pink-700">{partnerName}</strong>:
+          {showcaseData?.subtitle}
         </p>
 
-        {/* Aspect Toggle with Framer Motion layoutId */}
-        <div className="relative flex items-center gap-1 mt-2.5 bg-white/90 border border-pink-300 p-1 rounded-full shadow-xs">
+        {/* Act 1 / Act 2 Switcher */}
+        <div className="relative flex items-center gap-1 mt-3 bg-white/90 border border-pink-300 p-1 rounded-full shadow-xs">
           {[
-            { id: 'reel', label: 'Reel', Icon: Smartphone },
-            { id: 'cinema', label: 'Cinema', Icon: Film },
+            { id: 'solo', label: showcaseData?.soloLabel || "Act 1 • Didi's Portraits" },
+            { id: 'together', label: `${showcaseData?.togetherLabel || 'Act 2 • With Didi'} (${togetherPhotos.length})`, Icon: Users },
           ].map(({ id, label, Icon }) => {
-            const active = aspectMode === id;
+            const active = act === id;
             return (
               <button
                 key={id}
-                onClick={() => setAspectMode(id)}
+                onClick={() => handleSwitchAct(id)}
                 className={`relative px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
                   active ? 'text-white' : 'text-pink-700 hover:text-pink-950'
                 }`}
               >
                 {active && (
                   <motion.span
-                    layoutId="videoModePill"
+                    layoutId="storyActPill"
                     transition={{ type: 'spring', stiffness: 360, damping: 28 }}
                     className="absolute inset-0 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 shadow-xs"
                   />
                 )}
-                <Icon className="w-3.5 h-3.5 relative z-10" />
+                {Icon && <Icon className="w-3.5 h-3.5 relative z-10" />}
                 <span className="relative z-10">{label}</span>
               </button>
             );
@@ -194,186 +133,213 @@ const VideoReelMoments = ({ onNext, partnerName = 'Divya Rani', videosData = [] 
         </div>
       </div>
 
-      {/* Video Stage */}
-      <div ref={stageCardRef} className="gsap-cinema-stage relative z-10 w-full flex flex-col items-center my-1">
+      {/* Main 3D Curved Carousel Stage */}
+      {act === 'together' && togetherPhotos.length === 0 ? (
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="relative z-10 w-full max-w-md min-h-[360px] rounded-[2rem] parchment-sheet border-2 border-pink-200 p-7 flex flex-col items-center justify-center my-4"
+        >
+          <HollySprig className="w-12 h-7 mb-2" />
+          <Users className="w-10 h-10 text-pink-500 mb-3" />
+          <h3 className="font-serif-luxury text-2xl font-bold text-pink-950">
+            Memories With {partnerName}
+          </h3>
+          <p className="font-handwriting-cute text-xl sm:text-2xl text-pink-900/90 mt-2 leading-relaxed">
+            &ldquo;Always grateful for your calm guidance, kindness, and the positive role you play in my life.&rdquo;
+          </p>
+        </motion.div>
+      ) : current ? (
         <div
-          className={`relative w-full rounded-3xl overflow-hidden shadow-[0_24px_55px_rgba(219,39,119,0.22)] border-2 border-pink-300 bg-black transition-all duration-300 ${
-            aspectMode === 'reel'
-              ? 'max-w-[340px] sm:max-w-[380px] aspect-[9/16] min-h-[480px] max-h-[72vh]'
-              : 'max-w-2xl aspect-[16/10] sm:aspect-video min-h-[300px]'
-          }`}
+          onPointerMove={handleStagePointerMove}
+          onPointerLeave={resetTilt}
+          className="relative z-10 w-full max-w-5xl flex flex-col items-center my-2"
         >
-          <div className="absolute inset-0 overflow-hidden cursor-pointer" onClick={togglePlayPause}>
-            {isVideo ? (
-              <>
-                <video
-                  src={current.img}
-                  className="absolute inset-0 w-full h-full object-cover blur-2xl opacity-40 scale-110 pointer-events-none"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  preload="metadata"
-                />
-                <video
-                  ref={videoRef}
-                  key={current.img}
-                  src={current.img}
-                  className="relative z-10 w-full h-full object-contain"
-                  autoPlay
-                  loop
-                  playsInline
-                  preload="metadata"
-                  muted={isMuted}
-                  onTimeUpdate={handleTimeUpdate}
-                  onEnded={handleNext}
-                  onPlay={() => setIsPlaying(true)}
-                  onPause={() => setIsPlaying(false)}
-                />
-              </>
-            ) : (
-              <img src={current.img} alt={current.title} className="w-full h-full object-cover animate-ken-burns" />
-            )}
-
-            <div className="absolute inset-0 bg-gradient-to-t from-black/88 via-black/15 to-black/48 pointer-events-none z-10" />
-
-            {!isPlaying && (
-              <div className="absolute inset-0 z-30 flex items-center justify-center bg-black/35 pointer-events-none">
-                <div className="w-16 h-16 rounded-full bg-pink-500/85 backdrop-blur-md text-white flex items-center justify-center shadow-xl">
-                  <Play className="w-7 h-7 ml-1" />
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* Top Bar */}
-          <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-30 pointer-events-auto">
-            <div className="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-white text-[11px] font-clinical-mono uppercase tracking-wider border border-white/20 flex items-center gap-1.5">
-              <Snowflake className="w-3 h-3 text-sky-300" />
-              <span className="font-bold">{current.tag}</span>
-              <span className="text-pink-300">
-                #{currentIndex + 1}/{moments.length}
-              </span>
-            </div>
-
-            <div className="flex items-center gap-1.5">
-              {isVideo && (
-                <button
-                  onClick={toggleMute}
-                  className={`px-2.5 py-1 rounded-full backdrop-blur-md text-[11px] font-clinical-mono flex items-center gap-1 border cursor-pointer transition-all ${
-                    isMuted
-                      ? 'bg-black/60 text-white/90 border-white/25 hover:bg-black/80'
-                      : 'bg-pink-500/90 text-white border-pink-300 shadow-[0_0_12px_rgba(236,72,153,0.6)]'
-                  }`}
-                >
-                  {isMuted ? <VolumeX className="w-3.5 h-3.5 text-pink-300" /> : <Volume2 className="w-3.5 h-3.5 text-amber-200" />}
-                  <span>{isMuted ? 'Muted' : 'ON'}</span>
-                </button>
-              )}
-
-              <button
-                onClick={togglePlayPause}
-                className="w-8 h-8 rounded-full bg-black/60 backdrop-blur-md text-white flex items-center justify-center border border-white/20 hover:bg-black/80 cursor-pointer"
-              >
-                {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 ml-0.5" />}
-              </button>
-
-              <button
-                onClick={handleSendBlessing}
-                className="w-8 h-8 rounded-full bg-pink-500 hover:bg-pink-600 text-white flex items-center justify-center shadow-md cursor-pointer border border-white/30"
-                title="Send Christmas Sparkle"
-              >
-                <Sparkles className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </div>
-
-          {/* Nav Arrows */}
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              handlePrev();
-            }}
-            className="absolute left-2 top-1/2 -translate-y-1/2 z-30 w-8 h-8 rounded-full bg-black/45 hover:bg-black/75 text-white flex items-center justify-center cursor-pointer border border-white/15"
-          >
-            <ChevronLeft className="w-4 h-4" />
-          </button>
-
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              handleNext();
-            }}
-            className="absolute right-2 top-1/2 -translate-y-1/2 z-30 w-8 h-8 rounded-full bg-black/45 hover:bg-black/75 text-white flex items-center justify-center cursor-pointer border border-white/15"
-          >
-            <ChevronRight className="w-4 h-4" />
-          </button>
-
-          {/* Bottom Quote */}
-          <div className="absolute bottom-4 left-3 right-3 sm:left-4 sm:right-4 z-20 text-left text-white pointer-events-none">
-            <h3 className="font-serif-luxury text-lg sm:text-xl font-bold drop-shadow-md leading-tight">
-              {current.title}
-            </h3>
-            <p className="font-handwriting-cute text-xl sm:text-2xl text-pink-200 drop-shadow-md leading-snug mt-0.5 line-clamp-2">
-              "{current.quote}"
-            </p>
-            <p className="text-[10px] sm:text-xs text-white/80 font-clinical-mono tracking-wide mt-0.5 line-clamp-1">
-              {current.caption}
-            </p>
-          </div>
-
-          {/* Progress Scrubber */}
+          {/* 3D Perspective Ring */}
           <div
-            onClick={handleSeek}
-            className="absolute bottom-0 left-0 right-0 h-1.5 bg-white/25 hover:h-2.5 transition-all cursor-pointer z-30"
+            className="relative w-full h-[390px] sm:h-[455px] flex items-center justify-center"
+            style={{ perspective: '1300px' }}
           >
-            <div
-              className="h-full bg-gradient-to-r from-pink-500 via-amber-300 to-emerald-400 relative"
-              style={{ width: `${progress}%` }}
+            <motion.div
+              animate={{ rotateX: tilt.rx, rotateY: tilt.ry }}
+              transition={{ type: 'spring', stiffness: 150, damping: 22 }}
+              className="relative w-full h-full flex items-center justify-center"
+              style={{ transformStyle: 'preserve-3d' }}
             >
-              <div className="absolute right-0 top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-white shadow" />
-            </div>
-          </div>
-        </div>
+              {slides.map((item, idx) => {
+                let offset = idx - safeIdx;
+                const half = Math.floor(slides.length / 2);
+                if (slides.length > 3) {
+                  if (offset > half) offset -= slides.length;
+                  if (offset < -half) offset += slides.length;
+                }
+                const abs = Math.abs(offset);
+                if (abs > 2) return null;
 
-        {/* Selector Ribbon */}
-        <div className="w-full max-w-xl mt-4 px-2">
-          <div className="flex items-center justify-center gap-2 sm:gap-2.5 flex-wrap">
-            {moments.map((m, idx) => (
-              <motion.button
-                key={m.id || idx}
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.94 }}
-                onClick={() => handleSelectMoment(idx)}
-                className={`px-3.5 py-2 rounded-2xl cursor-pointer transition-all flex flex-col items-center border-2 min-w-[68px] ${
-                  currentIndex === idx
-                    ? 'bg-white border-pink-500 shadow-[0_6px_18px_rgba(236,72,153,0.28)] ring-2 ring-pink-200'
-                    : 'bg-white/82 hover:bg-white border-pink-200 opacity-75 hover:opacity-100'
-                }`}
-              >
-                <span className="text-[10px] font-clinical-mono font-bold text-pink-950">#{idx + 1}</span>
-                <span className="text-[10px] font-serif-luxury text-pink-700 font-semibold whitespace-nowrap">
-                  {m.tag}
-                </span>
-              </motion.button>
-            ))}
-          </div>
-        </div>
+                const isCenter = offset === 0;
+                const spacing = isCompact ? 105 : 210;
+                const zDepth = isCenter ? 60 : abs === 1 ? -110 : -240;
+                const angleY = offset * -34;
 
-        {/* Continue to Finale */}
-        <motion.button
-          whileHover={{ scale: 1.05, y: -2 }}
-          whileTap={{ scale: 0.95 }}
-          onClick={() => {
-            audio.playTap();
-            onNext();
-          }}
-          className="mt-6 py-3.5 px-8 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 hover:from-pink-400 hover:to-rose-400 text-white font-serif-luxury tracking-wide text-sm flex items-center gap-2 shadow-[0_10px_28px_rgba(236,72,153,0.34)] cursor-pointer"
-        >
-          <span>Grand Christmas & Birthday Finale</span>
-          <ArrowRight className="w-4 h-4" />
-        </motion.button>
-      </div>
+                return (
+                  <motion.div
+                    key={item.id}
+                    initial={false}
+                    animate={{
+                      x: offset * spacing,
+                      z: zDepth,
+                      rotateY: angleY,
+                      scale: isCenter ? 1 : abs === 1 ? 0.8 : 0.64,
+                      opacity: isCenter ? 1 : abs === 1 ? 0.72 : 0.34,
+                    }}
+                    transition={{ type: 'spring', stiffness: 210, damping: 26 }}
+                    onClick={() => {
+                      if (!isCenter) {
+                        audio.playTap();
+                        setCurrentIndex(idx);
+                      } else {
+                        setIsAutoPlaying((p) => !p);
+                      }
+                    }}
+                    data-cursor={isCenter ? (isAutoPlaying ? 'Pause' : 'Play') : 'Focus'}
+                    style={{
+                      transformStyle: 'preserve-3d',
+                      zIndex: 40 - abs * 10,
+                    }}
+                    className={`absolute w-[260px] sm:w-[300px] h-[350px] sm:h-[415px] rounded-[2rem] overflow-hidden cursor-pointer border-[3px] shadow-[0_30px_65px_rgba(131,24,67,0.28)] bg-pink-950 ${
+                      isCenter ? 'border-amber-200' : 'border-pink-200/80'
+                    }`}
+                  >
+                    {/* Story Segmented Progress Bars on Active 3D Frame */}
+                    {isCenter && (
+                      <div className="absolute top-3 left-3 right-3 z-30 flex gap-1 pointer-events-none">
+                        {slides.map((s, sIdx) => (
+                          <div key={s.id} className="h-1 flex-1 rounded-full bg-white/30 overflow-hidden">
+                            <div
+                              className={`h-full bg-gradient-to-r from-pink-300 to-amber-200 transition-all duration-300 ${
+                                sIdx <= safeIdx ? 'w-full' : 'w-0'
+                              }`}
+                            />
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    <img
+                      src={item.img}
+                      alt={item.title}
+                      loading="lazy"
+                      decoding="async"
+                      className={`w-full h-full object-cover ${isCenter && isAutoPlaying ? 'animate-ken-burns' : ''}`}
+                    />
+
+                    <div className="absolute inset-0 bg-gradient-to-t from-pink-950/90 via-pink-950/15 to-transparent pointer-events-none" />
+
+                    {/* Top Badge & Sparkle on Active Center */}
+                    {isCenter && (
+                      <div className="absolute top-6 left-3 right-3 z-30 flex items-center justify-between">
+                        <span className="px-2.5 py-0.5 rounded-full bg-black/50 backdrop-blur-md text-white text-[10px] font-clinical-mono uppercase tracking-wider">
+                          {act === 'solo' ? 'Didi' : 'Together'} • {safeIdx + 1}/{slides.length}
+                        </span>
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            audio.playTap();
+                            launchMiniSparkle(e.clientX / window.innerWidth, e.clientY / window.innerHeight);
+                          }}
+                          className="w-7 h-7 rounded-full bg-pink-500 text-white flex items-center justify-center shadow cursor-pointer"
+                        >
+                          <Sparkles className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    )}
+
+                    {/* Bottom Title */}
+                    <div className="absolute bottom-4 inset-x-4 text-left text-white pointer-events-none">
+                      <span className="text-[9px] font-clinical-mono uppercase tracking-[0.18em] text-amber-200 font-bold">
+                        {item.date}
+                      </span>
+                      <h3 className="font-serif-luxury text-lg sm:text-xl font-bold leading-tight">
+                        {item.title}
+                      </h3>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </motion.div>
+          </div>
+
+          {/* 3D Carousel Reflection Floor Glow */}
+          <div
+            className="w-72 sm:w-[460px] h-6 -mt-2 rounded-full pointer-events-none"
+            style={{
+              background: 'radial-gradient(ellipse at center, rgba(219,39,119,0.28) 0%, transparent 72%)',
+            }}
+          />
+
+          {/* Controls */}
+          <div className="flex items-center gap-3 mt-2 mb-3">
+            <motion.button
+              whileTap={{ scale: 0.9 }}
+              onClick={handlePrev}
+              className="w-10 h-10 rounded-full bg-white hover:bg-pink-50 border-2 border-pink-300 text-pink-700 flex items-center justify-center shadow-sm cursor-pointer"
+              title="Previous slide"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </motion.button>
+
+            <motion.button
+              whileTap={{ scale: 0.92 }}
+              onClick={() => setIsAutoPlaying((p) => !p)}
+              className="px-4 py-2 rounded-full bg-white hover:bg-pink-50 border border-pink-300 text-pink-700 text-xs font-semibold flex items-center gap-1.5 shadow-sm cursor-pointer"
+            >
+              {isAutoPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 ml-0.5" />}
+              <span>{isAutoPlaying ? 'Pause' : 'Play'}</span>
+            </motion.button>
+
+            <motion.button
+              whileTap={{ scale: 0.9 }}
+              onClick={handleNext}
+              className="w-10 h-10 rounded-full bg-white hover:bg-pink-50 border-2 border-pink-300 text-pink-700 flex items-center justify-center shadow-sm cursor-pointer"
+              title="Next slide"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </motion.button>
+          </div>
+
+          {/* Active Sincere Tribute Note */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={current.id}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              className="w-full max-w-xl glass-clinical rounded-3xl px-6 py-4"
+            >
+              <p className="text-xs sm:text-sm text-pink-800 font-semibold mb-1">
+                {current.caption}
+              </p>
+              <p className="font-handwriting-cute text-xl sm:text-2xl text-pink-950 font-semibold leading-snug">
+                &ldquo;{current.secretNote}&rdquo;
+              </p>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      ) : null}
+
+      {/* Next */}
+      <motion.button
+        whileHover={{ scale: 1.05, y: -2 }}
+        whileTap={{ scale: 0.95 }}
+        onClick={() => {
+          audio.playTap();
+          onNext();
+        }}
+        className="relative z-10 mt-5 py-3.5 px-8 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 hover:from-pink-400 hover:to-rose-400 text-white font-serif-luxury tracking-wide text-sm flex items-center gap-2 shadow-[0_10px_28px_rgba(236,72,153,0.34)] cursor-pointer"
+      >
+        <span>{showcaseData?.buttonNext || 'Grand Birthday & Christmas Finale'}</span>
+        <ArrowRight className="w-4 h-4" />
+      </motion.button>
     </div>
   );
 };

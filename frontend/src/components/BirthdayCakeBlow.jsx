@@ -7,7 +7,7 @@ import { launchPinkChristmasBurst, launchSideSalvo } from '../utils/celebrationE
 import { createBirthdayCake3D } from '../utils/customThreeModels';
 import ThreeStage from './ThreeStage';
 
-const BirthdayCakeBlow = ({ onNext, partnerName = 'Divya Rani', partnerAge = 20, cakeData }) => {
+const BirthdayCakeBlow = ({ onNext, partnerName = 'Divya Didi', cakeData }) => {
   const [candlesLit, setCandlesLit] = useState(true);
   const [isListeningMic, setIsListeningMic] = useState(false);
   const [sliceCut, setSliceCut] = useState(false);
@@ -168,7 +168,7 @@ const BirthdayCakeBlow = ({ onNext, partnerName = 'Divya Rani', partnerAge = 20,
         </p>
 
         <span className="mt-1.5 px-3 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-pink-950 font-clinical-mono text-[10px] font-bold">
-          {partnerAge} Years of Grace • Drag to Spin 3D Cake
+          {cakeData?.topperText || `For ${partnerName} • Grace & Blessings`} • Drag to Spin
         </span>
       </div>
 

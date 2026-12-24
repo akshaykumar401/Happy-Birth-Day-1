@@ -10,7 +10,6 @@ import {
   Star,
 } from 'lucide-react';
 import { audio } from '../utils/audioEngine';
-import { getOrdinal } from '../data';
 import {
   launchPinkChristmasBurst,
   launchSideSalvo,
@@ -33,9 +32,8 @@ const BlessingIcon = ({ kind, className = 'w-5 h-5' }) => {
 
 const GrandFinaleCelebration = ({
   onRestart,
-  partnerName = 'Divya Rani',
-  partnerAge = 20,
-  senderName = 'With Endless Gratitude',
+  partnerName = 'Divya Didi',
+  senderName = 'With Sincere Respect & Gratitude',
   finaleData,
 }) => {
   const [activeBlessing, setActiveBlessing] = useState(0);
@@ -235,7 +233,7 @@ const GrandFinaleCelebration = ({
           <div className="flex items-center gap-2 px-4 py-1 rounded-full bg-white/90 border border-amber-300 shadow-[0_6px_18px_rgba(245,158,11,0.25)] mb-3">
             <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-400" />
             <span className="font-clinical-mono font-bold text-[10px] sm:text-xs uppercase tracking-[0.18em] text-pink-950">
-              Healer • Guide • Christmas Star
+              BHU Scholar • Guiding Didi • Christmas Star
             </span>
             <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-400" />
           </div>
@@ -260,14 +258,14 @@ const GrandFinaleCelebration = ({
         </span>
 
         <h1 className="text-4xl sm:text-6xl font-serif-luxury text-pink-950 font-semibold leading-tight mb-1">
-          HAPPY {getOrdinal(partnerAge)} BIRTHDAY,
+          HAPPY BIRTHDAY,
           <span className="font-script-romantic text-5xl sm:text-7xl lg:text-8xl rose-gold-shimmer block mt-1 font-bold leading-none">
             {partnerName}
           </span>
         </h1>
 
         <p className="text-xs sm:text-sm text-pink-900/80 font-medium max-w-lg mt-2 mb-4">
-          May every season ahead bring you radiant health, steady grace, fulfilling medical milestones, and Christmas peace.
+          Wishing you good health, calm days, proud achievements at BHU, and a peaceful, blessed Christmas season.
         </p>
 
         {/* 3 Interactive Blessing Amulets */}

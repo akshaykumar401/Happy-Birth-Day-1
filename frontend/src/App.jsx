@@ -34,16 +34,16 @@ const chapterTitles = [
   '3D Wonderland',
   'Pink Christmas Tree',
   'Guiding Compass',
-  'Vital Signs',
+  'Pillars of Grace',
   'Snow Globe Wishes',
   'Make A Wish',
   'Blessing Balloons',
   'Advent Blessings',
-  'Gallery of Grace',
+  'Gallery & Memories',
   'Golden Rx Ticket',
   'Holiday Care Rx',
-  'Gratitude Letter',
-  'Living Keepsakes',
+  'Sincere Letter',
+  'Photo Story',
   'Grand Finale',
 ];
 
@@ -52,10 +52,9 @@ const App = () => {
   const [direction, setDirection] = useState(1);
   const [liteMode, setLiteMode] = useState(() => detectDeviceTier() === 'low');
 
-  const partnerName = birthdayData.partnerName || 'Divya Rani';
-  const partnerAge = birthdayData.partnerAge || 20;
+  const partnerName = birthdayData.partnerName || 'Divya Didi';
   const secretPin = birthdayData.secretPin || '10102026';
-  const senderName = birthdayData.senderName || 'With Endless Gratitude';
+  const senderName = birthdayData.senderName || 'With Sincere Respect & Gratitude';
 
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
@@ -153,7 +152,6 @@ const App = () => {
           <MilestoneOfLove
             onNext={nextStep}
             partnerName={partnerName}
-            age={partnerAge}
             milestoneData={birthdayData.milestones}
           />
         );
@@ -170,7 +168,6 @@ const App = () => {
           <BirthdayCakeBlow
             onNext={nextStep}
             partnerName={partnerName}
-            partnerAge={partnerAge}
             cakeData={birthdayData.cake}
           />
         );
@@ -195,6 +192,7 @@ const App = () => {
             onNext={nextStep}
             partnerName={partnerName}
             memoriesData={birthdayData.memories}
+            togetherData={birthdayData.togetherMemories}
           />
         );
       case 11:
@@ -227,7 +225,9 @@ const App = () => {
           <VideoReelMoments
             onNext={nextStep}
             partnerName={partnerName}
-            videosData={birthdayData.videos}
+            soloPhotos={birthdayData.memories}
+            togetherPhotos={birthdayData.togetherMemories}
+            showcaseData={birthdayData.storyShowcase}
           />
         );
       default:
@@ -235,7 +235,6 @@ const App = () => {
           <GrandFinaleCelebration
             onRestart={restartJourney}
             partnerName={partnerName}
-            partnerAge={partnerAge}
             senderName={senderName}
             finaleData={birthdayData.finale}
           />

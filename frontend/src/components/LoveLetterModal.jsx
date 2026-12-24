@@ -140,7 +140,7 @@ const LoveLetterModal = ({
                 Dear {partnerName},
               </span>
               <span className="font-clinical-mono text-[10px] sm:text-xs uppercase tracking-[0.18em] text-emerald-700 font-bold block mt-1">
-                Happy Birthday & Merry Christmas • To My Guide & Future Healer
+                Happy Birthday &amp; Merry Christmas • IMS-BHU • Guiding Didi
               </span>
             </div>
 

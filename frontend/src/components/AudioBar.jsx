@@ -8,16 +8,14 @@ import {
   Volume2,
   Volume1,
   VolumeX,
-  Music,
   Snowflake,
 } from 'lucide-react';
 import gsap from 'gsap';
 import { audio } from '../utils/audioEngine';
 
-const AudioBar = ({ currentStep, totalSteps, partnerName = 'Divya Rani' }) => {
+const AudioBar = ({ currentStep, totalSteps, partnerName = 'Divya Didi' }) => {
   const [audioState, setAudioState] = useState(() => audio.getState());
   const [showVolumeSlider, setShowVolumeSlider] = useState(false);
-  const fileInputRef = useRef(null);
   const headerRef = useRef(null);
 
   useEffect(() => {
@@ -41,13 +39,6 @@ const AudioBar = ({ currentStep, totalSteps, partnerName = 'Divya Rani' }) => {
 
   const handleToggle = () => audio.toggleMusic();
   const handleNextTrack = () => audio.nextTrack();
-  const handleFileUpload = (e) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      audio.loadCustomFile(file);
-      e.target.value = '';
-    }
-  };
   const handleVolumeChange = (e) => audio.setVolume(parseFloat(e.target.value));
 
   const { isPlaying, currentTrack, volume } = audioState;
@@ -184,24 +175,6 @@ const AudioBar = ({ currentStep, totalSteps, partnerName = 'Divya Rani' }) => {
               )}
             </AnimatePresence>
           </div>
-
-          {/* Custom Song Upload */}
-          <motion.button
-            whileTap={{ scale: 0.9 }}
-            onClick={() => fileInputRef.current?.click()}
-            className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-br from-pink-50 to-amber-50 hover:from-pink-100 hover:to-amber-100 text-pink-600 border border-pink-200/70 flex items-center justify-center transition-colors cursor-pointer"
-            title="Upload Custom Song (MP3/WAV)"
-          >
-            <Music className="w-3.5 h-3.5" />
-          </motion.button>
-
-          <input
-            type="file"
-            ref={fileInputRef}
-            accept="audio/*"
-            className="hidden"
-            onChange={handleFileUpload}
-          />
         </div>
       </div>
     </header>

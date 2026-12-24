@@ -6,21 +6,11 @@
     --font-serif: 'Playfair Display', Georgia, serif;
     --font-script: 'Great Vibes', cursive;
     --font-handwriting: 'Caveat', cursive;
-    --font-dancing: 'Dancing Script', cursive;
     --font-mono: 'JetBrains Mono', monospace;
 
     /* Pink + Winter Christmas + Medical Luxury Palette */
     --bg-blush-1: #fff5f9;
-    --bg-blush-2: #fce7f1;
-    --bg-frost-pink: #f8d7e6;
-    --pink-primary: #ec4899;
-    --rose-accent: #f43f5e;
-    --pink-deep: #9d174d;
     --berry-ink: #4a1030;
-    --gold-champagne: #d97706;
-    --gold-bright: #fbbf24;
-    --pine-sage: #059669;
-    --frost-ice: #bae6fd;
   }
 
   body {
@@ -46,10 +36,6 @@
   font-family: var(--font-handwriting);
 }
 
-.font-dancing {
-  font-family: var(--font-dancing);
-}
-
 .font-clinical-mono {
   font-family: var(--font-mono);
 }
@@ -63,25 +49,8 @@
   background-position: 0 0, 22px 22px;
 }
 
-/* Luminous Glows */
-.glow-pink-soft {
-  filter: drop-shadow(0 0 22px rgba(236, 72, 153, 0.28)) drop-shadow(0 0 8px rgba(244, 114, 182, 0.22));
-}
-
-.glow-gold {
-  filter: drop-shadow(0 0 20px rgba(251, 191, 36, 0.42)) drop-shadow(0 0 8px rgba(245, 158, 11, 0.3));
-}
-
-.glow-pine {
-  filter: drop-shadow(0 0 14px rgba(16, 185, 129, 0.32));
-}
-
 .text-glow-rose {
   text-shadow: 0 0 18px rgba(236, 72, 153, 0.35), 0 0 28px rgba(244, 63, 94, 0.18);
-}
-
-.text-glow-gold {
-  text-shadow: 0 0 14px rgba(245, 158, 11, 0.45), 0 0 24px rgba(251, 191, 36, 0.28);
 }
 
 /* Frosted Pearl Rose-Quartz Glass */
@@ -134,15 +103,6 @@
   animation: shimmerMove 5s linear infinite;
 }
 
-.gold-shimmer {
-  background: linear-gradient(135deg, #d97706 0%, #fbbf24 35%, #b45309 55%, #f59e0b 80%, #d97706 100%);
-  background-size: 200% auto;
-  color: transparent;
-  -webkit-background-clip: text;
-  background-clip: text;
-  animation: shimmerMove 4s linear infinite;
-}
-
 @keyframes shimmerMove {
   to {
     background-position: 240% center;
@@ -157,22 +117,6 @@
     0 0 22px rgba(251, 191, 36, 0.25),
     inset 0 2px 5px rgba(255, 255, 255, 0.65),
     inset 0 -4px 7px rgba(0, 0, 0, 0.2);
-}
-
-/* Fade In Utility */
-@keyframes fadeInSoft {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fade-in {
-  animation: fadeInSoft 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* ECG Heartbeat Glow Trace */
@@ -212,61 +156,6 @@
   animation: fairyTwinkle 2.6s ease-in-out infinite;
 }
 
-/* Soft Ornament Sway */
-@keyframes ornamentSway {
-  0%, 100% {
-    transform: rotate(-4deg);
-  }
-  50% {
-    transform: rotate(4deg);
-  }
-}
-
-.animate-ornament-sway {
-  transform-origin: top center;
-  animation: ornamentSway 3.4s ease-in-out infinite;
-}
-
-/* Organic Floating Animations */
-@keyframes floatGentle {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-10px) rotate(1.2deg);
-  }
-}
-
-.animate-float-gentle {
-  animation: floatGentle 4.8s infinite ease-in-out;
-}
-
-@keyframes gentleDrift {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-7px) rotate(3deg);
-  }
-}
-
-.animate-gentle-drift {
-  animation: gentleDrift 4s ease-in-out infinite;
-}
-
-/* Heartbeat Thump */
-@keyframes heartThump {
-  0%, 100% { transform: scale(1); }
-  12% { transform: scale(1.14); }
-  24% { transform: scale(1); }
-  36% { transform: scale(1.09); }
-  65% { transform: scale(1); }
-}
-
-.animate-heart-thump {
-  animation: heartThump 1.55s infinite ease-in-out;
-}
-
 /* Vinyl Rotation */
 @keyframes spinSlow {
   from { transform: rotate(0deg); }
@@ -277,7 +166,7 @@
   animation: spinSlow 12s linear infinite;
 }
 
-/* Star Spin */
+/* Star Spin Halo */
 @keyframes starHaloPulse {
   0%, 100% {
     transform: scale(1) rotate(0deg);
@@ -291,35 +180,6 @@
 
 .animate-star-halo {
   animation: starHaloPulse 3s ease-in-out infinite;
-}
-
-/* Candle Flame Flicker */
-@keyframes candleFlicker {
-  0%, 100% {
-    transform: scale(1) rotate(-1deg);
-    opacity: 0.96;
-    filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.9));
-  }
-  25% {
-    transform: scale(1.08, 0.94) rotate(2deg);
-    opacity: 1;
-    filter: drop-shadow(0 0 18px rgba(251, 191, 36, 1));
-  }
-  50% {
-    transform: scale(0.94, 1.06) rotate(-1.8deg);
-    opacity: 0.9;
-    filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.8));
-  }
-  75% {
-    transform: scale(1.04, 1.02) rotate(1deg);
-    opacity: 1;
-    filter: drop-shadow(0 0 18px rgba(253, 224, 71, 0.95));
-  }
-}
-
-.animate-candle-flame {
-  animation: candleFlicker 1.35s infinite ease-in-out;
-  transform-origin: bottom center;
 }
 
 /* Floating Petal / Sparkle Burst */
@@ -344,108 +204,7 @@
   animation: floatPetal 3.6s ease-out infinite;
 }
 
-/* Balloon Sway, Fly & Burst */
-@keyframes balloonSway {
-  0%, 100% {
-    transform: translateY(0px) rotate(-3deg);
-  }
-  50% {
-    transform: translateY(-14px) rotate(3.5deg);
-  }
-}
-
-.animate-balloon-sway {
-  animation: balloonSway 3.6s ease-in-out infinite;
-}
-
-@keyframes flyAwayToSky {
-  0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
-  30% { transform: translateY(-120px) scale(1.06) rotate(-7deg); opacity: 0.95; }
-  70% { transform: translateY(-440px) scale(0.85) rotate(11deg); opacity: 0.7; }
-  100% { transform: translateY(-880px) scale(0.35) rotate(-14deg); opacity: 0; }
-}
-
-.animate-balloon-fly {
-  animation: flyAwayToSky 1.75s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-  pointer-events: none;
-}
-
-@keyframes blastRing {
-  0% { transform: scale(0.3); opacity: 1; border-width: 4px; }
-  100% { transform: scale(2.8); opacity: 0; border-width: 1px; }
-}
-
-.animate-blast-ring {
-  animation: blastRing 0.5s cubic-bezier(0.1, 0.9, 0.2, 1) forwards;
-}
-
-@keyframes balloonPopBurst {
-  0% { transform: scale(1); opacity: 1; }
-  25% { transform: scale(1.28); filter: brightness(1.35); opacity: 1; }
-  50% { transform: scale(1.32); opacity: 0.85; }
-  100% { transform: scale(0); opacity: 0; }
-}
-
-.animate-balloon-burst {
-  animation: balloonPopBurst 0.22s cubic-bezier(0.1, 0.9, 0.2, 1) forwards;
-  pointer-events: none;
-}
-
-@keyframes shardFly0 { 0% { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } 100% { transform: translate(-55px,-65px) scale(0) rotate(180deg); opacity: 0; } }
-@keyframes shardFly1 { 0% { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } 100% { transform: translate(60px,-60px) scale(0) rotate(-160deg); opacity: 0; } }
-@keyframes shardFly2 { 0% { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } 100% { transform: translate(-70px,35px) scale(0) rotate(220deg); opacity: 0; } }
-@keyframes shardFly3 { 0% { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } 100% { transform: translate(65px,40px) scale(0) rotate(-240deg); opacity: 0; } }
-@keyframes shardFly4 { 0% { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } 100% { transform: translate(0,-80px) scale(0) rotate(90deg); opacity: 0; } }
-@keyframes shardFly5 { 0% { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } 100% { transform: translate(0,75px) scale(0) rotate(-90deg); opacity: 0; } }
-
-.shard-0 { animation: shardFly0 0.55s ease-out forwards; }
-.shard-1 { animation: shardFly1 0.55s ease-out forwards; }
-.shard-2 { animation: shardFly2 0.55s ease-out forwards; }
-.shard-3 { animation: shardFly3 0.55s ease-out forwards; }
-.shard-4 { animation: shardFly4 0.55s ease-out forwards; }
-.shard-5 { animation: shardFly5 0.55s ease-out forwards; }
-
-@keyframes wishPopIn {
-  0% { opacity: 0; transform: translateY(16px) scale(0.92); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-.animate-wish-pop-in {
-  animation: wishPopIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-/* Envelope Opening Keyframes */
-@keyframes envelopeFlapOpen {
-  0% { transform: rotateX(0deg); z-index: 25; }
-  100% { transform: rotateX(180deg); z-index: 10; }
-}
-
-.animate-flap-open {
-  transform-origin: top center;
-  animation: envelopeFlapOpen 0.65s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-
-@keyframes letterSlideUp {
-  0% { transform: translateY(0px) scale(0.92); opacity: 0.85; }
-  55% { transform: translateY(-120px) scale(1); opacity: 1; z-index: 30; }
-  100% { transform: translateY(-132px) scale(1.03); opacity: 1; z-index: 30; }
-}
-
-.animate-letter-slide {
-  animation: letterSlideUp 0.78s 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-}
-
-@keyframes waxCrackGlow {
-  0% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(236, 72, 153, 0.55)); }
-  40% { transform: scale(1.25) rotate(-6deg); filter: drop-shadow(0 0 26px rgba(251, 191, 36, 0.9)); }
-  100% { transform: scale(0) rotate(18deg); opacity: 0; }
-}
-
-.animate-wax-crack {
-  animation: waxCrackGlow 0.45s ease-out forwards;
-}
-
-/* Ken Burns Motion */
+/* Ken Burns Drift for 3D Story Showcase */
 @keyframes kenBurnsDrift {
   0% { transform: scale(1) translate(0, 0); }
   50% { transform: scale(1.08) translate(-1%, -1%); }
@@ -454,97 +213,6 @@
 
 .animate-ken-burns {
   animation: kenBurnsDrift 14s ease-in-out infinite alternate;
-}
-
-/* Custom Blush Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(236, 72, 153, 0.3);
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(236, 72, 153, 0.6);
-}
-
-/* Custom Cursor Hide Native Pointer on Desktop Fine-Pointer Devices */
-body.has-custom-cursor,
-body.has-custom-cursor * {
-  cursor: none !important;
-}
-
-@keyframes cursorRippleOut {
-  0% {
-    transform: translate(-50%, -50%) scale(0.35);
-    opacity: 0.9;
-  }
-  100% {
-    transform: translate(-50%, -50%) scale(2.6);
-    opacity: 0;
-  }
-}
-
-.cursor-click-ripple {
-  box-shadow: 0 0 18px rgba(236, 72, 153, 0.55);
-  animation: cursorRippleOut 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-/* Snow Globe Swirling Flakes */
-@keyframes snowGlobeFall {
-  0% {
-    transform: translateY(-10px) translateX(0px) rotate(0deg);
-    opacity: 0;
-  }
-  15% {
-    opacity: 0.95;
-  }
-  50% {
-    transform: translateY(110px) translateX(18px) rotate(120deg);
-    opacity: 0.85;
-  }
-  85% {
-    opacity: 0.7;
-  }
-  100% {
-    transform: translateY(230px) translateX(-12px) rotate(240deg);
-    opacity: 0;
-  }
-}
-
-@keyframes snowGlobeSwirl {
-  0% {
-    transform: translate(0, 0) scale(0.8);
-    opacity: 0.9;
-  }
-  25% {
-    transform: translate(45px, -35px) scale(1.1);
-    opacity: 1;
-  }
-  50% {
-    transform: translate(-38px, -60px) scale(0.95);
-    opacity: 0.9;
-  }
-  75% {
-    transform: translate(32px, 28px) scale(1.08);
-    opacity: 0.85;
-  }
-  100% {
-    transform: translate(-18px, 60px) scale(0.85);
-    opacity: 0.2;
-  }
-}
-
-.animate-globe-snow {
-  animation: snowGlobeFall 4.2s linear infinite;
-}
-
-.animate-globe-blizzard {
-  animation: snowGlobeSwirl 1.4s ease-in-out infinite;
 }
 
 /* Stamp Slam Animation for Holiday Care Rx */
@@ -572,19 +240,15 @@ body.has-custom-cursor * {
 
 /* Constellation Line Pulse */
 @keyframes starLineGlow {
-  0%, 100% {
-    stroke-opacity: 0.45;
-  }
-  50% {
-    stroke-opacity: 1;
-  }
+  0%, 100% { stroke-opacity: 0.45; }
+  50% { stroke-opacity: 1; }
 }
 
 .animate-star-line {
   animation: starLineGlow 2.8s ease-in-out infinite;
 }
 
-/* 3D Perspective Utility for Advent Cards */
+/* 3D Perspective Utilities for Advent Cards & Gallery */
 .perspective-1000 {
   perspective: 1000px;
 }
@@ -602,30 +266,59 @@ body.has-custom-cursor * {
   transform: rotateY(180deg);
 }
 
-/* Floating Ambient Shimmer Sweep */
+/* Hover Shimmer Sweep on Advent Cards */
 @keyframes cardShimmerSweep {
-  0% {
-    transform: translateX(-120%) skewX(-20deg);
-  }
-  100% {
-    transform: translateX(220%) skewX(-20deg);
-  }
+  0% { transform: translateX(-120%) skewX(-20deg); }
+  100% { transform: translateX(220%) skewX(-20deg); }
 }
 
 .shimmer-hover::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.55) 50%,
-    transparent 100%
-  );
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.55) 50%, transparent 100%);
   transform: translateX(-120%) skewX(-20deg);
   pointer-events: none;
 }
 
 .shimmer-hover:hover::after {
   animation: cardShimmerSweep 0.85s ease-out;
+}
+
+/* Custom Blush Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(236, 72, 153, 0.3);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(236, 72, 153, 0.6);
+}
+
+/* Custom Cursor Hide Native Pointer on Desktop */
+body.has-custom-cursor,
+body.has-custom-cursor * {
+  cursor: none !important;
+}
+
+@keyframes cursorRippleOut {
+  0% {
+    transform: translate(-50%, -50%) scale(0.35);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.6);
+    opacity: 0;
+  }
+}
+
+.cursor-click-ripple {
+  box-shadow: 0 0 18px rgba(236, 72, 153, 0.55);
+  animation: cursorRippleOut 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
