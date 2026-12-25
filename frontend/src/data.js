@@ -154,6 +154,12 @@ export const birthdayData = {
     badge: "Vital Signs • Qualities That Inspire Me",
     title: "Timeless Grace & Dedication",
     subtitle: "No numbers needed — just a quiet reflection of the respect, dedication, and kindness that define Shalini Pandey:",
+    featuredPhoto: {
+      img: "/doctor-didi.jpg",
+      badge: "IMS-BHU • White Coat Pride",
+      title: "Calm Focus in the White Coat",
+      message: "That white coat represents years of discipline, quiet perseverance, and a heart committed to helping others. Seeing you study with such calm focus and a gentle smile is a genuine source of respect and inspiration, Shalu Didi."
+    },
     metrics: [
       {
         label: "BHU Spirit",

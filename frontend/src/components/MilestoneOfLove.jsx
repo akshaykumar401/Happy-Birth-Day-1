@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
-import { Activity, Award, Compass, Stethoscope, HeartPulse, ArrowRight } from 'lucide-react';
+import { Activity, Award, Compass, Stethoscope, HeartPulse, ArrowRight, Sparkles } from 'lucide-react';
 import { audio } from '../utils/audioEngine';
 import { EcgPulseLine } from './MedicalChristmasIcons';
 
@@ -108,6 +108,45 @@ const MilestoneOfLove = ({ onNext, partnerName = 'Shalini Pandey', milestoneData
           {milestoneData?.subtitle || `A quiet tribute to the respect, dedication, and kindness that define ${partnerName}:`}
         </p>
       </div>
+
+      {/* Featured White-Coat Medical Portrait Card */}
+      {milestoneData?.featuredPhoto?.img && (
+        <motion.div
+          initial={{ opacity: 0, y: 18, scale: 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="relative z-10 w-full max-w-3xl glass-clinical rounded-[2rem] p-4 sm:p-5 mb-4 grid grid-cols-1 sm:grid-cols-[200px_1fr] gap-4 sm:gap-6 items-center text-left overflow-hidden"
+        >
+          <div className="relative mx-auto sm:mx-0 w-44 sm:w-full h-56 sm:h-60 rounded-2xl overflow-hidden border-2 border-amber-200/90 shadow-[0_14px_32px_rgba(76,29,149,0.22)] shrink-0">
+            <img
+              src={milestoneData.featuredPhoto.img}
+              alt={milestoneData.featuredPhoto.title || partnerName}
+              className="w-full h-full object-cover object-top"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-violet-950/35 via-transparent to-transparent pointer-events-none" />
+          </div>
+
+          <div className="flex flex-col justify-center px-1 sm:pr-2">
+            <span className="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full bg-violet-100 border border-violet-300 text-violet-700 font-clinical-mono text-[10px] uppercase tracking-wider font-bold mb-2">
+              <Stethoscope className="w-3.5 h-3.5 text-violet-600" />
+              <span>{milestoneData.featuredPhoto.badge}</span>
+            </span>
+
+            <h3 className="font-serif-luxury text-2xl sm:text-3xl font-bold text-violet-950 leading-tight mb-2">
+              {milestoneData.featuredPhoto.title}
+            </h3>
+
+            <p className="font-handwriting-cute text-lg sm:text-xl text-violet-950/90 leading-relaxed">
+              &ldquo;{milestoneData.featuredPhoto.message}&rdquo;
+            </p>
+
+            <div className="mt-3 pt-2.5 border-t border-violet-200/80 flex items-center gap-1.5 text-[10px] font-clinical-mono uppercase tracking-widest text-emerald-700 font-bold">
+              <Sparkles className="w-3 h-3 text-amber-500" />
+              <span>Dedicated with sincere respect • {partnerName}</span>
+            </div>
+          </div>
+        </motion.div>
+      )}
 
       {/* Live Clinical ECG Strip Panel */}
       <div className="relative z-10 w-full max-w-3xl glass-clinical rounded-3xl px-4 sm:px-6 pt-3 pb-2 mb-4">
