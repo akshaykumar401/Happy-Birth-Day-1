@@ -166,10 +166,10 @@ const PasscodeScreen = ({ onUnlock, partnerName = 'Shalini Pandey', secretPin = 
           <Sparkles className="w-3.5 h-3.5 text-amber-500" />
         </div>
 
-        <span className="gsap-pass-hero font-script-romantic text-3xl sm:text-4xl text-violet-600 text-glow-rose font-bold">
+        <span className="gsap-pass-hero font-opening-script text-4xl sm:text-5xl text-violet-600 text-glow-rose leading-none mt-0.5">
           A Winter Blessing for
         </span>
-        <h1 className="gsap-pass-hero text-4xl sm:text-6xl font-serif-luxury text-violet-950 tracking-wide font-semibold leading-tight">
+        <h1 className="gsap-pass-hero font-opening-royal text-3xl sm:text-5xl md:text-[54px] rose-gold-shimmer font-bold leading-tight mt-1 drop-shadow-sm">
           {partnerName}
         </h1>
         <p className="gsap-pass-hero text-xs sm:text-sm text-violet-900/75 font-medium max-w-sm mt-0.5">

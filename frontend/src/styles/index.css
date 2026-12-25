@@ -44,6 +44,15 @@
   font-family: var(--font-mono);
 }
 
+.font-opening-royal {
+  font-family: 'Cinzel Decorative', Georgia, serif;
+  letter-spacing: 0.04em;
+}
+
+.font-opening-script {
+  font-family: 'Pinyon Script', cursive;
+}
+
 /* Subtle Lavender Medical-Frost Dot Grid */
 .bg-medical-frost {
   background-image:
