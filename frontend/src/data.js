@@ -3,7 +3,7 @@ export const birthdayData = {
   partnerName: "Shalini Pandey",
   nickname: "Shalu Didi",
   partnerTitle: "IMS-BHU • Healer & Guiding Light",
-  secretPin: "10102026",
+  secretPin: "25122026",
   senderName: "With Sincere Respect & Gratitude",
 
   // 🎶 Background Music Playlist
