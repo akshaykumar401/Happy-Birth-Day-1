@@ -103,34 +103,36 @@ const VideoReelMoments = ({
           {showcaseData?.subtitle}
         </p>
 
-        {/* Act 1 / Act 2 Switcher */}
-        <div className="relative flex items-center gap-1 mt-3 bg-white/90 border border-violet-300 p-1 rounded-full shadow-xs">
-          {[
-            { id: 'solo', label: showcaseData?.soloLabel || "Act 1 • Didi's Portraits" },
-            { id: 'together', label: `${showcaseData?.togetherLabel || 'Act 2 • With Didi'} (${togetherPhotos.length})`, Icon: Users },
-          ].map(({ id, label, Icon }) => {
-            const active = act === id;
-            return (
-              <button
-                key={id}
-                onClick={() => handleSwitchAct(id)}
-                className={`relative px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
-                  active ? 'text-white' : 'text-violet-700 hover:text-violet-950'
-                }`}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="storyActPill"
-                    transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                    className="absolute inset-0 rounded-full bg-gradient-to-r from-violet-500 to-purple-500 shadow-xs"
-                  />
-                )}
-                {Icon && <Icon className="w-3.5 h-3.5 relative z-10" />}
-                <span className="relative z-10">{label}</span>
-              </button>
-            );
-          })}
-        </div>
+        {/* Act 1 / Act 2 Switcher (only shown when both groups have photos) */}
+        {togetherPhotos.length > 0 && (
+          <div className="relative flex items-center gap-1 mt-3 bg-white/90 border border-violet-300 p-1 rounded-full shadow-xs">
+            {[
+              { id: 'solo', label: showcaseData?.soloLabel || "Act 1 • Didi's Portraits" },
+              { id: 'together', label: `${showcaseData?.togetherLabel || 'Act 2 • With Didi'} (${togetherPhotos.length})`, Icon: Users },
+            ].map(({ id, label, Icon }) => {
+              const active = act === id;
+              return (
+                <button
+                  key={id}
+                  onClick={() => handleSwitchAct(id)}
+                  className={`relative px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
+                    active ? 'text-white' : 'text-violet-700 hover:text-violet-950'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="storyActPill"
+                      transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                      className="absolute inset-0 rounded-full bg-gradient-to-r from-violet-500 to-purple-500 shadow-xs"
+                    />
+                  )}
+                  {Icon && <Icon className="w-3.5 h-3.5 relative z-10" />}
+                  <span className="relative z-10">{label}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {/* Main 3D Curved Carousel Stage */}

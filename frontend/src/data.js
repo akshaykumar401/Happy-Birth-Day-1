@@ -1,6 +1,6 @@
 export const birthdayData = {
   // 💜 Personal Details (Main Name: Shalini Pandey • Affectionately: Shalu Didi • Zero Age Mention)
-  partnerName: "Shalini Pandey",
+  partnerName: "Shalini didi",
   nickname: "Shalu Didi",
   partnerTitle: "IMS-BHU • Healer & Guiding Light",
   secretPin: "25122026",
@@ -377,147 +377,147 @@ export const birthdayData = {
     buttonText: "Open the 3D Gallery"
   },
 
-  // 📷 Chapter 11: 3D Arch Gallery — Solo Portraits FIRST (9 Photos)
+  // 📷 Chapter 11: 3D Arch Gallery — P1 to P10 (byte-verified exact order & matching messages)
   memories: [
     {
       id: 1,
-      img: "/P8.jpeg",
+      img: "/P1.jpeg",
       title: "Grace in Lavender",
-      caption: "Seated calmly in an embroidered lavender lehenga with a rose in hand.",
-      secretNote: "Lavender truly mirrors your calm, dignified presence — poised, gentle, and effortlessly respected.",
+      caption: "Seated calmly in her embroidered lavender lehenga, holding a rose with quiet dignity.",
+      secretNote: "There is a peaceful poise in this portrait, Shalu Didi — calm, composed, and deeply graceful. Lavender truly mirrors the reassuring warmth you bring wherever you go.",
       date: "Portrait 01"
     },
     {
       id: 2,
-      img: "/P9.jpeg",
-      title: "Mirror Reflection",
-      caption: "Delicate floral hair accents and a serene, thoughtful reflection.",
-      secretNote: "There is a rare steadiness in the way you carry yourself, Shalu Didi — the kind that inspires trust without saying a word.",
+      img: "/P2.jpeg",
+      title: "Floral Reflection",
+      caption: "Delicate white flowers tucked into her hair, caught softly in the mirror.",
+      secretNote: "Even in a quiet reflection, your simplicity and dignity stand out effortlessly. May your life always carry the same soft grace and peaceful confidence, Didi.",
       date: "Portrait 02"
     },
     {
       id: 3,
-      img: "/P10.jpeg",
-      title: "Under the Golden Arch",
-      caption: "Standing beneath glowing floral drapes in timeless lavender elegance.",
-      secretNote: "May life always greet you with celebrations filled with warmth, genuine pride, and lasting peace.",
+      img: "/P3.jpeg",
+      title: "Beneath the Golden Arch",
+      caption: "Standing tall under glowing golden drapes and white floral garlands with a single red rose.",
+      secretNote: "Just like this golden archway frames a celebration, your hard work at BHU and your kindness frame a journey filled with real pride. Wishing you brighter milestones ahead, Shalini Didi.",
       date: "Portrait 03"
     },
     {
       id: 4,
-      img: "/PA1.jpeg",
-      title: "A Rose & Gentle Smile",
-      caption: "Warm evening elegance captured softly in the mirror.",
-      secretNote: "Thank you for always remaining humble, patient, and approachable — having a guide like you is a real blessing.",
+      img: "/P4.jpeg",
+      title: "A Rose & Sincere Smile",
+      caption: "Smiling gently at the mirror while holding a red rose, dressed in soft lavender embroidery.",
+      secretNote: "Your genuine humility and warm smile are what make everyone respect you so naturally. Thank you for always speaking kindly and offering honest, thoughtful guidance.",
       date: "Portrait 04"
     },
     {
       id: 5,
-      img: "/PA2.jpeg",
-      title: "Pastel Serenity",
-      caption: "A peaceful candid in a delicate floral-embroidered lehenga.",
-      secretNote: "Amid busy schedules at BHU, I hope you always find calm pauses and peaceful moments just like this.",
+      img: "/P5.jpeg",
+      title: "Quiet Pastel Serenity",
+      caption: "A peaceful, unhurried moment seated in a pastel mint-lavender floral lehenga.",
+      secretNote: "Life in the medical field moves fast, Didi — I sincerely hope you always get calm, restful pauses just like this frame, far from stress and close to peace of mind.",
       date: "Portrait 05"
     },
     {
       id: 6,
-      img: "/PA3.jpeg",
-      title: "Warm Composure",
-      caption: "Poised, genuine, and radiating simple dignity.",
-      secretNote: "Your balanced perspective and maturity make even confusing choices feel calmer and clearer.",
+      img: "/P6.jpeg",
+      title: "Poised Before Ornate Pillars",
+      caption: "Warm, composed, and smiling softly against grand ivory-and-gold hall arches.",
+      secretNote: "Poise is never loud — it shows in calm patience and grounded strength. Having an elder sister like you to look up to is genuinely a blessing I always value.",
       date: "Portrait 06"
     },
     {
       id: 7,
-      img: "/PA4.jpeg",
-      title: "Timeless Monochrome",
-      caption: "A joyful black-and-white frame from a festive evening.",
-      secretNote: "Honest smiles like this say everything — may you always stay surrounded by reasons to smile peacefully.",
+      img: "/P7.jpeg",
+      title: "Timeless Monochrome Joy",
+      caption: "A radiant black-and-white evening candid looking upward with an effortless, genuine smile.",
+      secretNote: "Some smiles stay timeless even without color. May every season — especially this birthday and Christmas — keep giving you honest reasons to smile just like this.",
       date: "Portrait 07"
     },
     {
       id: 8,
-      img: "/PA5.jpeg",
-      title: "Winter Sunlight",
-      caption: "Cozy December warmth on serene stone steps beneath clear skies.",
-      secretNote: "Like soft winter sunshine, your guidance brings quiet warmth and clarity without ever asking for applause.",
+      img: "/P8.jpeg",
+      title: "Peaceful Winter Sunlight",
+      caption: "Resting her chin gently on her hand along quiet stone steps under crisp winter sunshine.",
+      secretNote: "Like warm December sunlight after a chilly morning, your steady advice brings quiet comfort and clarity whenever I feel uncertain. Always grateful for you, Shalu Didi.",
       date: "Portrait 08"
     },
     {
       id: 9,
-      img: "/PA6.jpeg",
-      title: "Evening Lights",
-      caption: "Pastel embroidery glowing softly beneath festive lights.",
-      secretNote: "Wishing you a very Happy Birthday and a blessed Merry Christmas, Shalini Didi — may every chapter ahead shine brightly.",
+      img: "/P9.jpeg",
+      title: "Evening Glow & Composure",
+      caption: "Seated peacefully in her pastel embroidered lehenga beneath glowing festive palace lights.",
+      secretNote: "Amid every responsibility and late-night effort at BHU, you still carry such calm warmth. Wishing you good health, peaceful evenings, and every success you truly deserve.",
       date: "Portrait 09"
+    },
+    {
+      id: 10,
+      img: "/P10.jpeg",
+      title: "Grand Celebration Portrait",
+      caption: "Standing together in festive grace beneath the grand ivory-and-gold hall lights.",
+      secretNote: "Moments shared with family and respected elders are priceless. Thank you for always holding such a positive, guiding place in my life — Happy Birthday & Merry Christmas, Shalini Pandey!",
+      date: "Portrait 10"
     }
   ],
 
-  // 🤝 Section 2: Photos Together — SECOND (8 Photos)
+  // 🤝 Chapter 15 (and Chapter 11 'With Didi' tab): B1 to B7 in exact order
   togetherMemories: [
     {
-      id: "t1",
-      img: "/P1.jpeg",
-      title: "Warm Smiling Click",
-      caption: "A simple, cheerful candid captured together.",
+      id: "b1",
+      img: "/B1.jpeg",
+      title: "Warm Smiling Candid",
+      caption: "A cheerful, simple candid captured together.",
       secretNote: "Always grateful for the warmth, guidance, and positive role you play in my life, Shalu Didi.",
-      date: "Together 01"
+      date: "Memory 01"
     },
     {
-      id: "t2",
-      img: "/P2.jpeg",
+      id: "b2",
+      img: "/B2.jpeg",
       title: "Retro Festive Smile",
-      caption: "A bright vintage-cam memory shared during celebrations.",
-      secretNote: "Genuine laughter and family warmth are the moments that stay special long after the day ends.",
-      date: "Together 02"
+      caption: "A bright vintage-cam frame filled with celebration smiles.",
+      secretNote: "Genuine laughter and family warmth are the moments that stay special long after the celebration ends.",
+      date: "Memory 02"
     },
     {
-      id: "t3",
-      img: "/P3.jpeg",
-      title: "Mirror Selfie in Ethnic Wear",
-      caption: "Yellow and black festive attire — a classic celebration frame.",
+      id: "b3",
+      img: "/B3.jpeg",
+      title: "Festive Mirror Selfie",
+      caption: "Classic ethnic hues of yellow and black captured in the mirror.",
       secretNote: "Thank you for always standing like a supportive elder sister and offering sincere, honest guidance.",
-      date: "Together 03"
+      date: "Memory 03"
     },
     {
-      id: "t4",
-      img: "/P4.jpeg",
-      title: "Classic Evening Click",
-      caption: "Timeless retro-toned frame from a memorable gathering.",
-      secretNote: "I truly respect your calm advice and the quiet dignity with which you carry every responsibility.",
-      date: "Together 04"
+      id: "b4",
+      img: "/B4.jpeg",
+      title: "Classic Evening Frame",
+      caption: "Timeless retro-toned click from a memorable evening together.",
+      secretNote: "I truly respect your calm advice and the quiet dignity with which you handle every responsibility.",
+      date: "Memory 04"
     },
     {
-      id: "t5",
-      img: "/P5.jpeg",
-      title: "Bright Daytime Celebration",
-      caption: "Warm festive hues and cheerful company together.",
-      secretNote: "Watching how sincerely you balance your BHU medical path and family warmth always inspires me.",
-      date: "Together 05"
+      id: "b5",
+      img: "/B5.jpeg",
+      title: "Bright Festive Hues",
+      caption: "Warm daytime celebration colors and cheerful company together.",
+      secretNote: "Watching how sincerely you balance your BHU medical journey and family warmth always inspires me.",
+      date: "Memory 05"
     },
     {
-      id: "t6",
-      img: "/P6.jpeg",
+      id: "b6",
+      img: "/B6.jpeg",
       title: "Vintage Cam Cheer",
-      caption: "Another lighthearted smile saved in retro charm.",
+      caption: "Another lighthearted smile saved in soft retro charm.",
       secretNote: "Wishing you good health, peaceful mornings, and proud milestones in every chapter ahead.",
-      date: "Together 06"
+      date: "Memory 06"
     },
     {
-      id: "t7",
-      img: "/P7.jpeg",
+      id: "b7",
+      img: "/B7.jpeg",
       title: "Under Festive Lights",
-      caption: "Glowing evening selfie beneath shimmering green lights.",
-      secretNote: "No matter how busy life gets, I will always genuinely wish the very best for you, Didi.",
-      date: "Together 07"
-    },
-    {
-      id: "t8",
-      img: "/PA7.jpeg",
-      title: "Grand Celebration Portrait",
-      caption: "Standing together beneath the golden chandeliers.",
-      secretNote: "Thank you for being such a respected, kind, and inspiring presence. Happy Birthday & Merry Christmas, Shalini Pandey!",
-      date: "Together 08"
+      caption: "Glowing evening selfie beneath shimmering green festive lights.",
+      secretNote: "No matter how busy life gets, I will always genuinely wish the very best for you — Happy Birthday & Merry Christmas, Shalini Pandey!",
+      date: "Memory 07"
     }
   ],
 
@@ -563,13 +563,13 @@ export const birthdayData = {
     buttonNext: "View 3D Photo Story"
   },
 
-  // 🎬 Chapter 15: 3D Photo Story (Uses PA1–PA6 solo FIRST, then PA7 together)
+  // 🎬 Chapter 15: 3D Photo Story (B1–B7 in exact order)
   storyShowcase: {
-    badge: "3D Story Gallery • Didi First, Then Together",
-    title: "Moments of Grace & Gratitude",
-    subtitle: "First celebrating Shalini Didi's solo frames, followed by our special celebration portrait together.",
-    soloLabel: "Act 1 • Didi's Portraits",
-    togetherLabel: "Act 2 • With Didi",
+    badge: "3D Story Gallery • Moments With Didi",
+    title: "Shared Moments & Gratitude",
+    subtitle: "Seven cherished memories captured together — grateful for your warmth, guidance, and kindness, Shalu Didi.",
+    soloLabel: "Memories With Didi",
+    togetherLabel: "With Didi",
     buttonNext: "Grand Birthday & Christmas Finale"
   },
 

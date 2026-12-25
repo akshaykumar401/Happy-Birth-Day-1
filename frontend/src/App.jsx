@@ -225,8 +225,8 @@ const App = () => {
           <VideoReelMoments
             onNext={nextStep}
             partnerName={partnerName}
-            soloPhotos={birthdayData.memories.filter((m) => m.img.startsWith('/PA'))}
-            togetherPhotos={birthdayData.togetherMemories.filter((m) => m.img.startsWith('/PA'))}
+            soloPhotos={birthdayData.togetherMemories}
+            togetherPhotos={[]}
             showcaseData={birthdayData.storyShowcase}
           />
         );
